@@ -1,4 +1,33 @@
 {
+  "https://arxiv.org/abs/2610.25858": {
+    "status": "source-checked",
+    "reviewedAt": "2026-11-23",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "Are Self-Evolving Agents Continual Learners?",
+      "authors": ["Xiaoyin Chen", "Yizheng Huang", "Yinglun Xu", "Ziyun Zhao", "Emmett McQuinn", "Julie Liu", "Hope Yao"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "doi": "10.48550/arXiv.2610.25858",
+      "version": "2610.25858v1, submitted 2026-10-19; inspected 2026-11-23"
+    },
+    "sources": [
+      {"url": "https://arxiv.org/abs/2610.25858v1", "locator": "Bibliographic identity, v1 submission history and paper license"},
+      {"url": "https://arxiv.org/html/2610.25858v1", "locator": "Sections 2.2–4.2, equations 7–11 and Table 1; Appendices A and D–E (interleaving, implementation and interfaces)"}
+    ],
+    "artifact": "Evaluation study of persistent memory, prompts and controller workspaces; weights stay frozen. Indexed as longitudinal evaluation, not another evolution method.",
+    "feedback": "Binary task success; Meta-Harness accepts edits that improve active-sub-block validation accuracy.",
+    "retention": "One shared harness crosses unannounced task boundaries. ReasoningBank appends and retrieves memories; GEPA rewrites strategy prompts; Meta-Harness edits workspace files and code.",
+    "evaluation": "ReasoningBank, GEPA and Meta-Harness on Gemini 3.6 Flash; four BIRD/BFCL/ScienceWorld streams. Disjoint hold-outs evaluate frozen checkpoints with eight rollouts per instance. Table 1 reports gains alongside interference and forgetting.",
+    "reproducibility": "not-run",
+    "safety": "Editable controller code requires isolated execution; paper interfaces do not establish containment or poisoning resistance. No external code executed",
+    "conflictOfInterest": "Google DeepMind affiliations disclosed; no curator connection identified and no external COI declaration obtained",
+    "limitations": [
+      "One backbone and selected 100–200-task streams do not establish broad continual-learning performance. Eight evaluation rollouts are not independent evolution runs or stream-order replications.",
+      "Plasticity is block-end advantage over the seed, not gain since block entry. Disjoint task hold-outs do not establish absence of pretraining contamination or equal total update cost.",
+      "No first-party study implementation was verified in the inspected sources and targeted search; release parity and reproduction remain untested. Paper license: CC BY 4.0. Only links and source notes are indexed."
+    ]
+  },
   "https://arxiv.org/abs/2611.01977": {
     "status": "source-checked",
     "reviewedAt": "2026-11-16",

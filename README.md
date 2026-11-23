@@ -844,6 +844,10 @@ general task benchmarks; none automatically demonstrates persistent learning.
   research repositories, hidden evaluators, 29 configurations, and every
   scored submission for testing whether agents can rewrite training
   algorithms.
+- [Are Self-Evolving Agents Continual Learners?](https://arxiv.org/abs/2610.25858) —
+  Evaluates retained harness updates across four drifting task streams,
+  separating aggregate improvement from interference with unseen tasks and
+  forgetting of earlier tasks.
 - [ASPIRE](https://arxiv.org/abs/2608.31111) — Hides expert-authored tasks
   behind vague goals and scores whether agents choose data, updates, and
   validation signals, exposing transfer and stability failures.

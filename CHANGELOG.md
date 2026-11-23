@@ -2,6 +2,17 @@
 
 All notable editorial updates are recorded here.
 
+## 2026-11-23
+
+### Field updates
+
+- Added Are Self-Evolving Agents Continual Learners? to longitudinal and
+  adaptation evaluation, with a source-checked card on retained harness state,
+  disjoint evaluation tasks, interference and forgetting.
+- Kept the single-model, short-stream and reproduction limits explicit;
+  repeated evaluation rollouts are not independent evolution runs.
+  Reproduction remains `not-run`; regenerated survey exports.
+
 ## 2026-11-16
 
 ### Field updates
