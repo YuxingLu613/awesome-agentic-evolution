@@ -2,6 +2,16 @@
 
 All notable editorial updates are recorded here.
 
+## 2026-12-07
+
+### Field updates
+
+- Added a budget-aware evaluation of online workflow, skill, and memory
+  reuse. The evidence card distinguishes approximate token matching from
+  a controlled estimate of the retained update's effect.
+- Recorded per-run variation, the online evaluation scope, and implementation
+  limits. Reproduction remains `not-run`; regenerated survey exports.
+
 ## 2026-11-23
 
 ### Field updates

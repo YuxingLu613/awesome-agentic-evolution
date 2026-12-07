@@ -902,6 +902,10 @@ general task benchmarks; none automatically demonstrates persistent learning.
 
 ### Reliability and evaluation controls
 
+- [Are Online Skill and Memory Modules Always Worth Their Tokens?](https://aclanthology.org/2026.emnlp-main.1657/) —
+  [Code](https://github.com/ServiceNow/budget-constrained-web-agents).
+  Compares online workflow, skill, and memory updates against a longer-running
+  base agent on WebArena and WorkArena-L1, counting actor and module tokens.
 - [Cheap Verifiers, Large Blind Spots](https://arxiv.org/abs/2609.01345) —
   Audits self-improving verifier cascades with true-error controls, showing
   in-loop metrics can improve while delivered quality degrades under

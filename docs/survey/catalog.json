@@ -4362,6 +4362,79 @@
       "review": null
     },
     {
+      "id": "https://aclanthology.org/2026.emnlp-main.1657/",
+      "title": "Are Online Skill and Memory Modules Always Worth Their Tokens?",
+      "section": "Benchmarks and Evaluation",
+      "category": "Reliability and evaluation controls",
+      "primaryTarget": null,
+      "targets": [],
+      "description": "Compares online workflow, skill, and memory updates against a longer-running base agent on WebArena and WorkArena-L1, counting actor and module tokens.",
+      "sources": [
+        {
+          "label": "Are Online Skill and Memory Modules Always Worth Their Tokens?",
+          "url": "https://aclanthology.org/2026.emnlp-main.1657/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/ServiceNow/budget-constrained-web-agents"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-07",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "Are Online Skill and Memory Modules Always Worth Their Tokens? A Budget-Constrained Study of Web Agents",
+          "authors": [
+            "Sina Hajimiri",
+            "Masih Aminbeidokhti",
+            "Jose Dolz",
+            "Ismail Ben Ayed",
+            "Issam H. Laradji",
+            "Spandana Gella",
+            "Nicolas Gontier"
+          ],
+          "year": 2026,
+          "venue": "EMNLP 2026",
+          "doi": "10.18653/2026.emnlp-main.1657",
+          "version": "ACL Anthology proceedings version, pp. 37676–37693; official repository aa02981e37d222c8109eeed41e2c845d46f59615"
+        },
+        "sources": [
+          {
+            "url": "https://aclanthology.org/2026.emnlp-main.1657/",
+            "locator": "Published bibliographic record; arXiv 2606.15017 is the same study"
+          },
+          {
+            "url": "https://aclanthology.org/2026.emnlp-main.1657.pdf",
+            "locator": "Sections 3–4, Tables 1–3 and Figure 2 (design and results), Section 8 and Appendices B/G (limits, baseline and variation)"
+          },
+          {
+            "url": "https://github.com/ServiceNow/budget-constrained-web-agents/blob/aa02981e37d222c8109eeed41e2c845d46f59615/README.md",
+            "locator": "Setup, studied configurations, run-specific storage, and official citation"
+          },
+          {
+            "url": "https://github.com/ServiceNow/budget-constrained-web-agents/blob/aa02981e37d222c8109eeed41e2c845d46f59615/LICENSE",
+            "locator": "Release license"
+          }
+        ],
+        "artifact": "Evaluation of online AWM workflows, ASI callable skills, and ReasoningBank strategy memory. These are the compared systems' retained artifacts, not a new evolution method.",
+        "feedback": "AWM and ASI induce candidates from successful trajectories; ASI also verifies generated skills. ReasoningBank distills strategies from successes and failures.",
+        "retention": "Later tasks retrieve workflows or strategies, or use verified skills from earlier tasks in the same run. The release documents run-specific workflow and skill stores.",
+        "evaluation": "Vanilla-IB allows 15 actor steps and prunes redundant observations; augmented actors get 10 steps plus modules. Across four WebArena domains, three models and three runs per domain/model, Vanilla-IB leads aggregate success for each model (Table 1); it ties ReasoningBank on WorkArena-L1 with Qwen 3.6-27B (Table 2).",
+        "reproducibility": "not-run",
+        "safety": "ASI uses generated executable code; isolate benchmark execution from production sites and credentials. Security and cross-session privacy were not assessed here; no external code executed",
+        "conflictOfInterest": "Author affiliations include ServiceNow AI Research, which publishes the implementation; WorkArena-L1 uses the ServiceNow platform. No curator connection identified",
+        "limitations": [
+          "Step caps approximate token matching; they do not enforce equal realized or per-task budgets. Vanilla-IB also changes context pruning, so the comparison does not isolate a causal retention effect.",
+          "The sequential tasks supply updates online; this is not a frozen held-out or matched reset-memory comparison. The benchmarks make limited demands on long-term memory and do not establish offline skill value, cross-benchmark artifact transfer or forgetting.",
+          "Results use three repeats in the reported settings; domain-level means and standard deviations are not uncertainty intervals for a universal method contrast. Tokens do not equal monetary or latency cost.",
+          "Official release is CC BY-SA 4.0. The inspected README documents WebArena AWM, ASI and Vanilla-IB; did not establish full ReasoningBank or WorkArena-L1 run parity. Only links and source notes are indexed."
+        ]
+      }
+    },
+    {
       "id": "https://arxiv.org/abs/2609.01345",
       "title": "Cheap Verifiers, Large Blind Spots",
       "section": "Benchmarks and Evaluation",

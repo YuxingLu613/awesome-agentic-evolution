@@ -3,7 +3,7 @@
 Generated from [README](../../README.md) and [evidence records](reviews.json).
 Do not edit directly: run `node scripts/build-survey-catalog.mjs`.
 
-186 distinct entries. Source profiles describe linked artifacts, not
+187 distinct entries. Source profiles describe linked artifacts, not
 publication status or evidence quality. Not-extracted means no structured
 extraction is recorded here; earlier editorial checks may still exist in GitHub.
 
@@ -11,7 +11,7 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | --- | ---: | ---: | ---: |
 | Start Here | 4 | 0 | 0 |
 | Resource Map | 140 | 15 | 0 |
-| Benchmarks and Evaluation | 35 | 3 | 0 |
+| Benchmarks and Evaluation | 36 | 4 | 0 |
 | Articles and Technical Posts | 3 | 0 | 0 |
 | Related Awesome Lists | 4 | 0 | 0 |
 
@@ -190,6 +190,7 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | [SEAGym: An Evaluation Environment for Self-Evolving LLM Agents](https://github.com/antropy-research/SEAGym) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
 | [StudyBench](https://github.com/thunlp/StudyBench) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
 | [tide-eval](https://github.com/Human-Agent-Society/tide-eval) | Longitudinal and adaptation evaluation | repository-only | not-extracted |
+| [Are Online Skill and Memory Modules Always Worth Their Tokens?](https://aclanthology.org/2026.emnlp-main.1657/) | Reliability and evaluation controls | paper-linked | source-checked |
 | [Cheap Verifiers, Large Blind Spots](https://arxiv.org/abs/2609.01345) | Reliability and evaluation controls | paper-linked | not-extracted |
 | [On the Fragility of Self-Improving Agents](https://github.com/SalesforceAIResearch/self-improve-fragility) | Reliability and evaluation controls | paper-linked | not-extracted |
 | [Phantom Gains](https://arxiv.org/abs/2608.20290) | Reliability and evaluation controls | paper-linked | not-extracted |
