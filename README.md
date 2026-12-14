@@ -809,6 +809,12 @@ unless an evidence record explicitly documents independent reproduction.
   and Lean verification feedback across 15 generations with a held-out miniF2F
   split.
   **Targets:** Co-evolution, Topology, Tools.
+- [SPLICE](https://arxiv.org/abs/2610.30790) —
+  [Code](https://github.com/SPLICE-Evolution/SPLICE). Retains reusable task
+  guidance after replay and validation, then updates policy weights through
+  reinforcement learning and distillation; the updated policy generates new
+  experience for guidance revision.
+  **Targets:** Co-evolution, Skills, Parameters.
 - [Task-CoEvolve](https://arxiv.org/abs/2608.20169) — Co-evolves harness code
   and validation-task sampling, focusing evaluation on discriminative tasks
   while retaining unbiased full-set estimates and reducing evaluation cost.

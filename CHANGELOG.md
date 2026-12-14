@@ -2,6 +2,15 @@
 
 All notable editorial updates are recorded here.
 
+## 2026-12-14
+
+### Field updates
+
+- Added SPLICE as skill–parameter co-evolution, with a source-checked card
+  separating replay-based candidate selection, validation-gated retention and
+  policy updates. Recorded mixed task results and replay-budget limits;
+  reproduction remains `not-run`.
+
 ## 2026-12-07
 
 ### Field updates

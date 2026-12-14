@@ -3735,6 +3735,81 @@
       "review": null
     },
     {
+      "id": "https://arxiv.org/abs/2610.30790",
+      "title": "SPLICE",
+      "section": "Resource Map",
+      "category": "Co-evolution",
+      "primaryTarget": "Co-evolution",
+      "targets": [
+        "Co-evolution",
+        "Skills",
+        "Parameters"
+      ],
+      "description": "Retains reusable task guidance after replay and validation, then updates policy weights through reinforcement learning and distillation; the updated policy generates new experience for guidance revision.",
+      "sources": [
+        {
+          "label": "SPLICE",
+          "url": "https://arxiv.org/abs/2610.30790"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/SPLICE-Evolution/SPLICE"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-14",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "Agentic Knowledge-Model Co-Evolution via Consistency Regularization",
+          "authors": [
+            "Sirui Chen",
+            "Zhining Liu",
+            "Chao Zhang",
+            "Jingrui He",
+            "Zheng Li"
+          ],
+          "year": 2026,
+          "venue": "arXiv preprint",
+          "doi": "10.48550/arXiv.2610.30790",
+          "version": "2610.30790v2, revised 2026-12-03; official code a3deca379981be9f2dc9bb626e03300270f29b4d"
+        },
+        "sources": [
+          {
+            "url": "https://arxiv.org/abs/2610.30790v2",
+            "locator": "Bibliographic record and version history"
+          },
+          {
+            "url": "https://arxiv.org/html/2610.30790v2",
+            "locator": "Sections 3.1–3.3, 4.1–4.2 and Table 1; Appendices A.1–A.3, B.3, F.3 and G.1"
+          },
+          {
+            "url": "https://github.com/SPLICE-Evolution/SPLICE/blob/a3deca379981be9f2dc9bb626e03300270f29b4d/README.md",
+            "locator": "Pinned official implementation documentation, split manifests, environment and training setup"
+          },
+          {
+            "url": "https://github.com/SPLICE-Evolution/SPLICE/blob/a3deca379981be9f2dc9bb626e03300270f29b4d/LICENSE",
+            "locator": "Implementation license"
+          }
+        ],
+        "artifact": "Reusable procedural guidance about how to solve tasks and trained policy weights persist across rounds. The demonstrated guidance is categorized as Skills; the paper uses the broader term knowledge.",
+        "feedback": "Task rewards on replays measure gains relative to current guidance; common gain favors improvements supported across alternative analyses of the same experience. A separate validation comparison decides whether to retain the consolidated revision.",
+        "retention": "Accept revised guidance only if validation improves; otherwise retain the previous guidance. Training uses GRPO and gated contrastive distillation; the updated policy supplies subsequent experience. The final model keeps the latest guidance that passes its validation gate, or uses none.",
+        "evaluation": "Author-reported tests use Qwen3.5-4B and 9B on LiveMath, LiveCode, SpreadSheet and WebShop with separate train, validation and test tasks. Table 1 reports the best four-task average among the tested training methods; the 4B spreadsheet result is below ReSkill.",
+        "reproducibility": "not-run",
+        "safety": "Code and spreadsheet evaluators execute generated outputs. The official release documents isolated benchmark execution; no independent containment, poisoning or rollback test was run.",
+        "conflictOfInterest": "The paper discloses that the work was done during an Amazon internship and lists an Amazon affiliation. No curator connection identified.",
+        "limitations": [
+          "The three analysis views replay the same experiences and are not independent trials. Correlated views weaken the disagreement penalty (Appendix F.3).",
+          "Three seeds are stated for training-free results; independent repetitions of the co-evolution training were not established. Task-level gains vary.",
+          "Per-correct-attempt token results do not establish end-to-end cost savings when candidate replays, validation and training are counted. Transfer of guidance alone is not transfer of the jointly trained system.",
+          "Paper is CC BY 4.0 and the pinned implementation is MIT. The release documents splits and setup; no experiment or release-parity check was run."
+        ]
+      }
+    },
+    {
       "id": "https://arxiv.org/abs/2608.20169",
       "title": "Task-CoEvolve",
       "section": "Resource Map",
