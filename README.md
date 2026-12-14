@@ -809,6 +809,12 @@ unless an evidence record explicitly documents independent reproduction.
   and Lean verification feedback across 15 generations with a held-out miniF2F
   split.
   **Targets:** Co-evolution, Topology, Tools.
+- [SPLICE](https://arxiv.org/abs/2610.30790) —
+  [Code](https://github.com/SPLICE-Evolution/SPLICE). Retains reusable task
+  guidance after replay and validation, then updates policy weights through
+  reinforcement learning and distillation; the updated policy generates new
+  experience for guidance revision.
+  **Targets:** Co-evolution, Skills, Parameters.
 - [Task-CoEvolve](https://arxiv.org/abs/2608.20169) — Co-evolves harness code
   and validation-task sampling, focusing evaluation on discriminative tasks
   while retaining unbiased full-set estimates and reducing evaluation cost.
@@ -844,6 +850,10 @@ general task benchmarks; none automatically demonstrates persistent learning.
   research repositories, hidden evaluators, 29 configurations, and every
   scored submission for testing whether agents can rewrite training
   algorithms.
+- [Are Self-Evolving Agents Continual Learners?](https://arxiv.org/abs/2610.25858) —
+  Evaluates retained harness updates across four drifting task streams,
+  separating aggregate improvement from interference with unseen tasks and
+  forgetting of earlier tasks.
 - [ASPIRE](https://arxiv.org/abs/2608.31111) — Hides expert-authored tasks
   behind vague goals and scores whether agents choose data, updates, and
   validation signals, exposing transfer and stability failures.
@@ -898,6 +908,10 @@ general task benchmarks; none automatically demonstrates persistent learning.
 
 ### Reliability and evaluation controls
 
+- [Are Online Skill and Memory Modules Always Worth Their Tokens?](https://aclanthology.org/2026.emnlp-main.1657/) —
+  [Code](https://github.com/ServiceNow/budget-constrained-web-agents).
+  Compares online workflow, skill, and memory updates against a longer-running
+  base agent on WebArena and WorkArena-L1, counting actor and module tokens.
 - [Cheap Verifiers, Large Blind Spots](https://arxiv.org/abs/2609.01345) —
   Audits self-improving verifier cascades with true-error controls, showing
   in-loop metrics can improve while delivered quality degrades under

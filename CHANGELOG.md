@@ -2,6 +2,36 @@
 
 All notable editorial updates are recorded here.
 
+## 2026-12-14
+
+### Field updates
+
+- Added SPLICE as skill–parameter co-evolution, with a source-checked card
+  separating replay-based candidate selection, validation-gated retention and
+  policy updates. Recorded mixed task results and replay-budget limits;
+  reproduction remains `not-run`.
+
+## 2026-12-07
+
+### Field updates
+
+- Added a budget-aware evaluation of online workflow, skill, and memory
+  reuse. The evidence card distinguishes approximate token matching from
+  a controlled estimate of the retained update's effect.
+- Recorded per-run variation, the online evaluation scope, and implementation
+  limits. Reproduction remains `not-run`; regenerated survey exports.
+
+## 2026-11-23
+
+### Field updates
+
+- Added Are Self-Evolving Agents Continual Learners? to longitudinal and
+  adaptation evaluation, with a source-checked card on retained harness state,
+  disjoint evaluation tasks, interference and forgetting.
+- Kept the single-model, short-stream and reproduction limits explicit;
+  repeated evaluation rollouts are not independent evolution runs.
+  Reproduction remains `not-run`; regenerated survey exports.
+
 ## 2026-11-16
 
 ### Field updates

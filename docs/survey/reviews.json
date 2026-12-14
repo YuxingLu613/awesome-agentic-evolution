@@ -1,4 +1,97 @@
 {
+  "https://arxiv.org/abs/2610.30790": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-14",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "Agentic Knowledge-Model Co-Evolution via Consistency Regularization",
+      "authors": ["Sirui Chen", "Zhining Liu", "Chao Zhang", "Jingrui He", "Zheng Li"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "doi": "10.48550/arXiv.2610.30790",
+      "version": "2610.30790v2, revised 2026-12-03; official code a3deca379981be9f2dc9bb626e03300270f29b4d"
+    },
+    "sources": [
+      {"url": "https://arxiv.org/abs/2610.30790v2", "locator": "Bibliographic record and version history"},
+      {"url": "https://arxiv.org/html/2610.30790v2", "locator": "Sections 3.1–3.3, 4.1–4.2 and Table 1; Appendices A.1–A.3, B.3, F.3 and G.1"},
+      {"url": "https://github.com/SPLICE-Evolution/SPLICE/blob/a3deca379981be9f2dc9bb626e03300270f29b4d/README.md", "locator": "Pinned official implementation documentation, split manifests, environment and training setup"},
+      {"url": "https://github.com/SPLICE-Evolution/SPLICE/blob/a3deca379981be9f2dc9bb626e03300270f29b4d/LICENSE", "locator": "Implementation license"}
+    ],
+    "artifact": "Reusable procedural guidance about how to solve tasks and trained policy weights persist across rounds. The demonstrated guidance is categorized as Skills; the paper uses the broader term knowledge.",
+    "feedback": "Task rewards on replays measure gains relative to current guidance; common gain favors improvements supported across alternative analyses of the same experience. A separate validation comparison decides whether to retain the consolidated revision.",
+    "retention": "Accept revised guidance only if validation improves; otherwise retain the previous guidance. Training uses GRPO and gated contrastive distillation; the updated policy supplies subsequent experience. The final model keeps the latest guidance that passes its validation gate, or uses none.",
+    "evaluation": "Author-reported tests use Qwen3.5-4B and 9B on LiveMath, LiveCode, SpreadSheet and WebShop with separate train, validation and test tasks. Table 1 reports the best four-task average among the tested training methods; the 4B spreadsheet result is below ReSkill.",
+    "reproducibility": "not-run",
+    "safety": "Code and spreadsheet evaluators execute generated outputs. The official release documents isolated benchmark execution; no independent containment, poisoning or rollback test was run.",
+    "conflictOfInterest": "The paper discloses that the work was done during an Amazon internship and lists an Amazon affiliation. No curator connection identified.",
+    "limitations": [
+      "The three analysis views replay the same experiences and are not independent trials. Correlated views weaken the disagreement penalty (Appendix F.3).",
+      "Three seeds are stated for training-free results; independent repetitions of the co-evolution training were not established. Task-level gains vary.",
+      "Per-correct-attempt token results do not establish end-to-end cost savings when candidate replays, validation and training are counted. Transfer of guidance alone is not transfer of the jointly trained system.",
+      "Paper is CC BY 4.0 and the pinned implementation is MIT. The release documents splits and setup; no experiment or release-parity check was run."
+    ]
+  },
+  "https://aclanthology.org/2026.emnlp-main.1657/": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-07",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "Are Online Skill and Memory Modules Always Worth Their Tokens? A Budget-Constrained Study of Web Agents",
+      "authors": ["Sina Hajimiri", "Masih Aminbeidokhti", "Jose Dolz", "Ismail Ben Ayed", "Issam H. Laradji", "Spandana Gella", "Nicolas Gontier"],
+      "year": 2026,
+      "venue": "EMNLP 2026",
+      "doi": "10.18653/2026.emnlp-main.1657",
+      "version": "ACL Anthology proceedings version, pp. 37676–37693; official repository aa02981e37d222c8109eeed41e2c845d46f59615"
+    },
+    "sources": [
+      {"url": "https://aclanthology.org/2026.emnlp-main.1657/", "locator": "Published bibliographic record; arXiv 2606.15017 is the same study"},
+      {"url": "https://aclanthology.org/2026.emnlp-main.1657.pdf", "locator": "Sections 3–4, Tables 1–3 and Figure 2 (design and results), Section 8 and Appendices B/G (limits, baseline and variation)"},
+      {"url": "https://github.com/ServiceNow/budget-constrained-web-agents/blob/aa02981e37d222c8109eeed41e2c845d46f59615/README.md", "locator": "Setup, studied configurations, run-specific storage, and official citation"},
+      {"url": "https://github.com/ServiceNow/budget-constrained-web-agents/blob/aa02981e37d222c8109eeed41e2c845d46f59615/LICENSE", "locator": "Release license"}
+    ],
+    "artifact": "Evaluation of online AWM workflows, ASI callable skills, and ReasoningBank strategy memory. These are the compared systems' retained artifacts, not a new evolution method.",
+    "feedback": "AWM and ASI induce candidates from successful trajectories; ASI also verifies generated skills. ReasoningBank distills strategies from successes and failures.",
+    "retention": "Later tasks retrieve workflows or strategies, or use verified skills from earlier tasks in the same run. The release documents run-specific workflow and skill stores.",
+    "evaluation": "Vanilla-IB allows 15 actor steps and prunes redundant observations; augmented actors get 10 steps plus modules. Across four WebArena domains, three models and three runs per domain/model, Vanilla-IB leads aggregate success for each model (Table 1); it ties ReasoningBank on WorkArena-L1 with Qwen 3.6-27B (Table 2).",
+    "reproducibility": "not-run",
+    "safety": "ASI uses generated executable code; isolate benchmark execution from production sites and credentials. Security and cross-session privacy were not assessed here; no external code executed",
+    "conflictOfInterest": "Author affiliations include ServiceNow AI Research, which publishes the implementation; WorkArena-L1 uses the ServiceNow platform. No curator connection identified",
+    "limitations": [
+      "Step caps approximate token matching; they do not enforce equal realized or per-task budgets. Vanilla-IB also changes context pruning, so the comparison does not isolate a causal retention effect.",
+      "The sequential tasks supply updates online; this is not a frozen held-out or matched reset-memory comparison. The benchmarks make limited demands on long-term memory and do not establish offline skill value, cross-benchmark artifact transfer or forgetting.",
+      "Results use three repeats in the reported settings; domain-level means and standard deviations are not uncertainty intervals for a universal method contrast. Tokens do not equal monetary or latency cost.",
+      "Official release is CC BY-SA 4.0. The inspected README documents WebArena AWM, ASI and Vanilla-IB; did not establish full ReasoningBank or WorkArena-L1 run parity. Only links and source notes are indexed."
+    ]
+  },
+  "https://arxiv.org/abs/2610.25858": {
+    "status": "source-checked",
+    "reviewedAt": "2026-11-23",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "Are Self-Evolving Agents Continual Learners?",
+      "authors": ["Xiaoyin Chen", "Yizheng Huang", "Yinglun Xu", "Ziyun Zhao", "Emmett McQuinn", "Julie Liu", "Hope Yao"],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "doi": "10.48550/arXiv.2610.25858",
+      "version": "2610.25858v1, submitted 2026-10-19; inspected 2026-11-23"
+    },
+    "sources": [
+      {"url": "https://arxiv.org/abs/2610.25858v1", "locator": "Bibliographic identity, v1 submission history and paper license"},
+      {"url": "https://arxiv.org/html/2610.25858v1", "locator": "Sections 2.2–4.2, equations 7–11 and Table 1; Appendices A and D–E (interleaving, implementation and interfaces)"}
+    ],
+    "artifact": "Evaluation study of persistent memory, prompts and controller workspaces; weights stay frozen. Indexed as longitudinal evaluation, not another evolution method.",
+    "feedback": "Binary task success; Meta-Harness accepts edits that improve active-sub-block validation accuracy.",
+    "retention": "One shared harness crosses unannounced task boundaries. ReasoningBank appends and retrieves memories; GEPA rewrites strategy prompts; Meta-Harness edits workspace files and code.",
+    "evaluation": "ReasoningBank, GEPA and Meta-Harness on Gemini 3.6 Flash; four BIRD/BFCL/ScienceWorld streams. Disjoint hold-outs evaluate frozen checkpoints with eight rollouts per instance. Table 1 reports gains alongside interference and forgetting.",
+    "reproducibility": "not-run",
+    "safety": "Editable controller code requires isolated execution; paper interfaces do not establish containment or poisoning resistance. No external code executed",
+    "conflictOfInterest": "Google DeepMind affiliations disclosed; no curator connection identified and no external COI declaration obtained",
+    "limitations": [
+      "One backbone and selected 100–200-task streams do not establish broad continual-learning performance. Eight evaluation rollouts are not independent evolution runs or stream-order replications.",
+      "Plasticity is block-end advantage over the seed, not gain since block entry. Disjoint task hold-outs do not establish absence of pretraining contamination or equal total update cost.",
+      "No first-party study implementation was verified in the inspected sources and targeted search; release parity and reproduction remain untested. Paper license: CC BY 4.0. Only links and source notes are indexed."
+    ]
+  },
   "https://arxiv.org/abs/2611.01977": {
     "status": "source-checked",
     "reviewedAt": "2026-11-16",

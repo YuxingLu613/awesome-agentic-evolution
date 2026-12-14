@@ -3,15 +3,15 @@
 Generated from [README](../../README.md) and [evidence records](reviews.json).
 Do not edit directly: run `node scripts/build-survey-catalog.mjs`.
 
-185 distinct entries. Source profiles describe linked artifacts, not
+188 distinct entries. Source profiles describe linked artifacts, not
 publication status or evidence quality. Not-extracted means no structured
 extraction is recorded here; earlier editorial checks may still exist in GitHub.
 
 | Section | Entries | Source-checked | Evidence-reviewed |
 | --- | ---: | ---: | ---: |
 | Start Here | 4 | 0 | 0 |
-| Resource Map | 140 | 15 | 0 |
-| Benchmarks and Evaluation | 34 | 2 | 0 |
+| Resource Map | 141 | 16 | 0 |
+| Benchmarks and Evaluation | 36 | 4 | 0 |
 | Articles and Technical Posts | 3 | 0 | 0 |
 | Related Awesome Lists | 4 | 0 | 0 |
 
@@ -165,6 +165,7 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | [SafeEvolve](https://github.com/MaoPopovich/SafeEvolve) | Co-evolution | paper-linked | not-extracted |
 | [SBCO: Self-Supervised, Verifier-Grounded Harness Optimization](https://arxiv.org/abs/2608.10157) | Co-evolution | paper-linked | not-extracted |
 | [Self-Modifying Lean Proof Agents](https://arxiv.org/abs/2607.17352) | Co-evolution | paper-linked | not-extracted |
+| [SPLICE](https://arxiv.org/abs/2610.30790) | Co-evolution | paper-linked | source-checked |
 | [Task-CoEvolve](https://arxiv.org/abs/2608.20169) | Co-evolution | paper-linked | not-extracted |
 | [VERSE](https://github.com/wzekai/VERSE) | Co-evolution | paper-linked | source-checked |
 | [WebEvolver](https://github.com/Tencent/SelfEvolvingAgent/tree/main/WebEvolver) | Co-evolution | paper-linked | not-extracted |
@@ -175,6 +176,7 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | --- | --- | --- | --- |
 | [AgentStream](https://github.com/Jasper-Yan/AgentStream) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
 | [AI4AI-Bench](https://arxiv.org/abs/2608.20318) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
+| [Are Self-Evolving Agents Continual Learners?](https://arxiv.org/abs/2610.25858) | Longitudinal and adaptation evaluation | paper-linked | source-checked |
 | [ASPIRE](https://arxiv.org/abs/2608.31111) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
 | [Continual Skill Bench](https://github.com/gtynnn060110-hash/continual-skill-bench-final) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
 | [EmbodiedCLBench](https://github.com/PKU-VaLuE-Lab/EmbodiedCLBench) | Longitudinal and adaptation evaluation | paper-linked | source-checked |
@@ -189,6 +191,7 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | [SEAGym: An Evaluation Environment for Self-Evolving LLM Agents](https://github.com/antropy-research/SEAGym) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
 | [StudyBench](https://github.com/thunlp/StudyBench) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
 | [tide-eval](https://github.com/Human-Agent-Society/tide-eval) | Longitudinal and adaptation evaluation | repository-only | not-extracted |
+| [Are Online Skill and Memory Modules Always Worth Their Tokens?](https://aclanthology.org/2026.emnlp-main.1657/) | Reliability and evaluation controls | paper-linked | source-checked |
 | [Cheap Verifiers, Large Blind Spots](https://arxiv.org/abs/2609.01345) | Reliability and evaluation controls | paper-linked | not-extracted |
 | [On the Fragility of Self-Improving Agents](https://github.com/SalesforceAIResearch/self-improve-fragility) | Reliability and evaluation controls | paper-linked | not-extracted |
 | [Phantom Gains](https://arxiv.org/abs/2608.20290) | Reliability and evaluation controls | paper-linked | not-extracted |
