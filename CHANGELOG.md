@@ -2,6 +2,18 @@
 
 All notable editorial updates are recorded here.
 
+## 2026-12-21
+
+### Field updates
+
+- Added an evaluation study separating feedback-specific repair from
+  related-task improvement and net held-out performance after agent revision.
+  Recorded negative and model-dependent findings, selection effects and
+  evaluation limits in a source-checked card; reproduction remains `not-run`.
+- Linked the ACL 2026 proceedings version of the existing Mem²Evolve entry,
+  retaining its preprint link without counting a second resource or upgrading
+  its evidence status.
+
 ## 2026-12-14
 
 ### Field updates

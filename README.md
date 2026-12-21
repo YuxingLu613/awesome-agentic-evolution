@@ -580,7 +580,8 @@ unless an evidence record explicitly documents independent reproduction.
   only in an isolated sandbox.
   **Targets:** Tools.
 - [Mem²Evolve](https://buaa-irip-llm.github.io/Mem2Evolve/) —
-  [Paper](https://arxiv.org/abs/2604.10923). Couples experience distillation
+  [Paper](https://aclanthology.org/2026.acl-long.952/),
+  [Preprint](https://arxiv.org/abs/2604.10923). Couples experience distillation
   with dynamic creation of tools and expert agents.
   **Targets:** Tools, Memory, Skills, Co-evolution.
 - [SciToolAgent-Evo](https://arxiv.org/abs/2607.28692) — Evolves an
@@ -916,6 +917,10 @@ general task benchmarks; none automatically demonstrates persistent learning.
   Audits self-improving verifier cascades with true-error controls, showing
   in-loop metrics can improve while delivered quality degrades under
   blind-spot feedback.
+- [Does Failure Feedback Direct Agent Self-Modification?](https://arxiv.org/abs/2610.14662) —
+  Separates repair of the reported failure, related-task improvement, and
+  held-out net gains using DGM logs and controlled instruction-revision
+  experiments. Isolate executable revisions.
 - [On the Fragility of Self-Improving Agents](https://github.com/SalesforceAIResearch/self-improve-fragility) —
   [Paper](https://arxiv.org/abs/2608.18066). Re-evaluates memory-based
   self-improving agents across repeated runs and shuffled task orders,
