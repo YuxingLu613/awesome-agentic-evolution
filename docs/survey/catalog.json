@@ -2651,7 +2651,7 @@
         "Skills",
         "Co-evolution"
       ],
-      "description": "Couples experience distillation with dynamic creation of tools and expert agents.",
+      "description": ", . Couples experience distillation with dynamic creation of tools and expert agents.",
       "sources": [
         {
           "label": "Mem²Evolve",
@@ -2659,6 +2659,10 @@
         },
         {
           "label": "Paper",
+          "url": "https://aclanthology.org/2026.acl-long.952/"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2604.10923"
         }
       ],
@@ -4526,6 +4530,62 @@
       "sourceProfile": "paper-linked",
       "evidenceStatus": "not-extracted",
       "review": null
+    },
+    {
+      "id": "https://arxiv.org/abs/2610.14662",
+      "title": "Does Failure Feedback Direct Agent Self-Modification?",
+      "section": "Benchmarks and Evaluation",
+      "category": "Reliability and evaluation controls",
+      "primaryTarget": null,
+      "targets": [],
+      "description": "Separates repair of the reported failure, related-task improvement, and held-out net gains using DGM logs and controlled instruction-revision experiments. Isolate executable revisions.",
+      "sources": [
+        {
+          "label": "Does Failure Feedback Direct Agent Self-Modification?",
+          "url": "https://arxiv.org/abs/2610.14662"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-21",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "Does Failure Feedback Direct Agent Self-Modification?",
+          "authors": [
+            "Rong He"
+          ],
+          "year": 2026,
+          "venue": "arXiv preprint",
+          "doi": "10.48550/arXiv.2610.14662",
+          "version": "2610.14662v1, submitted 2026-10-10; arXiv ancillary-file listing inspected 2026-12-21"
+        },
+        "sources": [
+          {
+            "url": "https://arxiv.org/abs/2610.14662v1",
+            "locator": "Bibliographic record, submission date, and ancillary-file listing"
+          },
+          {
+            "url": "https://arxiv.org/html/2610.14662v1",
+            "locator": "Selected passages in Sections 2–5; Tables 1, 5–6, Figure 8, Section 7.4, Data and Code Availability and Author Contributions"
+          }
+        ],
+        "artifact": "Evaluation of retained coding-agent variants, revised instruction modules and executable helper libraries; not a new method entry.",
+        "feedback": "Compares edits informed by selected failures against repair of other parent failures, and experimentally varies which failure the editor sees.",
+        "retention": "DGM archives agent descendants after staged evaluation. The controlled study compares whole or localized revisions, development-set screening and successive revisions.",
+        "evaluation": "Across 145 eligible DGM modifications, target repair was 8.3% versus 11.6% for other failures (difference -3.3 percentage points, 95% CI -8.2 to +2.0). Target feedback versus another same-category failure raised target repair by 20.0 points for Qwen3-4B; Phi-4-mini (+6.7) and the tool agent (-0.8) showed no significant advantage (Table 6).",
+        "reproducibility": "not-run",
+        "safety": "Experiments edit instructions and executable helpers. Keep scoring independent of the editable agent and isolate code execution; containment was not independently assessed.",
+        "conflictOfInterest": "Sole author Rong He discloses Claude assistance with literature, design discussion, polishing and visualization. No curator connection identified.",
+        "limitations": [
+          "DGM analysis conditions on working and evaluated descendants; the target must not affect viability or evaluation selection under the null. Dependent lineages and one evaluation per agent limit inference.",
+          "Study 2 separates diagnosis/development/test tasks; pilot test scores informed sample size under a pre-specified rule, so describe that exposure. The logged plan is not an independent registry.",
+          "A target repair is not evidence of causal diagnosis or improved generalization. Planted faults, synthetic tool tasks, oracle localization and small models constrain transfer; small effects face inference variability.",
+          "At a matched 2,880-item evaluation budget for GEPA and whole-rewrite search, eight-step loops and GEPA had similar mean held-out scores (Section 5.5). Limited runs and one planted cause cannot establish equivalence; item count is not total compute.",
+          "ArXiv lists code, derived data and analysis plans; paper describes MLX/CUDA dependencies and omits Study-2 output text. No ancillary scripts were executed or contents comprehensively audited. Paper has an arXiv non-exclusive license; no code or data copied."
+        ]
+      }
     },
     {
       "id": "https://github.com/SalesforceAIResearch/self-improve-fragility",
