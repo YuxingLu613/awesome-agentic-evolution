@@ -433,7 +433,10 @@ unless an evidence record explicitly documents independent reproduction.
   reward-hacking candidates, and reports held-out transfer from a reproducible
   27-task demo.
   **Targets:** Skills, Tools, Topology.
-- [CASCADE](https://www.nature.com/articles/s42256-026-01350-5) — [Preprint](https://arxiv.org/abs/2512.23880). Saves verified scientific workflows for later runs and tests whether a different model can use them on repeated or related tasks. Run in isolation.
+- [CASCADE](https://arxiv.org/abs/2512.23880) —
+  [Nature Machine Intelligence 2026 · published abstract](https://api.crossref.org/works/10.1038/s42256-026-01350-5).
+  Saves verified scientific workflows and tests cross-model reuse on repeated
+  or related tasks in the journal version. Run in isolation.
   **Targets:** Skills.
 - [Coalition-Aware Skill Reliability](https://arxiv.org/abs/2608.22610) —
   Audits coalition-level skill contributions and masks transfer-harmful

@@ -1483,7 +1483,7 @@
     "reproducibility": "not-run",
     "conflictOfInterest": "No affiliation with the cited work identified in this extraction; no independent human conflict review."
   },
-  "https://www.nature.com/articles/s42256-026-01350-5": {
+  "https://arxiv.org/abs/2512.23880": {
     "status": "source-checked",
     "reviewedAt": "2026-12-26",
     "reviewer": "Codex (AI-assisted extraction; no independent human review)",
@@ -1500,12 +1500,16 @@
       "year": 2026,
       "venue": "Nature Machine Intelligence 8, 1912–1926",
       "doi": "10.1038/s42256-026-01350-5",
-      "version": "Published paper; selected sections and tables checked"
+      "version": "Journal version, 16 December 2026, DOI 10.1038/s42256-026-01350-5. The earlier author manuscript is not the source of the transfer numbers."
     },
     "sources": [
       {
-        "url": "https://www.nature.com/articles/s42256-026-01350-5",
-        "locator": "Results, memory-on comparison (Self-Mem and Trans-Mem, following Table 1); Methods, benchmark evaluation and repetitions."
+        "url": "https://api.crossref.org/works/10.1038/s42256-026-01350-5",
+        "locator": "Publisher-deposited abstract (Crossref message.abstract), 116 tasks and transfer rates. Indexed journal text: Results after Table 1 (Self-Mem and Trans-Mem); Methods, evaluation and repetitions. Publisher page returned HTTP 503 on recheck."
+      },
+      {
+        "url": "https://arxiv.org/html/2512.23880v2",
+        "locator": "Earlier author manuscript, v2. The journal transfer comparison was not located in this version."
       }
     ],
     "artifact": "Reusable executable procedures stored in a shared memory. The store is not counted as a second evolving capability.",

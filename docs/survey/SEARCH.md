@@ -119,6 +119,10 @@ Check the [NeurIPS program](https://neurips.cc/Downloads/2026) by exact title.
   requires full-text extraction. Publisher access can vary: selected
   OpenReview and Nature passages were checked via indexed copies. A record
   link is not confirmation of every table in the final text.
+  The CASCADE journal page returned 503 on recheck. The publisher's
+  [Crossref record](https://api.crossref.org/works/10.1038/s42256-026-01350-5) contains the full
+  journal abstract and both transfer figures under `message.abstract`.
+  Use DOI `10.1038/s42256-026-01350-5` for citation, not the earlier preprint.
 
 ### Reconcile the denominators
 

@@ -116,7 +116,7 @@ By primary placement only, including background methods. Co-evolution is a relat
 | [Agent Workflow Memory (AWM)](https://proceedings.mlr.press/v267/wang25bx.html) | Skills | paper-linked | source-checked |
 | [AgentDescent](https://github.com/Birfy/agentdescent) | Skills | paper-linked | not-extracted |
 | [cambium](https://github.com/debarshi29/cambium) | Skills | repository-only | not-extracted |
-| [CASCADE](https://www.nature.com/articles/s42256-026-01350-5) | Skills | paper-linked | source-checked |
+| [CASCADE](https://arxiv.org/abs/2512.23880) | Skills | paper-linked | source-checked |
 | [Coalition-Aware Skill Reliability](https://arxiv.org/abs/2608.22610) | Skills | paper-linked | not-extracted |
 | [COBRA-Skills](https://github.com/Jerry-LuP/COBRA-Skills) | Skills | repository-only | not-extracted |
 | [CoEvoSkills](https://github.com/Zhang-Henry/CoEvoSkills) | Skills | paper-linked | not-extracted |

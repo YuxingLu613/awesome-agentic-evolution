@@ -61,7 +61,7 @@ but no RL. The two contrasts do not establish an additive effect.
 | --- | --- | --- |
 | The problem | Retry history, as in [Reflexion](https://github.com/noahshinn/reflexion) | Cumulative solves capture recovery; new-task learning needs another split. |
 | The type of problem | Instance, as in LearnAct | Near transfer does not certify long-term retention. |
-| Access to a fixed skill store | Reader model, as in [CASCADE](https://www.nature.com/articles/s42256-026-01350-5) | A new reader can exploit a donor's procedures even when the tasks are familiar. Test unseen task families separately. |
+| Access to a fixed skill store | Reader model, as in [CASCADE, journal abstract](https://api.crossref.org/works/10.1038/s42256-026-01350-5) | A new reader can exploit a donor's procedures even when the tasks are familiar. Test unseen task families separately. |
 | The agent configuration | Partner or curriculum | Compare with a frozen partner and matched task exposure before attributing progress to co-evolution. |
 
 To test a lineage, choose a training boundary, snapshot the artifact and
