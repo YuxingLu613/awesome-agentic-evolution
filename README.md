@@ -198,10 +198,12 @@ unless an evidence record explicitly documents independent reproduction.
   into reusable method-level rules, retains them across interactions, and
   reduces attack success across four families while preserving benign utility.
   **Targets:** Memory.
+- [A-Mem](https://proceedings.neurips.cc/paper_files/paper/2025/hash/19909c36f51abc4856b4560aff3d36d6-Abstract-Conference.html) — Links new interaction notes to earlier memories and revises their context, keywords and tags for future retrieval. Evaluated on dialogue recall, not autonomous task execution.
+  **Targets:** Memory.
 - [APEx: Distillation of Agent Procedural Experience](https://arxiv.org/abs/2609.02253) — [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.1105/). Distills trajectory memories
   into procedural skills, then adapts a research planner with reward-guided
   test-time reinforcement learning across seven benchmarks.
-  **Targets:** Memory, Parameters.
+  **Targets:** Memory, Skills, Parameters.
 - [Areev](https://github.com/AreevAI/areev) — Uses deterministic,
   evidence-citing analyzers to propose memory changes, requires named
   approval, stores inverse records, and remeasures outcomes so regressions can
@@ -386,6 +388,8 @@ unless an evidence record explicitly documents independent reproduction.
 
 ### Skills
 
+- [Agent Workflow Memory (AWM)](https://proceedings.mlr.press/v267/wang25bx.html) — Distills reusable web procedures from demonstrations or trajectories a model judges successful, then supplies those procedures to guide later tasks.
+  **Targets:** Skills.
 - [AgentDescent](https://github.com/Birfy/agentdescent) —
   [Paper](https://doi.org/10.5281/zenodo.22348027).
   Evolves skills, prompts, harness modules, and verifiers through parallel
@@ -430,6 +434,8 @@ unless an evidence record explicitly documents independent reproduction.
 - [From Memory to Skills](https://arxiv.org/abs/2607.16621) — [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.1637/). Governs the
   evidence-grounded conversion of retained traces into callable skills.
   **Targets:** Skills, Memory.
+- [GRASP](https://aclanthology.org/2026.emnlp-main.452/) — Proposes edits to a bounded skill library after failures, accepting only net improvements that do not increase regressions on a development probe.
+  **Targets:** Skills.
 - [HypoForge](https://arxiv.org/abs/2608.25770) — Learns reusable scientific
   skills from stage-specific critique and execution outcomes, enabling
   continual improvement without fine-tuning and outperforming framework and
@@ -440,10 +446,8 @@ unless an evidence record explicitly documents independent reproduction.
   cross-task and regression-aware gains on coding-agent tasks.
   **Targets:** Skills, Topology.
 - [Meta Context Engineering (MCE)](https://github.com/metaevo-ai/meta-context-engineering) —
-  [ICML 2026](https://proceedings.mlr.press/v306/ye26g.html) · [Preprint](https://arxiv.org/abs/2601.21557). Co-evolves context-engineering
-  skills and context artifacts through agentic crossover and bi-level
-  optimization, with released artifacts and five-domain offline/online
-  evaluation.
+  [ICML 2026](https://proceedings.mlr.press/v306/ye26g.html) · [Preprint](https://arxiv.org/abs/2601.21557). Optimizes context-engineering skills and context artifacts offline;
+  the online comparison uses fixed skills or no skills.
   **Targets:** Skills, Knowledge.
 - [MUSE-Autoskill](https://arxiv.org/abs/2605.27366) — Treats skills as
   testable, reusable assets that are refined across tasks.
@@ -581,6 +585,10 @@ unless an evidence record explicitly documents independent reproduction.
   feedback, and evaluates reusable capability growth across later tasks. Run
   only in an isolated sandbox.
   **Targets:** Tools.
+- [DynaSaur](https://proceedings.colm.cc/paper_files/paper/2025/hash/ffe44976d273c8e5bb4b9ae2ebe746e2-Abstract-Conference.html) — Builds a retrievable library of generated Python functions across episodes, freezing accumulation for the main GAIA test. Run in isolation.
+  **Targets:** Tools.
+- [GATE](https://aclanthology.org/2026.acl-long.87/) — Retains tools used in correct solutions, records their calls, merges overlapping functions and prunes the library by usage. Run in isolation.
+  **Targets:** Tools.
 - [Mem²Evolve](https://buaa-irip-llm.github.io/Mem2Evolve/) —
   [Paper](https://aclanthology.org/2026.acl-long.952/),
   [Preprint](https://arxiv.org/abs/2604.10923). Couples experience distillation
@@ -591,6 +599,8 @@ unless an evidence record explicitly documents independent reproduction.
   contrastive trajectories and bandit-gated acquisition, evaluated on 900
   OpenSciToolBench tasks.
   **Targets:** Tools, Knowledge, Memory.
+- [Tool-Making and Self-Evolving LLM Agents in Low-Latency Systems](https://aclanthology.org/2026.emnlp-industry.154/) — Repairs generated tools against labeled cases, reuses versioned tools for alarm triage and routes drift-triggered revisions through manual review. Industry track. Run in isolation.
+  **Targets:** Tools.
 
 ### Topology
 
@@ -612,10 +622,12 @@ unless an evidence record explicitly documents independent reproduction.
   search with statistical quality, safety, canary, promotion, and rollback
   gates, publishing deterministic fixtures and reproducible reports.
   **Targets:** Topology.
+- [AFlow](https://proceedings.iclr.cc/paper_files/paper/2025/hash/5492ecbce4439401798dcd2c90be94cd-Abstract-Conference.html) — Searches workflow programs using execution feedback and reuses the selected control flow on separate problems. Run in isolation.
+  **Targets:** Topology.
 - [AgentSquare](https://github.com/tsinghua-fib-lab/AgentSquare) —
   [ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/0ae94013da7cd459402fd77874e09ee3-Abstract-Conference.html) · [Preprint](https://arxiv.org/abs/2410.06153). Searches a modular space of
   planning, reasoning, tool-use, and memory components.
-  **Targets:** Topology, Memory, Skills, Tools.
+  **Targets:** Topology.
 - [AutoDesign](https://github.com/Yaxin9Luo/AutoDesign) —
   [Paper](https://arxiv.org/abs/2608.13560). Learns a reusable design harness
   around fixed models, retaining one-component updates only when training
@@ -781,7 +793,7 @@ unless an evidence record explicitly documents independent reproduction.
 - [Group-Evolving Agents (GEA)](https://github.com/UCSB-AI/GEA) —
   [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/87b321515dc33137ffcc5d1654b7d182-Abstract-Conference.html) · [Preprint](https://arxiv.org/abs/2602.04837). Evolves populations of agent
   workflows and tools through archived experience sharing, retaining
-  cross-lineage improvements on held-out coding benchmarks. Run only in an
+  viable descendants after staged coding evaluations. Run only in an
   isolated sandbox.
   **Targets:** Co-evolution, Topology, Tools.
 - [HELIX](https://github.com/HKUDS/HELIX) —

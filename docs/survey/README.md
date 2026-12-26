@@ -64,11 +64,11 @@ engineering section without supplying a verified effectiveness claim.
 
 ## Current maturity
 
-The 2026-09-08 restructuring introduces a complete generated inventory and
-seven source-checked seed records spanning the six targets and Co-evolution.
-The seed checks cover bibliographic pages and abstracts, **not full-paper
-extraction or experimental reproduction**. Counts in the inventory measure
-index coverage and extraction status, not scientific quality.
+The first seven seed cards now include selected methods, results and
+limitations. Newer cards may also contain a seven-field comparison.
+These are author-reported results with specific source locations, **not
+independent human verification or reproduction**. Use the generated
+[inventory](catalog.md) for current status counts.
 
 The [Roadmap](../../ROADMAP.md) still requires verified core research entries,
 stable taxonomy reviews, active section leads, comparable evidence tables, and

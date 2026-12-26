@@ -8,8 +8,8 @@ card. Claim a task in a focused PR and link the resulting evidence card/review.
 
 | Resource or group | Question to resolve | Completion evidence |
 | --- | --- | --- |
-| [AgentSquare](https://arxiv.org/abs/2410.06153) | Does searching a memory/tool-use module change memory contents or tools, or only topology? | Map each secondary label to an independently retained artifact |
-| [APEx](https://arxiv.org/abs/2609.02253), [MemSkill](https://arxiv.org/abs/2602.02474), [From Memory to Skills](https://arxiv.org/abs/2607.16621) | Where does episodic memory end and a learned procedure begin? Which trainable components also update? | Method-section and artifact-level classification |
+| [GATE](https://aclanthology.org/2026.acl-long.87/) | Are tool creation and evaluation examples disjoint? | Reconcile Section 4 and Appendix A.2 split counts and check the MATH overlap before quantitative synthesis |
+| [MemSkill](https://arxiv.org/abs/2602.02474), [From Memory to Skills](https://arxiv.org/abs/2607.16621) | Where does episodic memory end and a learned procedure begin? Which trainable components also update? | Method-section and artifact-level classification |
 | [MCE](https://arxiv.org/abs/2601.21557) | Are context artifacts factual knowledge, procedural skills, or harness functions? | Separate bi-level operators and offline versus online evaluation |
 | [Mem²Evolve](https://arxiv.org/abs/2604.10923), [SciToolAgent-Evo](https://arxiv.org/abs/2607.28692) | Are skill, memory, graph, and tool updates distinct artifacts? | Per-artifact update/retention evidence |
 | [COBRA-Skills](https://github.com/Jerry-LuP/COBRA-Skills), [skill-up](https://github.com/alibaba/skill-up) | Does the retained process establish coupled adaptation, rather than skill search or an editable test suite alone? | Identify both changing parties and their coupling; keep or remove Co-evolution accordingly |
@@ -20,7 +20,9 @@ card. Claim a task in a focused PR and link the resulting evidence card/review.
 
 ## Priority 2 — Comparable evidence, not more links
 
-- Complete full-paper extraction for the seven [seed cards](EVIDENCE.md).
+- Audit the seven expanded [seed cards](EVIDENCE.md) against the full papers.
+  [AgentSquare and APEx](../TAXONOMY.md#decisions-recorded-on-2026-12-26)
+  have source-based editorial decisions, not human sign-off.
 - Prioritize Knowledge and Tools coverage using the [inventory](catalog.md),
   without expanding tags merely to balance category counts.
 - Separate research evidence from repository-only demos; inspect whether

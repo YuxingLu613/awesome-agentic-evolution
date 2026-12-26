@@ -38,3 +38,18 @@ Use bibliographic identity first and test the science separately.
   A repository linking another team's work is not necessarily its release:
   leave reef-eval and tide-eval separate from AgentStream pending lineage
   evidence. Do not count these implementations as independent studies.
+
+## 2. Search by the retained object
+
+Searches included `"Agent Workflow Memory" ICML`, `"DynaSaur" COLM`,
+`"agentic memory" NeurIPS`, `"AFlow" workflow ICLR`, `"AgentSquare" memory`,
+`"APEx" distillation experience` and tool creation, library pruning, skill
+evolution and regression on ACL Anthology. Search by mechanism as well as
+title: a workflow can be a reusable procedure or a routing graph.
+
+- Check the Methods, main comparisons and ablations separately. Follow the
+  [boundary decisions](../TAXONOMY.md#decisions-recorded-on-2026-12-26)
+  and the per-study source locators in the [matrix](EVIDENCE.md).
+- Flag GATE for split review; keep the low-latency study in Industry.
+  A-Mem tests recall, not success on an autonomous task. Do not infer
+  persistent improvement from static tool selection or a single repair.

@@ -5,6 +5,23 @@ import { fileURLToPath } from "node:url";
 const SECTIONS = ["Start Here", "Resource Map", "Benchmarks and Evaluation", "Articles and Technical Posts", "Related Awesome Lists"];
 const TARGETS = ["Parameters", "Memory", "Knowledge", "Skills", "Tools", "Topology", "Co-evolution"];
 const LINKS = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
+const PAPER_HOSTS = new Set([
+  "arxiv.org", "aclanthology.org", "openreview.net", "mlanthology.org",
+  "proceedings.iclr.cc", "proceedings.mlr.press", "proceedings.neurips.cc",
+  "proceedings.colm.cc", "ijcai.org", "www.ijcai.org"
+]);
+const COMPARISON = {
+  backbone: "Backbone", tasksAndSplits: "Tasks and exposure", baseline: "Control",
+  updateBudget: "Update budget", metrics: "Outcome", uncertainty: "Uncertainty",
+  transferAndForgetting: "Transfer and forgetting"
+};
+
+function linksPaper({ label, url }) {
+  const { hostname, pathname } = new URL(url);
+  return label === "Paper" || PAPER_HOSTS.has(hostname) ||
+    (hostname === "www.nature.com" && pathname.startsWith("/articles/")) ||
+    /\.pdf$/i.test(pathname);
+}
 
 function sourceKey(value) {
   const url = new URL(value);
@@ -33,12 +50,12 @@ function validateReview(review, id) {
   for (const source of review.sources) {
     if (!/^https?:\/\//.test(source.url) || !source.locator?.trim()) throw new Error(`Missing review source locator: ${id}`);
   }
-  if (review.status === "evidence-reviewed") {
-    const comparisonFields = ["backbone", "tasksAndSplits", "baseline", "updateBudget", "metrics", "uncertainty", "transferAndForgetting"];
-    if (!/^https:\/\/github\.com\//.test(review.humanReviewUrl ?? "")
-        || comparisonFields.some((key) => !review.comparison?.[key]?.trim())) {
-      throw new Error(`Evidence-reviewed record needs comparison fields and a public human review: ${id}`);
-    }
+  if (review.status === "evidence-reviewed" && !/^https:\/\/github\.com\//.test(review.humanReviewUrl ?? "")) {
+    throw new Error(`Evidence-reviewed record needs a public human review: ${id}`);
+  }
+  if ((review.comparison !== undefined || review.status === "evidence-reviewed") &&
+      Object.keys(COMPARISON).some(key => !review.comparison?.[key]?.trim())) {
+    throw new Error(`Incomplete comparison in review: ${id}`);
   }
 }
 
@@ -78,7 +95,7 @@ export function buildCatalog(readme, reviews = {}) {
     } else if (targets.length) throw new Error(`Targets belong in the Resource Map: ${title}`);
     const description = text.split(/\*\*Targets:\*\*/)[0].replace(LINKS, "").replace(/^\s*-\s*[—-]?\s*/, "").replace(/^[.·\s]+/, "").trim();
     if (section !== "Related Awesome Lists" && (!description || description.split(/\s+/).length > 30)) throw new Error(`Description must contain 1–30 words: ${title}`);
-    const paperLinked = linked.some(s => s.label === "Paper" || /(?:arxiv\.org|aclanthology\.org|openreview\.net)/.test(new URL(s.url).hostname) || /\.pdf(?:$|\?)/.test(s.url));
+    const paperLinked = linked.some(linksPaper);
     const sourceProfile = paperLinked ? "paper-linked" : linked.some(s => new URL(s.url).hostname === "github.com") ? "repository-only" : "web-only";
     const review = reviews[id] ?? null;
     if (review) validateReview(review, id);
@@ -120,6 +137,14 @@ function renderEvidence(catalog) {
     const v = r.review;
     result += `\n## ${r.title}\n\nStatus: ${r.evidenceStatus}; checked ${v.reviewedAt} by ${v.reviewer}.\n\n`;
     if (v.bibliography) result += `Citation identity: ${v.bibliography.title} (${v.bibliography.year}).\n\n`;
+    if (v.bibliography?.venue) result += `Venue / version: ${v.bibliography.venue}. ${v.bibliography.version ?? ""}`.trimEnd() + "\n\n";
+    if (v.comparison) {
+      result += "| Comparison | Evidence and limits |\n| --- | --- |\n";
+      for (const [key, label] of Object.entries(COMPARISON)) {
+        result += `| ${label} | ${cell(v.comparison[key])} |\n`;
+      }
+      result += "\n";
+    }
     result += `Retention: ${v.retention}\n\nReproduction: ${v.reproducibility}. Safety: ${v.safety}. COI: ${v.conflictOfInterest}.\n\nSources inspected:\n\n`;
     for (const s of v.sources) result += `- [${s.locator}](${s.url})\n`;
     result += "\nLimitations / next extraction:\n\n" + v.limitations.map(s => `- ${s}`).join("\n") + "\n";

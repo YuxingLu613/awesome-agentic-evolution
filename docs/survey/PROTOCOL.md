@@ -87,6 +87,12 @@ GitHub human-review URL and comparison fields: `backbone`, `tasksAndSplits`,
 Passing that schema does not verify the truth of the contents; the reviewer
 must check the source. Any “not reported” field must constrain the claim.
 
+An extractor may populate the same seven comparison fields for a
+source-checked or disputed paper. Provide the full set when doing so. The
+generator displays the comparison without promoting the review. Use the
+published version as the citation when possible, but explicitly identify
+any different version used to extract numbers or inspect an appendix.
+
 ## 5. Comparison controls
 
 Before treating two results as comparable, check:

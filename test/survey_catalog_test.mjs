@@ -37,6 +37,14 @@ test("exports every resource once, preserves attached sources, and excludes navi
   assert.equal(memory.review, null);
 });
 
+test("a proceedings link is a paper source, not a claim of review", () => {
+  for (const host of ["proceedings.mlr.press", "proceedings.neurips.cc", "proceedings.iclr.cc", "proceedings.colm.cc", "www.nature.com"]) {
+    const item = buildCatalog(readme.replace("github.com/example/tool", host + "/articles/example")).resources[2];
+    assert.equal(item.sourceProfile, "paper-linked");
+    assert.equal(item.evidenceStatus, "not-extracted");
+  }
+});
+
 test("rejects primary targets that disagree with the category", () => {
   assert.throws(() => buildCatalog(readme.replace("Memory, Skills.", "Skills, Memory.")), /primary target/i);
 });
@@ -85,6 +93,9 @@ test("exports recorded source checks without turning them into reproduction clai
     .resources.find(({ title }) => title === "Memory A");
   assert.equal(resource.evidenceStatus, "source-checked");
   assert.equal(resource.review.reproducibility, "not-run");
+  assert.throws(() => buildCatalog(readme, {
+    [resource.id]: { ...review, comparison: { baseline: "Frozen" } }
+  }), /Incomplete comparison/);
 });
 
 test("writes deterministic exports and reports staleness without modifying files", async (context) => {

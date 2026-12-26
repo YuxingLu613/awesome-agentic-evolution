@@ -9,6 +9,10 @@ All notable editorial updates are recorded here.
 - 1. Reconciled selected preprints and code releases with formal publications.
   Kept the original resource IDs and separated publication, extraction and
   reproduction. See the [search record](docs/survey/SEARCH.md) for scope and gaps.
+- 2. Added methods spanning memory, skills, tools and workflow search.
+  Clarified APEx and AgentSquare, separated offline and online MCE, and
+  qualified the GEA evaluation. Show comparison fields directly in evidence
+  cards and recognize formal proceedings links in the catalog.
 
 ## 2026-12-21
 

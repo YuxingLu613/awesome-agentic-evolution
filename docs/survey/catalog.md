@@ -3,14 +3,14 @@
 Generated from [README](../../README.md) and [evidence records](reviews.json).
 Do not edit directly: run `node scripts/build-survey-catalog.mjs`.
 
-189 distinct entries. Source profiles describe linked artifacts, not
+196 distinct entries. Source profiles describe linked artifacts, not
 publication status or evidence quality. Not-extracted means no structured
 extraction is recorded here; earlier editorial checks may still exist in GitHub.
 
 | Section | Entries | Source-checked | Evidence-reviewed |
 | --- | ---: | ---: | ---: |
 | Start Here | 4 | 0 | 0 |
-| Resource Map | 141 | 16 | 0 |
+| Resource Map | 148 | 30 | 0 |
 | Benchmarks and Evaluation | 37 | 5 | 0 |
 | Articles and Technical Posts | 3 | 0 | 0 |
 | Related Awesome Lists | 4 | 0 | 0 |
@@ -37,11 +37,12 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | [GenRubric](https://github.com/foggpoy/GenRubric) | Parameters | paper-linked | not-extracted |
 | [PCPO: Population-Curated Policy Optimization](https://arxiv.org/abs/2609.38757) | Parameters | paper-linked | source-checked |
 | [RecurSE: Bounded Recursive Self-Evaluation for LLM Rubric Judges](https://arxiv.org/abs/2608.24231) | Parameters | paper-linked | not-extracted |
-| [Self-Rewarding Language Models](https://arxiv.org/abs/2401.10020) | Parameters | paper-linked | not-extracted |
+| [Self-Rewarding Language Models](https://arxiv.org/abs/2401.10020) | Parameters | paper-linked | source-checked |
 | [STaR](https://arxiv.org/abs/2203.14465) | Parameters | paper-linked | source-checked |
 | [WebWorld](https://arxiv.org/abs/2608.30530) | Parameters | paper-linked | not-extracted |
 | [A Self-Evolving Multi-Agent Framework Defense against LLM Jailbreak Attacks](https://arxiv.org/abs/2608.26008) | Memory | paper-linked | not-extracted |
-| [APEx: Distillation of Agent Procedural Experience](https://arxiv.org/abs/2609.02253) | Memory | paper-linked | not-extracted |
+| [A-Mem](https://proceedings.neurips.cc/paper_files/paper/2025/hash/19909c36f51abc4856b4560aff3d36d6-Abstract-Conference.html) | Memory | paper-linked | source-checked |
+| [APEx: Distillation of Agent Procedural Experience](https://arxiv.org/abs/2609.02253) | Memory | paper-linked | source-checked |
 | [Areev](https://github.com/AreevAI/areev) | Memory | repository-only | not-extracted |
 | [AutoMem](https://arxiv.org/abs/2608.14621) | Memory | paper-linked | not-extracted |
 | [CHIME: Credit-Aware Hierarchical Memory Evolution](https://arxiv.org/abs/2609.02074) | Memory | paper-linked | not-extracted |
@@ -51,7 +52,7 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | [Evolve](https://github.com/AgentToolkit/altk-evolve) | Memory | paper-linked | not-extracted |
 | [EvolveBank](https://github.com/C10udsea/evolvebank) | Memory | repository-only | not-extracted |
 | [EvoRec](https://arxiv.org/abs/2611.01977) | Memory | paper-linked | source-checked |
-| [ExpeL](https://github.com/LeapLabTHU/ExpeL) | Memory | paper-linked | not-extracted |
+| [ExpeL](https://github.com/LeapLabTHU/ExpeL) | Memory | paper-linked | source-checked |
 | [GeoForge](https://arxiv.org/abs/2608.10494) | Memory | paper-linked | not-extracted |
 | [KOPE: Experience-Driven Workflow and Experience Graph Memory](https://arxiv.org/abs/2608.25570) | Memory | paper-linked | not-extracted |
 | [Living-Harness](https://arxiv.org/abs/2607.26598) | Memory | paper-linked | not-extracted |
@@ -79,6 +80,7 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | [Knowledge-Centric Self-Improvement](https://github.com/recursive-knowledge/KSI) | Knowledge | paper-linked | not-extracted |
 | [ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving](https://arxiv.org/abs/2608.26334) | Knowledge | paper-linked | not-extracted |
 | [VISA: Agentic Self-Evolving Data Synthesis for Multimodal Instruction Following](https://arxiv.org/abs/2608.26013) | Knowledge | paper-linked | not-extracted |
+| [Agent Workflow Memory (AWM)](https://proceedings.mlr.press/v267/wang25bx.html) | Skills | paper-linked | source-checked |
 | [AgentDescent](https://github.com/Birfy/agentdescent) | Skills | paper-linked | not-extracted |
 | [cambium](https://github.com/debarshi29/cambium) | Skills | repository-only | not-extracted |
 | [Coalition-Aware Skill Reliability](https://arxiv.org/abs/2608.22610) | Skills | paper-linked | not-extracted |
@@ -88,9 +90,10 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | [ERSkill](https://arxiv.org/abs/2608.12720) | Skills | paper-linked | needs-review |
 | [Evo-Harness](https://github.com/A-EVO-Lab/a-evolve/tree/release/evo-harness) | Skills | paper-linked | not-extracted |
 | [From Memory to Skills](https://arxiv.org/abs/2607.16621) | Skills | paper-linked | not-extracted |
+| [GRASP](https://aclanthology.org/2026.emnlp-main.452/) | Skills | paper-linked | source-checked |
 | [HypoForge](https://arxiv.org/abs/2608.25770) | Skills | paper-linked | not-extracted |
 | [Learning Globally Reusable Skills for Coding Agents](https://arxiv.org/abs/2608.06153) | Skills | paper-linked | not-extracted |
-| [Meta Context Engineering (MCE)](https://github.com/metaevo-ai/meta-context-engineering) | Skills | paper-linked | not-extracted |
+| [Meta Context Engineering (MCE)](https://github.com/metaevo-ai/meta-context-engineering) | Skills | paper-linked | source-checked |
 | [MUSE-Autoskill](https://arxiv.org/abs/2605.27366) | Skills | paper-linked | not-extracted |
 | [OpenSkill](https://openlair.github.io/openskill/) | Skills | paper-linked | not-extracted |
 | [PenguinHarness](https://github.com/Prism-Shadow/penguin-harness) | Skills | repository-only | not-extracted |
@@ -119,22 +122,26 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | [WikiSkill](https://arxiv.org/abs/2608.27454) | Skills | paper-linked | not-extracted |
 | [xskill](https://github.com/SkillNerds/xskill) | Skills | paper-linked | not-extracted |
 | [AgentFactory](https://github.com/zzatpku/AgentFactory) | Tools | paper-linked | source-checked |
+| [DynaSaur](https://proceedings.colm.cc/paper_files/paper/2025/hash/ffe44976d273c8e5bb4b9ae2ebe746e2-Abstract-Conference.html) | Tools | paper-linked | source-checked |
+| [GATE](https://aclanthology.org/2026.acl-long.87/) | Tools | paper-linked | needs-review |
 | [Mem²Evolve](https://buaa-irip-llm.github.io/Mem2Evolve/) | Tools | paper-linked | not-extracted |
 | [SciToolAgent-Evo](https://arxiv.org/abs/2607.28692) | Tools | paper-linked | not-extracted |
+| [Tool-Making and Self-Evolving LLM Agents in Low-Latency Systems](https://aclanthology.org/2026.emnlp-industry.154/) | Tools | paper-linked | source-checked |
 | [A-Evolve](https://github.com/A-EVO-Lab/a-evolve) | Topology | paper-linked | not-extracted |
 | [A-SR: Self-Evolving Agentic LLMs for Symbolic Regression](https://arxiv.org/abs/2608.04872) | Topology | paper-linked | not-extracted |
 | [ADAS](https://github.com/ShengranHu/ADAS) | Topology | paper-linked | source-checked |
 | [AegisEvo](https://github.com/ETOLucy/AegisEvo) | Topology | repository-only | not-extracted |
-| [AgentSquare](https://github.com/tsinghua-fib-lab/AgentSquare) | Topology | paper-linked | not-extracted |
+| [AFlow](https://proceedings.iclr.cc/paper_files/paper/2025/hash/5492ecbce4439401798dcd2c90be94cd-Abstract-Conference.html) | Topology | paper-linked | source-checked |
+| [AgentSquare](https://github.com/tsinghua-fib-lab/AgentSquare) | Topology | paper-linked | source-checked |
 | [AutoDesign](https://github.com/Yaxin9Luo/AutoDesign) | Topology | paper-linked | not-extracted |
 | [CausalForge](https://github.com/Jiyuan-Tan/CausalForge) | Topology | paper-linked | not-extracted |
 | [CineForge: Self-Improving Agents for Long-Horizon Video Generation](https://arxiv.org/abs/2608.29621) | Topology | paper-linked | not-extracted |
-| [Darwin Gödel Machine](https://github.com/jennyzzt/dgm) | Topology | paper-linked | not-extracted |
+| [Darwin Gödel Machine](https://github.com/jennyzzt/dgm) | Topology | paper-linked | source-checked |
 | [EMAS: Evolving Multi-Agent System](https://github.com/cf3i/Evolving-Multi-Agent-System) | Topology | paper-linked | not-extracted |
 | [EvoAgentX](https://github.com/EvoAgentX/EvoAgentX) | Topology | paper-linked | not-extracted |
 | [Factory](https://github.com/watt-mind/factory) | Topology | repository-only | not-extracted |
 | [From General Agents to RCA Experts: A Self-Evolving Harness for Root Cause Analysis](https://arxiv.org/abs/2608.25661) | Topology | paper-linked | not-extracted |
-| [GPTSwarm](https://github.com/metauto-ai/GPTSwarm) | Topology | paper-linked | not-extracted |
+| [GPTSwarm](https://github.com/metauto-ai/GPTSwarm) | Topology | paper-linked | source-checked |
 | [HarnessEvolve](https://arxiv.org/abs/2609.00829) | Topology | paper-linked | not-extracted |
 | [HarnessLens](https://github.com/jhxu5214/HarnessLens) | Topology | paper-linked | not-extracted |
 | [JIT-Agent](https://bingreeky.github.io/JIT-site) | Topology | paper-linked | not-extracted |
@@ -158,7 +165,7 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | [CORAL](https://github.com/Human-Agent-Society/CORAL) | Co-evolution | paper-linked | not-extracted |
 | [Double Ratchet](https://github.com/amazon-science/Self-Evolving-Agents-Double-Ratchet) | Co-evolution | paper-linked | not-extracted |
 | [Environment Evolution for Terminal Agents](https://arxiv.org/abs/2609.04128) | Co-evolution | paper-linked | not-extracted |
-| [Group-Evolving Agents (GEA)](https://github.com/UCSB-AI/GEA) | Co-evolution | paper-linked | not-extracted |
+| [Group-Evolving Agents (GEA)](https://github.com/UCSB-AI/GEA) | Co-evolution | paper-linked | source-checked |
 | [HELIX](https://github.com/HKUDS/HELIX) | Co-evolution | paper-linked | not-extracted |
 | [J-Zero](https://arxiv.org/abs/2608.26582) | Co-evolution | paper-linked | not-extracted |
 | [MEGA: Self-Evolving Agent Optimization Infrastructure via Wisdom Graph](https://arxiv.org/abs/2608.10504) | Co-evolution | paper-linked | not-extracted |

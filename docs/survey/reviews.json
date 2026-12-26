@@ -1,4 +1,749 @@
 {
+  "https://github.com/UCSB-AI/GEA": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "Group-Evolving Agents: Open-Ended Self-Improvement via Experience Sharing",
+      "authors": [
+        "Zhaotian Weng",
+        "Antonis Antoniades",
+        "Deepak Nathani",
+        "Zhen Zhang",
+        "Xiao Pu",
+        "Xin Eric Wang"
+      ],
+      "year": 2026,
+      "venue": "COLM 2026",
+      "version": "COLM 2026 conference paper 87b321515dc33137ffcc5d1654b7d182; PDF byline matches arXiv:2602.04837."
+    },
+    "sources": [
+      {
+        "url": "https://proceedings.colm.cc/paper_files/paper/2026/hash/87b321515dc33137ffcc5d1654b7d182-Abstract-Conference.html",
+        "locator": "Published record and version identity"
+      },
+      {
+        "url": "https://proceedings.colm.cc/paper_files/paper/2026/file/87b321515dc33137ffcc5d1654b7d182-Paper-Conference.pdf",
+        "locator": "PDF pp. 1, 4–10, 14: Sections 3–5, Figures 3 and 5, Tables 1–2, ethics and Appendix A.1."
+      }
+    ],
+    "artifact": "A population of coding-agent variants with revised workflows and tools; parents share experience across lineages.",
+    "feedback": "Task success and novelty of the solved-task pattern rank parents. Their pooled edits, execution histories and failed-task outcomes guide new patches.",
+    "retention": "Each parent reflects on the group traces and edits its own framework. Descendants that compile and retain basic coding functionality enter the shared archive for later selection.",
+    "evaluation": "The authors report best scores of 71.0% versus 56.7% on SWE-bench Verified and 88.3% versus 68.3% on Polyglot against their DGM-style baseline (Figure 3, Section 5.1). These are not the original DGM paper’s runs.",
+    "reproducibility": "not-run",
+    "safety": "The authors report sandboxed experiments (p. 10). Shared traces can propagate unsafe changes; isolation and rollback were not independently verified.",
+    "conflictOfInterest": "The PDF lists the University of California, Santa Barbara. A separate conflict assessment was not performed.",
+    "limitations": [
+      "SWE-bench screening precedes evaluation on the parent suite. Section 4.1 describes a separate 50-task Polyglot stage, but 88.3% cannot be a simple unweighted fraction of 50 binary outcomes. Verify aggregation before pooling.",
+      "Model capacity changes during evolution. Matching candidate count and model schedules across methods does not equate tokens or isolate sharing from group selection."
+    ],
+    "comparison": {
+      "backbone": "Claude Haiku 4.5 then Sonnet 4.5 for acting and editing; GPT-o1 for reflection.",
+      "tasksAndSplits": "SWE-bench Verified: 10-task screen, 50-task mini set, top two advance to the full suite. Polyglot: 10-task search, above 40% advances to a separate 50-task set.",
+      "baseline": "Authors’ individual DGM-style search without cross-branch traces, with matched model schedules and numbers of generated agents.",
+      "updateBudget": "Two offspring per round for 30 SWE-bench and 20 Polyglot rounds; baseline 60 and 40 single-child rounds respectively.",
+      "metrics": "Best observed benchmark success; Polyglot described as pass@1.",
+      "uncertainty": "Figure 3 lacks repeated-search uncertainty. Five trials in Table 2 concern injected bugs, not the main performance comparison.",
+      "transferAndForgetting": "Figure 5 swaps the acting model while retaining the best agent. This tests model portability rather than forgetting or transfer to new domains."
+    }
+  },
+  "https://github.com/metauto-ai/GPTSwarm": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "GPTSwarm: Language Agents as Optimizable Graphs",
+      "authors": [
+        "Mingchen Zhuge",
+        "Wenyi Wang",
+        "Louis Kirsch",
+        "Francesco Faccio",
+        "Dmitrii Khizbullin",
+        "Jürgen Schmidhuber"
+      ],
+      "year": 2024,
+      "venue": "ICML 2024",
+      "version": "PMLR 235:62743–62767, zhuge24a; arXiv:2402.16823 omits GPTSwarm from the title."
+    },
+    "sources": [
+      {
+        "url": "https://proceedings.mlr.press/v235/zhuge24a.html",
+        "locator": "Published record and version identity"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/zhuge24a/zhuge24a.pdf",
+        "locator": "PDF pp. 1–2, 5–7, 9–10: Sections 3.2–3.3, Figures 3–4 and acknowledgments."
+      }
+    ],
+    "artifact": "A learned distribution over graph edges determines which operations exchange information. Node prompt optimization is a separate experiment.",
+    "feedback": "Mini Crosswords rewards sampled graphs by the word accuracy of the best puzzle state they produce.",
+    "retention": "REINFORCE updates edge probabilities between batches. The final distribution generates new graphs for evaluation without changing model weights.",
+    "evaluation": "On Mini Crosswords, the authors report 0.575 ± 0.0275 after ten updates versus 0.465 ± 0.0509 initially and 0.510 ± 0.0552 for a similar-density random graph distribution (Section 3.2, Figure 4).",
+    "reproducibility": "not-run",
+    "safety": "Graph edges route generated content between agents. HumanEval separately runs generated programs; isolate execution and withhold credentials.",
+    "conflictOfInterest": "The paper acknowledges SDAIA-KAUST, ERC and Swiss National Science Foundation support (pp. 9–10). Conflicts were not independently assessed.",
+    "limitations": [
+      "Optimization and scoring reuse the same 20 puzzles. These results do not demonstrate transfer to unseen puzzles.",
+      "Matching expected edge counts does not equalize total model calls or tokens. The best-state metric uses a task-specific scoring oracle."
+    ],
+    "comparison": {
+      "backbone": "GPT-3.5-Turbo at temperature zero for the main Mini Crosswords comparison.",
+      "tasksAndSplits": "20 Mini Crosswords problems shared by optimization and evaluation.",
+      "baseline": "Initial edge probability 0.10; random distribution at 0.125 approximates learned edge density.",
+      "updateBudget": "Ten iterations, 20 sampled graphs per gradient estimate; evaluation uses 20 samples on distinct puzzles.",
+      "metrics": "Mean best-state word accuracy, not whole-puzzle solve rate.",
+      "uncertainty": "Means and standard errors over three runs for the optimization comparison.",
+      "transferAndForgetting": "One selected distribution was retested with GPT-4-Turbo on the same benchmark. No independent task-transfer or forgetting test here."
+    }
+  },
+  "https://github.com/jennyzzt/dgm": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents",
+      "authors": [
+        "Jenny Zhang",
+        "Shengran Hu",
+        "Cong Lu",
+        "Robert Lange",
+        "Jeff Clune"
+      ],
+      "year": 2026,
+      "venue": "ICLR 2026",
+      "version": "ICLR 2026 conference paper aa5f5e6eb6f613ec412f1d948dfa21a5; arXiv:2505.22954 is the same study."
+    },
+    "sources": [
+      {
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/aa5f5e6eb6f613ec412f1d948dfa21a5-Abstract-Conference.html",
+        "locator": "Published record and version identity"
+      },
+      {
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/aa5f5e6eb6f613ec412f1d948dfa21a5-Paper-Conference.pdf",
+        "locator": "PDF pp. 1, 4–11: Sections 3–5, Figures 2–4, ethics and reproducibility statements."
+      }
+    ],
+    "artifact": "An archive of coding agents whose implementations encode their workflows, editing procedures and tools around frozen models.",
+    "feedback": "Each parent inspects benchmark logs and implements its own proposed change. Task success and the number of viable children influence subsequent parent selection.",
+    "retention": "Compiling descendants that can still edit code enter the archive, even without an immediate score gain. The outer archive and parent-selection rules stay fixed.",
+    "evaluation": "After 80 iterations, the authors report best-agent success rising from 20% to 50% on the SWE-bench Verified subset and 14% to 38% on the Polyglot subset (Figure 2). Full Polyglot scores are 14.2% and 30.7% (Section 4.4).",
+    "reproducibility": "not-run",
+    "safety": "The authors report isolated execution, resource limits and oversight. Do not deploy self-edits unsandboxed; containment and scorer integrity were not independently tested.",
+    "conflictOfInterest": "Affiliations include Sakana AI. Authors declare no financial interest in the evaluated products and no sponsor control of the research (p. 11).",
+    "limitations": [
+      "The archive reuses benchmark feedback. Scores for selected agents on overlapping or expanded subsets are not fixed held-out estimates.",
+      "Selection favors underexplored lineages as well as performance. A best-so-far curve can conceal regressions in individual descendants. API cost and benchmark contamination are potential constraints."
+    ],
+    "comparison": {
+      "backbone": "Claude 3.5 Sonnet (New) for edits and SWE-bench evaluation; o3-mini for Polyglot evaluation.",
+      "tasksAndSplits": "Staged SWE-bench Verified evaluation up to 200 tasks including 60 screening tasks. Polyglot uses a 10-task gate and 50-task subset, then a separate full-benchmark comparison.",
+      "baseline": "Initial coding agent, fixed meta-agent and latest-version-only search without archive exploration.",
+      "updateBudget": "80 iterations per benchmark, one candidate per iteration; staged scoring changes the evaluation budget per candidate.",
+      "metrics": "Fraction of tasks solved; Polyglot pass@1, not the leaderboard pass@2.",
+      "uncertainty": "Figure 2 plots the best observed agent without independent search-run intervals.",
+      "transferAndForgetting": "On the alternate benchmark, the SWE-bench-evolved agent scores 28.9% on Polyglot versus 14.2% initially (Figure 4). No longitudinal forgetting estimate extracted."
+    }
+  },
+  "https://github.com/metaevo-ai/meta-context-engineering": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "Meta Context Engineering via Agentic Skill Evolution",
+      "authors": [
+        "Haoran Ye",
+        "Xuning He",
+        "Vincent Arak",
+        "Haonan Dong",
+        "Guojie Song"
+      ],
+      "year": 2026,
+      "venue": "ICML 2026",
+      "version": "PMLR 306:148325–148368, ye26g; arXiv:2601.21557 is the same study."
+    },
+    "sources": [
+      {
+        "url": "https://proceedings.mlr.press/v306/ye26g.html",
+        "locator": "Published record and version identity"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/ye26g/ye26g.pdf",
+        "locator": "PDF pp. 1–2, 4–8, 13–14: Sections 3–4, Tables 1–3, limitations and Appendix A.1."
+      }
+    ],
+    "artifact": "A reusable context-engineering skill and the context it produces, including task-specific files and retrieval code.",
+    "feedback": "Training rollouts inform context construction. Validation performance selects the retained context and guides the next skill proposal.",
+    "retention": "Offline, a meta-agent recombines prior skills using a history of skills, contexts and scores. The base agent builds a candidate context; the better of candidate and incumbent survives. Online, only context accumulates.",
+    "evaluation": "On the FiNER test subset, the authors report 75% accuracy for offline evolving skills, 73% without skills and 71% with a fixed skill (Table 3). Online results compare fixed versus absent skills, not skill evolution.",
+    "reproducibility": "not-run",
+    "safety": "The paper describes role-scoped file access. Generated code and shell actions still require isolation; permissions were not independently tested.",
+    "conflictOfInterest": "The authors declare no financial conflicts related to this work (p. 2).",
+    "limitations": [
+      "FiNER covers a restricted set of financial tags. A two-point difference on 100 test examples cannot establish a stable advantage across domains.",
+      "The base agent can make additional model calls. Rollout counts need not equalize total inference cost, and long trajectories may hinder credit assignment (p. 8)."
+    ],
+    "comparison": {
+      "backbone": "DeepSeek V3.1 generator on FiNER; MiniMax M2.1 for the agentic component.",
+      "tasksAndSplits": "FiNER: 200 training, 100 validation, 100 test items across 12 tags. Offline held-out evaluation is distinct from first-pass scoring on the online stream.",
+      "baseline": "Same framework with no skill or a fixed skill; ACE and zero-shot reference.",
+      "updateBudget": "Five offline epochs. Online processing makes one pass and does not evolve skills.",
+      "metrics": "FiNER pass@1 tag accuracy. Other benchmarks in Table 1 use task-specific metrics.",
+      "uncertainty": "Table 3 reports point estimates without intervals or run-to-run dispersion.",
+      "transferAndForgetting": "Table 2 transfers contexts to other generators for three tasks. This does not measure continual forgetting or transfer of the optimizer itself."
+    }
+  },
+  "https://github.com/LeapLabTHU/ExpeL": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "ExpeL: LLM Agents Are Experiential Learners",
+      "authors": [
+        "Andrew Zhao",
+        "Daniel Huang",
+        "Quentin Xu",
+        "Matthieu Lin",
+        "Yong-Jin Liu",
+        "Gao Huang"
+      ],
+      "year": 2024,
+      "venue": "AAAI 2024",
+      "doi": "10.1609/aaai.v38i17.29936",
+      "version": "AAAI 38(17):19632–19642, paper 29936; arXiv:2308.10144 is the same study."
+    },
+    "sources": [
+      {
+        "url": "https://doi.org/10.1609/aaai.v38i17.29936",
+        "locator": "Published record and version identity"
+      },
+      {
+        "url": "https://ojs.aaai.org/index.php/AAAI/article/download/29936/31635",
+        "locator": "PDF pp. 1, 3–9: Sections 4–6, Figure 5, Tables 1–2 and limitations."
+      }
+    ],
+    "artifact": "A pool of experience trajectories and a mutable list of textual insights used at inference; the acting model weights stay fixed.",
+    "feedback": "Success and failure on training tasks support paired trajectory comparisons and pattern extraction across successful attempts.",
+    "retention": "The extractor adds, edits and votes on insights, removing those with no remaining support. Within-domain inference also retrieves task-similar examples; transfer adapts insights without source trajectory retrieval.",
+    "evaluation": "For HotpotQA-to-FEVER transfer, the authors report 70 ± 0.7% success with target demonstrations during adaptation, 65 ± 1.7% without them and 63 ± 0.4% for ReAct (Table 1).",
+    "reproducibility": "not-run",
+    "safety": "Trajectories and extracted rules may preserve sensitive or misleading content. No independent privacy or poisoning assessment.",
+    "conflictOfInterest": "Authors list Tsinghua University. A separate conflict assessment was not performed.",
+    "limitations": [
+      "Both tasks use a similar evidence lookup interface. The stronger condition adapts insights using target demonstrations; it is not zero-shot transfer.",
+      "Training retries and GPT-4 insight extraction add cost. Historical API versions and textual environments constrain reproducibility and scope."
+    ],
+    "comparison": {
+      "backbone": "gpt-3.5-turbo-0613 for evaluation actions; gpt-4-0613 for default insight extraction and transfer adaptation.",
+      "tasksAndSplits": "HotpotQA training experience to FEVER evaluation; the paper reports four-fold validation. ALFWorld and WebShop are separate settings.",
+      "baseline": "ReAct, Act and transfer without demonstrations in the insight adaptation step.",
+      "updateBudget": "Training allows reflective retries; the main test uses one attempt. ALFWorld retries R0–R3 are a separate analysis (Table 2). Total token cost was not matched here.",
+      "metrics": "FEVER exact-match success rate (%).",
+      "uncertainty": "Mean and standard error over folds, not independent model training seeds.",
+      "transferAndForgetting": "Insights move between two text tasks. The comparison does not assess long-run forgetting."
+    }
+  },
+  "https://arxiv.org/abs/2401.10020": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "Self-Rewarding Language Models",
+      "authors": [
+        "Weizhe Yuan",
+        "Richard Yuanzhe Pang",
+        "Kyunghyun Cho",
+        "Xian Li",
+        "Sainbayar Sukhbaatar",
+        "Jing Xu",
+        "Jason Weston"
+      ],
+      "year": 2024,
+      "venue": "ICML 2024",
+      "version": "PMLR 235:57905–57923, yuan24d; arXiv:2401.10020 is the same study."
+    },
+    "sources": [
+      {
+        "url": "https://proceedings.mlr.press/v235/yuan24d.html",
+        "locator": "Published record and version identity"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/yuan24d/yuan24d.pdf",
+        "locator": "PDF pp. 1–7 and 9: Sections 2–3, Tables 1, 3–4 and Section 6."
+      }
+    ],
+    "artifact": "A single language model carries both response generation and reward judgment in its weights.",
+    "feedback": "The model scores its own candidate answers. A fixed Llama 2-Chat model supplies prompts; human preferences seed training and Claude 2 guides early stopping.",
+    "retention": "The next checkpoint starts from its predecessor and learns from preferences between high- and low-scoring answers via direct preference optimization.",
+    "evaluation": "The authors report AlpacaEval 2.0 win rates of 9.94%, 15.38% and 20.44% for M1–M3 (Table 1). ARC-Challenge falls from 57.51 to 53.13 over the same checkpoints (Table 3).",
+    "reproducibility": "not-run",
+    "safety": "Generator and judge share weights. Self-scoring can reinforce biased preferences; the reported win rates do not establish safety.",
+    "conflictOfInterest": "Authors include Meta researchers studying Llama 2. The paper reports that authors also performed blind human comparisons (pp. 1, 7).",
+    "limitations": [
+      "Extra training data and compute vary across iterations; the comparison does not isolate the benefit of self-generated feedback.",
+      "Preferences can depend on answer length. Instruction-following gains are not direct evidence of autonomous agent improvement or universal task transfer."
+    ],
+    "comparison": {
+      "backbone": "Llama 2 70B; fixed Llama 2-Chat 70B prompt generator.",
+      "tasksAndSplits": "Open Assistant seed data; 805 AlpacaEval prompts and a separate 256-prompt head-to-head comparison.",
+      "baseline": "M1 after instruction and evaluator fine-tuning, compared with subsequent M2 and M3; GPT-4 Turbo is the AlpacaEval reference.",
+      "updateBudget": "Four candidate answers per prompt and three sampled judgments per answer; 3,964 then 6,942 preference pairs for M2 and M3.",
+      "metrics": "GPT-4-judged win rate versus GPT-4 Turbo and downstream benchmark scores.",
+      "uncertainty": "Table 1 gives no multi-seed uncertainty. Repeated reward sampling is not a repeat of training.",
+      "transferAndForgetting": "Table 3 checks other NLP benchmarks, with mixed changes; no longitudinal agent forgetting protocol."
+    }
+  },
+  "https://aclanthology.org/2026.emnlp-industry.154/": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "Tool-Making and Self-Evolving LLM Agents in Low-Latency Systems",
+      "authors": [
+        "Kalle Kujanpää",
+        "Ning Liu",
+        "Shahnawaz Alam",
+        "Yeshwanth Reddy Sura",
+        "Tianyu Yang",
+        "Kristina Lisa Klinkner",
+        "Shervin Malmasi"
+      ],
+      "year": 2026,
+      "venue": "EMNLP 2026 Industry Track",
+      "doi": "10.18653/2026.emnlp-industry.154",
+      "version": "Industry Track, pp. 2608–2624, Anthology 2026.emnlp-industry.154"
+    },
+    "sources": [
+      {
+        "url": "https://aclanthology.org/2026.emnlp-industry.154/",
+        "locator": "Industry Track proceedings metadata, DOI and author forms"
+      },
+      {
+        "url": "https://aclanthology.org/2026.emnlp-industry.154.pdf",
+        "locator": "Sections 3–5, Tables 1, 3–4; monitoring and version rollback on p. 2613; Limitations; Appendix A (seeds)"
+      }
+    ],
+    "artifact": "Versioned callable implementations of recurring decision steps for a fulfillment-center alarm-triage agent, distinct from the runtime model.",
+    "feedback": "Execution traces ground synthesis. A reflector diagnoses disagreement with labeled training cases. Monitoring later checks logged versions, inputs and outputs for drift.",
+    "retention": "Keep the highest training-pass candidate. Later flagged versions can be regenerated, checked on held-out cases and manually reviewed before promotion. Runtime failures can fall back to code generation.",
+    "evaluation": "The authors report Qwen3 32B sub-agent accuracy of 98.2% with tools versus 97.2% without on 1,500 historical alarms (Table 4). Separately, normalized production median latency fell from 100 to 58 (Table 3).",
+    "comparison": {
+      "backbone": "GLM-4.7 builds the deployed tools; Qwen3 32B is the cited runtime comparison. GLM-4.5-Air direct calls are a different configuration.",
+      "tasksAndSplits": "44 decision nodes, 8,011 training and 8,022 evaluation cases. The 1,500 historical alarms are separate from tool generation and temporally split from fine-tuning.",
+      "baseline": "A sub-agent generating code at runtime versus a sub-agent calling generated tools; training configuration also matters.",
+      "updateBudget": "Three repair rounds at most, stopping early on a full training pass. Production latency excludes tool construction.",
+      "metrics": "Per-node pass@1, historical end-to-end accuracy, and normalized production p50 and p99 latency are distinct outcomes.",
+      "uncertainty": "Appendix A reports three seeds on the same alarm scenarios for accuracy; Table 3 does not supply uncertainty intervals for latency.",
+      "transferAndForgetting": "Reuse with a second runtime model is within the same application. No cross-domain transfer or sustained forgetting estimate established."
+    },
+    "safety": "Version promotion includes human review. Isolate generated tools and protect operational traces. No system or alarm data were accessed.",
+    "conflictOfInterest": "Amazon Fulfillment Technologies & Robotics authors evaluate their own deployment. This is not independent validation; no curator connection identified.",
+    "limitations": [
+      "One application domain with a written operating procedure and stable backend assumptions. Public reproducibility of operational data was not established.",
+      "Table 3's direct-call configuration changes the model and architecture. The paper describes a rollback path but reports no production rollback exercise."
+    ],
+    "reproducibility": "not-run"
+  },
+  "https://aclanthology.org/2026.emnlp-main.452/": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "GRASP: Gated Regression-Aware Skill Proposer for Self-Improving LLM Agents",
+      "authors": [
+        "Johannes Moll",
+        "Jean-Philippe Corbeil",
+        "Jiazhen Pan",
+        "Martin Hadamitzky",
+        "Daniel Rueckert",
+        "Lisa C. Adams",
+        "Keno Bressem"
+      ],
+      "year": 2026,
+      "venue": "EMNLP 2026",
+      "doi": "10.18653/2026.emnlp-main.452",
+      "version": "EMNLP main proceedings, pp. 10390–10415, Anthology 2026.emnlp-main.452"
+    },
+    "sources": [
+      {
+        "url": "https://aclanthology.org/2026.emnlp-main.452/",
+        "locator": "Proceedings metadata and BibTeX author forms"
+      },
+      {
+        "url": "https://aclanthology.org/2026.emnlp-main.452.pdf",
+        "locator": "Sections 2–4, Equation 1, Table 1, Section 5 on interface transfer, Code and Data Availability, Limitations"
+      }
+    ],
+    "artifact": "A bounded set of versioned instructions, each specifying when to apply a behavioral rule. The agent injects the selected library into its prompt.",
+    "feedback": "A classifier groups failed trajectories by error mechanism. The current and proposed libraries are rerun on earlier passing and failing development examples to measure fixes and regressions.",
+    "retention": "The writer can add, modify or remove a rule. The system selects the best net-positive edit with no increase in regressions on the probe, or keeps the library unchanged. Validation selects a checkpoint.",
+    "evaluation": "On MedAgentBench with gpt-oss-120b, the authors report 88.8 ± 5.8% test accuracy versus 67.8 ± 14.1% for Evo-MedAgent. On MedAgentBench-v2 held-out task types, GRASP did not lead: 86.0% versus 87.1% for SkillX (Table 1).",
+    "comparison": {
+      "backbone": "gpt-oss-120b for this comparison; four other base models also tested.",
+      "tasksAndSplits": "Development episodes supply proposals and probes. Validation selects the library; test and held-out task types are evaluated separately for each MedAgentBench version.",
+      "baseline": "No skills, sequential and batch memory, ExpeL, Evo-MedAgent and SkillX. Section 3.5 also describes matched-compute selection ablations.",
+      "updateBudget": "Five epochs, 48 episodes per batch, up to four edits evaluated against a 36-episode probe; about 3.7 times the training calls of simple memory baselines.",
+      "metrics": "Exact-match task accuracy against required answers and simulated server state.",
+      "uncertainty": "Table 1 gives mean ± SD over five seeds for open models and three for proprietary models.",
+      "transferAndForgetting": "Frozen libraries transfer unevenly across models and can hurt FHIR-AgentBench when tool conventions change. Probe regressions are not a lifetime forgetting measure."
+    },
+    "safety": "Confine actions to benchmark environments. Matching a simulated record state does not establish clinical safety or improved patient outcomes.",
+    "conflictOfInterest": "TUM and Microsoft Healthcare & Life Sciences affiliations; the paper acknowledges Bayern Innovativ funding. No curator connection identified.",
+    "limitations": [
+      "The development probe is outside the proposing batch but reused for optimization. Its regression bound is local, not a guarantee on new tasks.",
+      "Authors report code, prompts, libraries and per-seed results; these were not independently executed or audited."
+    ],
+    "reproducibility": "not-run"
+  },
+  "https://aclanthology.org/2026.acl-long.87/": {
+    "status": "needs-review",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "GATE: Graph-based Adaptive Tool Evolution Across Diverse Tasks",
+      "authors": [
+        "Jianwen Luo",
+        "Yiming Huang",
+        "Jinxiang Meng",
+        "Fangyu Lei",
+        "Shizhu He",
+        "Xiao Liu",
+        "Shanshan Jiang",
+        "Bin Dong",
+        "Jun Zhao",
+        "Kang Liu"
+      ],
+      "year": 2026,
+      "venue": "ACL 2026",
+      "doi": "10.18653/v1/2026.acl-long.87",
+      "version": "ACL long paper, pp. 1934–1961, Anthology 2026.acl-long.87"
+    },
+    "sources": [
+      {
+        "url": "https://aclanthology.org/2026.acl-long.87/",
+        "locator": "Anthology publication metadata, long-paper track, DOI and authors"
+      },
+      {
+        "url": "https://aclanthology.org/2026.acl-long.87.pdf",
+        "locator": "Sections 3.2–4.2, Tables 1–2, Appendix A.2 (multi-turn and single-turn task settings), Section 9 (limitations)"
+      }
+    ],
+    "artifact": "Callable tools and a graph of calls between those tools. Dependencies index the library; the graph is not itself evidence for new agent roles.",
+    "feedback": "An agent checks candidate quality. Correct task solutions identify tools to keep; usage counts inform pruning.",
+    "retention": "The manager composes, edits and merges functions. The graph retains used tools and dependencies, including children of retained nodes. Closed-ended tests retrieve from a frozen graph.",
+    "evaluation": "For Qwen2.5-7B-Instruct on TabMWP, the authors report 89.78% accuracy versus 88.51% without tool demonstrations and 80.91% for REGAL (Table 2). With GPT-4o, the no-demonstration variant scores slightly higher than full GATE.",
+    "comparison": {
+      "backbone": "GPT-4o constructs the graph; Table 2 evaluates multiple inference backbones including Qwen2.5-7B-Instruct.",
+      "tasksAndSplits": "TabMWP: 200 training problems and 470 test problems from levels 7–8. Minecraft uses online updates, unlike this frozen evaluation.",
+      "baseline": "GATE without tool demonstrations, REGAL, CRAFT and other code-task baselines.",
+      "updateBudget": "Retrieve three tools on closed-ended tests; Appendix A.2.2 allows up to three format-check and correction attempts. Graph construction is extra.",
+      "metrics": "Correct execution output on closed-ended test problems; Minecraft uses iterations to milestones.",
+      "uncertainty": "No confidence intervals for the cited comparisons in Table 2.",
+      "transferAndForgetting": "A GPT-4o-built library is used by other models. This is not a test of long-term regression after pruning."
+    },
+    "safety": "The authors describe isolated execution but leave tool safety open. Run generated tools in isolation; no execution performed.",
+    "conflictOfInterest": "The paper lists academic affiliations, Microsoft Research Asia and Ricoh Software Research Center; no curator connection identified.",
+    "limitations": [
+      "Section 4 and Appendix A.2 disagree on split counts for TextCraft and DABench. Appendix A.2.2 describes drawing MATH tool-building examples from test data; verify disjointness before relying on MATH results.",
+      "Removing demonstrations does not remove tools. The paper links code and data; split files and implementation were not independently verified."
+    ],
+    "reproducibility": "not-run"
+  },
+  "https://proceedings.colm.cc/paper_files/paper/2025/hash/ffe44976d273c8e5bb4b9ae2ebe746e2-Abstract-Conference.html": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "DynaSaur: Large Language Agents Beyond Predefined Actions",
+      "authors": [
+        "Dang Nguyen",
+        "Viet Dac Lai",
+        "Seunghyun Yoon",
+        "Ryan A. Rossi",
+        "Handong Zhao",
+        "Ruiyi Zhang",
+        "Puneet Mathur",
+        "Nedim Lipka",
+        "Yu Wang",
+        "Trung Bui",
+        "Franck Dernoncourt",
+        "Tianyi Zhou"
+      ],
+      "year": 2025,
+      "venue": "COLM 2025",
+      "version": "COLM conference paper, OpenReview lv0cJ2pWVd"
+    },
+    "sources": [
+      {
+        "url": "https://colmweb.org/2025/AcceptedPapers",
+        "locator": "DynaSaur entry, authors and link to the OpenReview record"
+      },
+      {
+        "url": "https://proceedings.colm.cc/paper_files/paper/2025/hash/ffe44976d273c8e5bb4b9ae2ebe746e2-Abstract-Conference.html",
+        "locator": "COLM paper, checked via indexed OpenReview lv0cJ2pWVd (direct PDF returned 403): Section 3 (Action Accumulation), Sections 4.1–4.3.1, Tables 1 and 3; security discussion on p. 10"
+      }
+    ],
+    "artifact": "A growing set of callable Python actions, indexed by embeddings of their docstrings.",
+    "feedback": "Execution observations guide the next action. The accumulation rule adds newly defined functions, not only functions validated by task success.",
+    "retention": "Generated functions remain available to subsequent episodes through a retrieval action. The main GAIA experiment populates the library on validation and freezes additions during test.",
+    "evaluation": "The authors report 38.21% GAIA test exact match for GPT-4o (Table 1). In the separate validation ablation, adding accumulation changes 38.79% to 41.82% with initial actions and code generation enabled (Table 3, rows 4–5).",
+    "comparison": {
+      "backbone": "GPT-4o (2024-08-06) and GPT-4o mini (2024-07-18); GPT-4o for the ablation.",
+      "tasksAndSplits": "Main GAIA: validation to test. Section 4.3 reverses direction, accumulating on 200 test examples before scoring validation.",
+      "baseline": "HF Agent and Sibyl reruns for main results; identical action creation and initial tools without accumulation for the ablation.",
+      "updateBudget": "At most 20 steps, temperature 0.5, top-10 action retrieval; library construction is additional work.",
+      "metrics": "Average exact match across GAIA questions, also reported by difficulty.",
+      "uncertainty": "No seed intervals shown for the cited table contrasts.",
+      "transferAndForgetting": "Cross-example reuse within GAIA; auxiliary datasets do not by themselves prove transfer of one fixed library or resistance to forgetting."
+    },
+    "safety": "Generated Python actions can persist without a quality gate. Require isolated execution and review before reuse; no tools were executed.",
+    "conflictOfInterest": "University of Maryland and Adobe Research affiliations; no curator connection identified.",
+    "limitations": [
+      "The Table 3 ablation is not a gain on the Table 1 test split. The two directions reuse benchmark examples and are not independent replications.",
+      "The paper links code. Library quality, execution safeguards and reproducibility of API-backed runs were not independently audited."
+    ],
+    "reproducibility": "not-run"
+  },
+  "https://proceedings.mlr.press/v267/wang25bx.html": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "Agent Workflow Memory",
+      "authors": [
+        "Zora Zhiruo Wang",
+        "Jiayuan Mao",
+        "Daniel Fried",
+        "Graham Neubig"
+      ],
+      "year": 2025,
+      "venue": "ICML 2025",
+      "version": "PMLR 267:63897–63911; ICML conference paper via OpenReview"
+    },
+    "sources": [
+      {
+        "url": "https://proceedings.mlr.press/v267/wang25bx.html",
+        "locator": "ICML proceedings record, authors, pages and software link"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/wang25bx/wang25bx.pdf",
+        "locator": "ICML paper, checked via indexed OpenReview PDF (direct access returned 403): Sections 2–3, Figure 3, Tables 1–2 (online WebArena), Section 3.2 (Mind2Web)"
+      }
+    ],
+    "artifact": "Parameterized action routines. The retained object is a procedure rather than a raw episode; its storage in memory does not count as a second target.",
+    "feedback": "An LM judges the success of each online trajectory. This admission signal differs from the functional WebArena evaluation. Offline induction uses training examples.",
+    "retention": "The LM abstracts task-specific values into reusable steps and appends the induced workflows to the library available to subsequent instructions.",
+    "evaluation": "On WebArena, the authors report 35.5% task success for online AWM versus 15.0% for the accessibility-tree BrowserGym baseline and 23.5% for standard BrowserGym (Table 1).",
+    "comparison": {
+      "backbone": "GPT-4 for WebArena; GPT-3.5-turbo and GPT-4 for Mind2Web.",
+      "tasksAndSplits": "812 WebArena tasks on five sites; a separate cross-template analysis. Mind2Web includes offline and online settings.",
+      "baseline": "BrowserGym with accessibility trees only is the closer observation match; standard BrowserGym also uses HTML.",
+      "updateBudget": "One success decision per online trajectory, with extra induction on accepted cases. Total update compute was not matched in Table 1.",
+      "metrics": "WebArena task success and steps; Mind2Web distinguishes step from whole-task success.",
+      "uncertainty": "No repeated-stream interval in Tables 1–2; task-order sensitivity not established here.",
+      "transferAndForgetting": "Table 2 reports 33.2% on the cross-template subset. This is not a delayed forgetting test."
+    },
+    "safety": "Workflow carryover can propagate incorrect web actions or sensitive inputs. Use isolated test sites; no browser actions were run.",
+    "conflictOfInterest": "No curator connection identified; independent conflict review not performed.",
+    "limitations": [
+      "The online task stream supplies update material. Do not describe this as a frozen held-out evaluation or isolate retention from additional inference cost.",
+      "The proceedings link software; release parity and the reliability of the LM admission signal were not independently verified."
+    ],
+    "reproducibility": "not-run"
+  },
+  "https://proceedings.iclr.cc/paper_files/paper/2025/hash/5492ecbce4439401798dcd2c90be94cd-Abstract-Conference.html": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "AFlow: Automating Agentic Workflow Generation",
+      "authors": [
+        "Jiayi Zhang",
+        "Jinyu Xiang",
+        "Zhaoyang Yu",
+        "Fengwei Teng",
+        "Xiong-Hui Chen",
+        "Jiaqi Chen",
+        "Mingchen Zhuge",
+        "Xin Cheng",
+        "Sirui Hong",
+        "Jinlin Wang",
+        "Bingnan Zheng",
+        "Bang Liu",
+        "Yuyu Luo",
+        "Chenglin Wu"
+      ],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "version": "Published paper; selected sections and tables checked"
+    },
+    "sources": [
+      {
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/5492ecbce4439401798dcd2c90be94cd-Paper-Conference.pdf",
+        "locator": "Sections 4–5 (validation selection, termination and splits), Tables 1–2 and Figure 4"
+      }
+    ],
+    "artifact": "Executable workflows specifying how model calls connect.",
+    "feedback": "Repeated validation executions and logs; store changes and scores relative to each parent.",
+    "retention": "Tree search revisits workflows using accumulated scores. The chosen program can run on later inputs without a new search.",
+    "evaluation": "Table 1: the authors report HumanEval pass@1 of 94.7 versus 87.0 for direct input/output and 91.6 for CoT self-consistency on their split.",
+    "comparison": {
+      "backbone": "GPT-4o-mini executor (Table 1).",
+      "tasksAndSplits": "Validation:test 1:4; high-variance validation subset. Six datasets including HumanEval.",
+      "baseline": "Direct prompting, self-consistency and ADAS, among others.",
+      "updateBudget": "Five validation executions per candidate; early stopping or round cap. Test inference cost is not total search cost.",
+      "metrics": "HumanEval pass@1 in percent; other tasks use different metrics.",
+      "uncertainty": "Three test executions averaged; not three independent full searches.",
+      "transferAndForgetting": "Executor transfer on HumanEval (Table 2); not a longitudinal forgetting test."
+    },
+    "reproducibility": "not-run",
+    "safety": "Generated programs require isolation; no code executed.",
+    "conflictOfInterest": "Author disclosures not independently assessed.",
+    "limitations": [
+      "A better workflow may use more calls. Comparing against one direct answer does not isolate retention.",
+      "A task-specific validation search does not imply online adaptation to a new domain."
+    ]
+  },
+  "https://proceedings.neurips.cc/paper_files/paper/2025/hash/19909c36f51abc4856b4560aff3d36d6-Abstract-Conference.html": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "A-Mem: Agentic Memory for LLM Agents",
+      "authors": [
+        "Wujiang Xu",
+        "Zujie Liang",
+        "Kai Mei",
+        "Hang Gao",
+        "Juntao Tan",
+        "Yongfeng Zhang"
+      ],
+      "year": 2025,
+      "venue": "NeurIPS 2025",
+      "doi": "10.52202/085713-0593",
+      "version": "Advances in Neural Information Processing Systems 38, main conference"
+    },
+    "sources": [
+      {
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/19909c36f51abc4856b4560aff3d36d6-Abstract-Conference.html",
+        "locator": "Main conference record and DOI"
+      },
+      {
+        "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/19909c36f51abc4856b4560aff3d36d6-Paper-Conference.pdf",
+        "locator": "Sections 3–4.4, Tables 1–3; implementation links on p. 1"
+      }
+    ],
+    "artifact": "Interlinked notes representing earlier interactions, including model-generated descriptors that can change after later encounters.",
+    "feedback": "A new observation triggers similarity retrieval. An LM assesses whether its relation to earlier notes warrants links and edits; downstream correctness does not gate writes.",
+    "retention": "The store preserves revised notes, including changes to keywords, context and tags. Later queries retrieve from the updated store.",
+    "evaluation": "On LoCoMo with GPT-4o mini, the authors report multi-hop F1 of 27.02 versus 21.35 when memory evolution is disabled but linking remains (Table 3). Adversarial F1 trails the LoCoMo baseline, 50.03 versus 69.23 (Table 1).",
+    "comparison": {
+      "backbone": "GPT-4o mini for the cited LoCoMo ablation; Table 1 covers six models.",
+      "tasksAndSplits": "LoCoMo dialogue QA across five categories (7,512 QA pairs per Section 4.1); DialSim separately. These are not held-out agent-action tasks.",
+      "baseline": "Linking without memory evolution; neither linking nor evolution; separate full-context and memory baselines.",
+      "updateBudget": "Writes triggered by incoming memories. Retrieval usually takes ten notes but varies by category; extra write cost is not matched in Table 3.",
+      "metrics": "Answer F1 and BLEU-1 by question category, not task completion.",
+      "uncertainty": "Table 3 gives point estimates without a repeated-run interval.",
+      "transferAndForgetting": "A second dialogue benchmark tests the method, not reuse of the same stored notes across domains. No longitudinal forgetting estimate established here."
+    },
+    "safety": "Persistent edits can spread a mistaken or sensitive detail across notes. Privacy, deletion fidelity and resistance to corrupted inputs were not verified.",
+    "conflictOfInterest": "Authors list Rutgers University, an independent researcher and AIOS Foundation; no curator connection identified.",
+    "limitations": [
+      "This is experience-driven memory revision without external task rewards. Better recall is not evidence of autonomous policy improvement.",
+      "The paper links software. No execution, data-access audit or independent memory-write cost measurement was performed."
+    ],
+    "reproducibility": "not-run"
+  },
+  "https://arxiv.org/abs/2609.02253": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "APEx: Distillation of Agent Procedural Experience for Adaptive Deep Research Question Answering",
+      "authors": [
+        "Jie Ding",
+        "Rui Sun",
+        "Xinyuan Zhang",
+        "Zeyu Zhang",
+        "Xin Liu"
+      ],
+      "year": 2026,
+      "venue": "EMNLP 2026",
+      "version": "Published paper; selected sections and tables checked"
+    },
+    "sources": [
+      {
+        "url": "https://aclanthology.org/2026.emnlp-main.1105.pdf",
+        "locator": "Figure 2, Tables 1–3 (component ablations) and Table 7 (test-time updates)"
+      }
+    ],
+    "artifact": "Instance-level trajectory memories, category-level procedures and trainable planner state.",
+    "feedback": "Reward-guided distillation; skill alignment and a reward computed without ground-truth labels guide test-time learning.",
+    "retention": "After execution the system stores summarized trajectories, distills reusable skills, and adapts planner parameters during inference.",
+    "evaluation": "The authors report 69.5 average accuracy on the four Table 3 tasks versus 67.7 without memories, 66.4 without skills, 59.4 without both and 65.3 without test-time reinforcement learning.",
+    "comparison": {
+      "backbone": "Post-trained modules; replacements include Qwen2.5-VL-7B and Qwen3-8B.",
+      "tasksAndSplits": "FVQA, SimpleVQA, HotpotQA, 2Wiki; online adaptation over the test stream.",
+      "baseline": "Remove access to one or both forms of experience, or remove test-time learning.",
+      "updateBudget": "Table 7 specifies one test epoch and up to 20 LLM calls per run.",
+      "metrics": "Four-task mean accuracy (%), distinct from the seven-task mean in Table 1.",
+      "uncertainty": "Table 3 gives point estimates only.",
+      "transferAndForgetting": "Table 1 includes out-of-domain tasks; no matched forgetting estimate extracted."
+    },
+    "reproducibility": "not-run",
+    "safety": "No independent safety assessment.",
+    "conflictOfInterest": "Author disclosures not independently assessed.",
+    "limitations": [
+      "Removing the retrieval channel is not equivalent to resetting the training history.",
+      "The ablations are not additive. Unlabeled test updates do not constitute frozen held-out testing."
+    ]
+  },
+  "https://github.com/tsinghua-fib-lab/AgentSquare": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "AgentSquare: Automatic LLM Agent Search in Modular Design Space",
+      "authors": [
+        "Yu Shang",
+        "Yu Li",
+        "Keyu Zhao",
+        "Likai Ma",
+        "Jiahe Liu",
+        "Fengli Xu",
+        "Yong Li"
+      ],
+      "year": 2025,
+      "venue": "ICLR 2025",
+      "version": "Published paper; selected sections and tables checked"
+    },
+    "sources": [
+      {
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/0ae94013da7cd459402fd77874e09ee3-Paper-Conference.pdf",
+        "locator": "Sections 3–4 (module pools, performance prediction and search); Tables 1–2 and Figure 6"
+      }
+    ],
+    "artifact": "Module implementations and the chosen configuration of planning, reasoning, tool use and memory policies.",
+    "feedback": "Task scores and an in-context performance predictor guide module evolution and recombination.",
+    "retention": "The search reuses modules from pools and keeps agent designs for later execution. A memory policy is not itself a collection of retained episodes.",
+    "evaluation": "Table 2: on ALFWorld the authors report 0.695 for the full search, 0.649 without module evolution and 0.616 without recombination. PDDL ties the no-recombination variant at 0.669.",
+    "comparison": {
+      "backbone": "GPT-4o (Table 2).",
+      "tasksAndSplits": "Six tasks including ALFWorld and PDDL; independence of evaluation from search not established in this check.",
+      "baseline": "Remove evolution or recombination separately.",
+      "updateBudget": "Stop after five iterations without improvement. Equal iteration counts need not imply equal API spend.",
+      "metrics": "Task-specific scores; compare within columns only.",
+      "uncertainty": "Table 2 provides point estimates, not uncertainty over independent searches.",
+      "transferAndForgetting": "Separate tasks do not test retention across a changing task stream."
+    },
+    "reproducibility": "not-run",
+    "safety": "Review generated modules before execution; no code run.",
+    "conflictOfInterest": "Author disclosures not independently assessed.",
+    "limitations": [
+      "These ablations compare search mechanisms, not persistent vs reset memory contents.",
+      "No independent growth of callable tools or procedural libraries inferred from module names."
+    ]
+  },
   "https://arxiv.org/abs/2610.14662": {
     "status": "source-checked",
     "reviewedAt": "2026-12-21",
@@ -646,7 +1391,7 @@
     },
     "sources": [
       {
-        "url": "https://openreview.net/pdf/625b7da181479e7642abce270739da66290f0fa3.pdf",
+        "url": "https://openreview.net/forum?id=ehfRiF0R3a",
         "locator": "TMLR published PDF: indexed pp. 1 and 9, author line, forum ID, Figure 1 and Tables 1–2; direct OpenReview access challenged"
       },
       {
