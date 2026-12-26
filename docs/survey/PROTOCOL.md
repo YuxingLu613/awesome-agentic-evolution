@@ -42,6 +42,14 @@ web-only; it says nothing about peer review or implementation completeness.
 
 ## 3. Extraction fields
 
+Use **study × version × experimental contrast** as the analytic unit.
+Keep multiple contrasts from one paper linked; they are not independent
+studies. Read the [attribution examples](ATTRIBUTION.md) before coding.
+For each outcome record the reset boundary, write permissions, actor, task
+exposure, control, acquisition and inference budgets, direction of the
+difference, uncertainty, and any subsequent correction. Code an untested
+contrast as unknown, never as evidence of no effect.
+
 Record absent information explicitly as **not reported**, **not assessed**, or
 **not applicable**, with a reason. These are different from a negative result.
 Do not infer a year from an arXiv ID, publication status from a README badge,
@@ -86,6 +94,12 @@ GitHub human-review URL and comparison fields: `backbone`, `tasksAndSplits`,
 `baseline`, `updateBudget`, `metrics`, `uncertainty`, `transferAndForgetting`.
 Passing that schema does not verify the truth of the contents; the reviewer
 must check the source. Any “not reported” field must constrain the claim.
+
+An extractor may populate the same seven comparison fields for a
+source-checked or disputed paper. Provide the full set when doing so. The
+generator displays the comparison without promoting the review. Use the
+published version as the citation when possible, but explicitly identify
+any different version used to extract numbers or inspect an appendix.
 
 ## 5. Comparison controls
 

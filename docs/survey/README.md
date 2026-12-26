@@ -1,11 +1,39 @@
 # Survey workspace
 
-This is a working evidence base for a future survey, not a finished systematic
-review. The [inventory](catalog.md) covers every indexed resource; the
-[matrix](EVIDENCE.md) contains only entries with recorded extraction. An entry
-without a card is **not-extracted**, not implicitly verified or rejected.
+**Which improvements in LLM agents last, and how much of a later gain
+comes from the retained update?** Start with a decision the agent makes
+twice. Name the state it carries from one attempt to the next, then find an
+experiment that changes access to that state without quietly increasing
+the budget. The result may support reuse but not retention after more updates.
+
+| Reading path | Start with | Check before drawing a conclusion |
+| --- | --- | --- |
+| What survives? | [Study lineages](LINEAGES.md) and [classification rules](../TAXONOMY.md) | Distinguish retry, new task, new reader and new environment. |
+| What made the difference? | [A worked proof-library example and seven contrasts](ATTRIBUTION.md) | Identify the treatment, controls, budget and exposure. |
+| What did the field already establish? | [Ten earlier surveys](RELATED.md) | Check the cited version and whether it measures reporting or effectiveness. |
+| Where is the primary evidence? | [Matrix and individual cards](EVIDENCE.md) | Distinguish author reports, human review and experimental reproduction. |
+| What still needs work? | [Coverage by primary placement](catalog.md#method-coverage) and [review queue](REVIEW_QUEUE.md) | An unextracted resource is neither verified nor rejected. |
+
+## Identify the study before comparing results
+
+Start with the [search record](SEARCH.md). Follow one study from its public
+project or preprint to its publication. Use the version that actually
+supports a claim: camera-ready and preprint tables can differ. A main track,
+Findings, an industry paper and a demo are different publication contexts;
+none tells us whether a retained update caused an improvement.
+
+## Trace the artifact across domains
+
+Use [study lineages](LINEAGES.md) to follow a research idea across domains.
+Classify the object the next agent receives, then check whether the receiving
+agent, the task, or both changed. A citation establishes intellectual context,
+not a shared evaluation protocol.
 
 ## Read and work in this order
+
+For a concrete example, start with the [matched comparisons](ATTRIBUTION.md).
+One study can support a claim about reuse but leave the effect of that reuse
+unresolved. Do not assign a single causal grade to an entire paper.
 
 1. Use the [taxonomy](../TAXONOMY.md) to identify the retained update and its
    boundaries. Do not classify by paper title alone.
@@ -34,10 +62,10 @@ This is a proposed framing, not a claim of novelty over existing surveys.
 | 6. Reliability and governance | When do updates contaminate, regress, or evade evaluation? | Threat model, isolation, provenance, recovery, external side effects | Failure taxonomy and mitigation evidence |
 | 7. Open problems | Which conclusions generalize beyond one model or benchmark? | Replication gaps, incompatible protocols, costs, uncertainty | Evidence-backed research agenda |
 
-Before claiming a distinct survey contribution, compare the four surveys in
-[Start Here](../../README.md#start-here) by coverage dates, taxonomy, evidence
-coding, safety treatment, and evaluation methodology. Record differences with
-section/table citations; do not infer novelty from their titles.
+The [overlap analysis](RELATED.md) rules out a simple novelty argument based
+on classifying update targets or counting budget disclosures. Extend the
+comparison across studies that test the same intervention. A follow-up
+changing both model and benchmark is informative, but not an exact replication.
 
 ## Tables to build before manuscript prose
 
@@ -56,11 +84,12 @@ engineering section without supplying a verified effectiveness claim.
 
 ## Current maturity
 
-The 2026-09-08 restructuring introduces a complete generated inventory and
-seven source-checked seed records spanning the six targets and Co-evolution.
-The seed checks cover bibliographic pages and abstracts, **not full-paper
-extraction or experimental reproduction**. Counts in the inventory measure
-index coverage and extraction status, not scientific quality.
+The [search cutoff](SEARCH.md) and [generated coverage](catalog.md) describe
+a scoping collection. The comparison count measures recorded fields, not
+causal identification. The two historical knowledge precursors, contextual
+surveys, software releases and evaluation resources must not inflate the
+number of LLM-agent methods. A filled card is a starting point for review,
+**not independent human verification or reproduction**.
 
 The [Roadmap](../../ROADMAP.md) still requires verified core research entries,
 stable taxonomy reviews, active section leads, comparable evidence tables, and

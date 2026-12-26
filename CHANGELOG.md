@@ -2,6 +2,32 @@
 
 All notable editorial updates are recorded here.
 
+## 2026-12-26
+
+### Evidence survey
+
+- 1. Reconciled selected preprints and code releases with formal publications.
+  Kept the original resource IDs and separated publication, extraction and
+  reproduction. See the [search record](docs/survey/SEARCH.md) for scope and gaps.
+- 2. Added methods spanning memory, skills, tools and workflow search.
+  Clarified APEx and AgentSquare, separated offline and online MCE, and
+  qualified the GEA evaluation. Show comparison fields directly in evidence
+  cards and recognize formal proceedings links in the catalog.
+- 3. Traced citations across embodied agents, tool creation, formal reasoning,
+  web tasks and scientific workflows. Added [study lineages](docs/survey/LINEAGES.md)
+  to distinguish transferring a procedure from transferring a knowledge base,
+  a policy or access to another agent's experience.
+- 4. Added nine evaluations and audits, including negative and model-dependent
+  results. [Matched comparisons](docs/survey/ATTRIBUTION.md) separate evidence
+  for use, benefit, transfer and regression after later updates.
+- 5. Compared [ten surveys](docs/survey/RELATED.md), checked the December
+  conference program and added selective-update and interference studies.
+  Corrected SkillHone and CORAL tags and exposed extraction gaps by primary
+  placement in the [generated inventory](docs/survey/catalog.md#method-coverage).
+  Across the five passes: 43 new entries, 36 existing entries with added
+  venue links, and 67 evidence records in total. No independent replication
+  or human review is implied.
+
 ## 2026-12-21
 
 ### Field updates

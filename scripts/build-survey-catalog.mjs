@@ -5,6 +5,24 @@ import { fileURLToPath } from "node:url";
 const SECTIONS = ["Start Here", "Resource Map", "Benchmarks and Evaluation", "Articles and Technical Posts", "Related Awesome Lists"];
 const TARGETS = ["Parameters", "Memory", "Knowledge", "Skills", "Tools", "Topology", "Co-evolution"];
 const LINKS = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
+const PAPER_HOSTS = new Set([
+  "arxiv.org", "aclanthology.org", "openreview.net", "mlanthology.org",
+  "proceedings.iclr.cc", "proceedings.mlr.press", "proceedings.neurips.cc",
+  "proceedings.colm.cc", "ijcai.org", "www.ijcai.org", "www.roboticsproceedings.org",
+  "ieeexplore.ieee.org"
+]);
+const COMPARISON = {
+  backbone: "Backbone", tasksAndSplits: "Tasks and exposure", baseline: "Control",
+  updateBudget: "Update budget", metrics: "Outcome", uncertainty: "Uncertainty",
+  transferAndForgetting: "Transfer and forgetting"
+};
+
+function linksPaper({ label, url }) {
+  const { hostname, pathname } = new URL(url);
+  return label === "Paper" || PAPER_HOSTS.has(hostname) ||
+    (hostname === "www.nature.com" && pathname.startsWith("/articles/")) ||
+    /\.pdf$/i.test(pathname);
+}
 
 function sourceKey(value) {
   const url = new URL(value);
@@ -33,12 +51,12 @@ function validateReview(review, id) {
   for (const source of review.sources) {
     if (!/^https?:\/\//.test(source.url) || !source.locator?.trim()) throw new Error(`Missing review source locator: ${id}`);
   }
-  if (review.status === "evidence-reviewed") {
-    const comparisonFields = ["backbone", "tasksAndSplits", "baseline", "updateBudget", "metrics", "uncertainty", "transferAndForgetting"];
-    if (!/^https:\/\/github\.com\//.test(review.humanReviewUrl ?? "")
-        || comparisonFields.some((key) => !review.comparison?.[key]?.trim())) {
-      throw new Error(`Evidence-reviewed record needs comparison fields and a public human review: ${id}`);
-    }
+  if (review.status === "evidence-reviewed" && !/^https:\/\/github\.com\//.test(review.humanReviewUrl ?? "")) {
+    throw new Error(`Evidence-reviewed record needs a public human review: ${id}`);
+  }
+  if ((review.comparison !== undefined || review.status === "evidence-reviewed") &&
+      Object.keys(COMPARISON).some(key => !review.comparison?.[key]?.trim())) {
+    throw new Error(`Incomplete comparison in review: ${id}`);
   }
 }
 
@@ -78,7 +96,7 @@ export function buildCatalog(readme, reviews = {}) {
     } else if (targets.length) throw new Error(`Targets belong in the Resource Map: ${title}`);
     const description = text.split(/\*\*Targets:\*\*/)[0].replace(LINKS, "").replace(/^\s*-\s*[—-]?\s*/, "").replace(/^[.·\s]+/, "").trim();
     if (section !== "Related Awesome Lists" && (!description || description.split(/\s+/).length > 30)) throw new Error(`Description must contain 1–30 words: ${title}`);
-    const paperLinked = linked.some(s => s.label === "Paper" || /(?:arxiv\.org|aclanthology\.org|openreview\.net)/.test(new URL(s.url).hostname) || /\.pdf(?:$|\?)/.test(s.url));
+    const paperLinked = linked.some(linksPaper);
     const sourceProfile = paperLinked ? "paper-linked" : linked.some(s => new URL(s.url).hostname === "github.com") ? "repository-only" : "web-only";
     const review = reviews[id] ?? null;
     if (review) validateReview(review, id);
@@ -97,11 +115,19 @@ function renderInventory(catalog) {
   const { resources } = catalog;
   let result = "# Resource inventory\n\nGenerated from [README](../../README.md) and [evidence records](reviews.json).\nDo not edit directly: run `node scripts/build-survey-catalog.mjs`.\n\n";
   result += `${resources.length} distinct entries. Source profiles describe linked artifacts, not\npublication status or evidence quality. Not-extracted means no structured\nextraction is recorded here; earlier editorial checks may still exist in GitHub.\n\n`;
-  result += "| Section | Entries | Source-checked | Evidence-reviewed |\n| --- | ---: | ---: | ---: |\n";
-  for (const section of SECTIONS) {
-    const items = resources.filter(r => r.section === section);
-    result += `| ${section} | ${items.length} | ${items.filter(r => r.evidenceStatus === "source-checked").length} | ${items.filter(r => r.evidenceStatus === "evidence-reviewed").length} |\n`;
+  result += "The four status columns partition each row. Comparisons count cards with all seven comparison fields, including unresolved cases. They are not another status or a count of successful interventions.\n\n";
+  function coverage(label, groups) {
+    const statuses = ["not-extracted", "needs-review", "source-checked", "evidence-reviewed"];
+    let table = `| ${label} | Entries | Not extracted | Needs review | Source-checked | Evidence-reviewed | Comparisons |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n`;
+    for (const [name, items] of groups) {
+      const counts = statuses.map(status => items.filter(r => r.evidenceStatus === status).length);
+      table += `| ${name} | ${items.length} | ${counts.join(" | ")} | ${items.filter(r => r.review?.comparison).length} |\n`;
+    }
+    return table;
   }
+  result += coverage("Section", [...SECTIONS.map(s => [s, resources.filter(r => r.section === s)]), ["Total", resources]]);
+  result += "\n## Method coverage\n\nBy primary placement only, including background methods. Co-evolution is a relationship, not a seventh internal artifact.\n\n";
+  result += coverage("Primary placement", TARGETS.map(t => [t, resources.filter(r => r.primaryTarget === t)]));
   for (const section of SECTIONS) {
     result += `\n## ${section}\n\n| Resource | Primary category / role | Source profile | Evidence status |\n| --- | --- | --- | --- |\n`;
     for (const r of resources.filter(r => r.section === section)) {
@@ -112,6 +138,7 @@ function renderInventory(catalog) {
 }
 
 function renderEvidence(catalog) {
+  const sentence = text => /[.!?]$/.test(text) ? text : text + ".";
   const items = catalog.resources.filter(r => r.review);
   let result = "# Evidence matrix and source notes\n\nGenerated from [reviews.json](reviews.json). See the [protocol](PROTOCOL.md).\nSource-checked records establish only what the inspected passages say.\nThey are not full-paper audits, independent replications, or manuscript-ready comparisons.\nAll unextracted entries remain in the [complete inventory](catalog.md).\n\n";
   result += "| Work | Target | Persistent artifact | Feedback | Reported evaluation |\n| --- | --- | --- | --- | --- |\n";
@@ -120,7 +147,15 @@ function renderEvidence(catalog) {
     const v = r.review;
     result += `\n## ${r.title}\n\nStatus: ${r.evidenceStatus}; checked ${v.reviewedAt} by ${v.reviewer}.\n\n`;
     if (v.bibliography) result += `Citation identity: ${v.bibliography.title} (${v.bibliography.year}).\n\n`;
-    result += `Retention: ${v.retention}\n\nReproduction: ${v.reproducibility}. Safety: ${v.safety}. COI: ${v.conflictOfInterest}.\n\nSources inspected:\n\n`;
+    if (v.bibliography?.venue) result += `Venue / version: ${v.bibliography.venue}. ${v.bibliography.version ?? ""}`.trimEnd() + "\n\n";
+    if (v.comparison) {
+      result += "| Comparison | Evidence and limits |\n| --- | --- |\n";
+      for (const [key, label] of Object.entries(COMPARISON)) {
+        result += `| ${label} | ${cell(v.comparison[key])} |\n`;
+      }
+      result += "\n";
+    }
+    result += `Retention: ${v.retention}\n\nReproduction: ${sentence(v.reproducibility)} Safety: ${sentence(v.safety)} COI: ${sentence(v.conflictOfInterest)}\n\nSources inspected:\n\n`;
     for (const s of v.sources) result += `- [${s.locator}](${s.url})\n`;
     result += "\nLimitations / next extraction:\n\n" + v.limitations.map(s => `- ${s}`).join("\n") + "\n";
   }
