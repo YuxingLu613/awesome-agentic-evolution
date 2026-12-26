@@ -4,6 +4,16 @@ All notable editorial updates are recorded here.
 
 ## 2026-12-26
 
+### Self-evolution across studies
+
+- Traced one full-text comparison in each of 132 existing studies, including
+  110 methods and components and 22 evaluation papers. The [index](docs/survey/CORE.md)
+  links to the original studies and records the relevant PDF pages.
+- Connected the six update targets to inheritance, learning between agents,
+  and [directions for research and deployment](docs/survey/SYNTHESIS.md).
+  The catalog generator checks source membership, duplicates and page ranges.
+  Detailed review and reproduction statuses remain unchanged.
+
 ### Evidence survey
 
 - 1. Reconciled selected preprints and code releases with formal publications.

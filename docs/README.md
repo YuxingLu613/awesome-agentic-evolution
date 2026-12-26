@@ -5,6 +5,9 @@
 | [README](../README.md) | Human-maintained resource index; short descriptions and primary categories | Yes |
 | [TAXONOMY](TAXONOMY.md) | Definitions, boundary tests, and dated classification decisions | Yes |
 | [survey/README](survey/README.md) | Research questions, manuscript outline, and evidence coverage | Yes |
+| [survey/SYNTHESIS](survey/SYNTHESIS.md) | Mechanisms, comparisons, co-evolution and technical outlook | Yes |
+| [survey/core.json](survey/core.json) | Selected full-text contrasts, PDF identities and locations | Yes |
+| [survey/CORE](survey/CORE.md) | Comparisons grouped by catalog category | No; regenerate |
 | [survey/PROTOCOL](survey/PROTOCOL.md) | Search, screening, extraction, and comparison rules | Yes |
 | [survey/SEARCH](survey/SEARCH.md) | Dated searches, version checks and deferred records | Yes |
 | [survey/RELATED](survey/RELATED.md) | Prior surveys, inspected versions and overlap | Yes |
