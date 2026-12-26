@@ -8,20 +8,20 @@ All unextracted entries remain in the [complete inventory](catalog.md).
 | Work | Target | Persistent artifact | Feedback | Reported evaluation |
 | --- | --- | --- | --- | --- |
 | [PCPO: Population-Curated Policy Optimization](https://arxiv.org/abs/2609.38757) | Parameters | Model weights (Parameters) and a separately curated program-experience archive (Memory); generated programs alone do not establish an evolving skill library. | Execution validity, placement wirelength subject to overflow constraints, or kernel correctness and runtime. | Qwen3-8B; 4 placement training cases and 12 unseen cases. Four kernel tasks use online 64-rollout optimization, not held-out transfer. Comparisons include frozen models, OpenEvolve, ShinkaEvolve and GRPO; update/replay ablations are reported. |
-| [STaR](https://arxiv.org/abs/2203.14465) | Parameters | Model parameters trained on generated correct-answer rationales. | Answer correctness; failed generations are retried with the correct answer. | Authors compare iterative rationale training with direct-answer fine-tuning on reasoning datasets, including CommonsenseQA. |
+| [STaR](https://arxiv.org/abs/2203.14465) | Parameters | GPT-J parameters trained on explanations generated for labeled problems. | The gold answer filters candidate rationales. For failed attempts, the model gets an answer hint and tries again. | In Table 1 the authors report 72.5% CommonsenseQA development accuracy with rationalization, 68.8% without it and 60.0% with direct-answer fine-tuning. |
 | [EvoRec](https://arxiv.org/abs/2611.01977) | Memory | Personalized repair records and a shared hierarchy of experience-derived error patterns (Memory). Fixed agent weights and execution pipeline; tree edits organize experience, not agent topology. | Clicks/conversions and execution traces; replay tests whether a feedback item enters the top 50. At most five feedback items per user daily. | Seven learning days precede next-day evaluation on 28,227 users. Table 1 reports Hit@50 of 24.48% versus 23.90% without reflection; Table 5 compares components on 5,216 memory recipients. Seven-day online results concern the complete additional recommendation channel. |
 | [MetaMem](https://github.com/OpenBMB/MetaMem) | Memory | Editable memory-use experience units. Memory is the editorial unit; no separately evolving factual corpus, callable skill library, or model weights are established. | Ground-truth-conditioned LLM judgments and reflections propose additions, modifications, and deletions; a filtering prompt reconciles edits. | LongMemEval five-fold evaluation: 350 training, 50 validation, 100 test examples per fold, seed 42. Qwen3-30B-A3B-Instruct and Llama3.1-70B-Instruct; accuracy against LightMem and other memory/retrieval baselines, plus no-evolution/reflection ablations. |
-| [Reflexion](https://github.com/noahshinn/reflexion) | Memory | Reflective text in an episodic memory buffer; model weights are unchanged. | Scalar or linguistic task feedback, external or internally simulated. | Authors report sequential decision-making, coding, and reasoning experiments with feedback ablations. |
+| [Reflexion](https://github.com/noahshinn/reflexion) | Memory | Verbal reflections in a bounded episodic buffer, with no model weight update. | Task-specific reward or feedback may come from the environment, a heuristic or a model. The ALFWorld heuristic flags loops and long trajectories. | With the heuristic, the authors report 130 of 134 ALFWorld tasks solved cumulatively over 12 trials (Section 4.1, Figure 3). Separate reasoning and programming experiments use different evaluators. |
 | [ReMe](https://aclanthology.org/2026.findings-acl.829/) | Memory | Scenario-indexed experience records; Memory is the editorial unit, not a separately evolving skill library. | Task success and LLM quality judgments; retrieval-associated success counts are not causal attribution. | Qwen3-8B/14B/32B; BFCL-V3 50/150 acquisition/evaluation tasks, AppWorld 90/168 train/test-normal. Compares no memory, A-Mem, LangMem, fixed/dynamic ReMe; Avg@4/Pass@4 with three-run mean and standard deviation. |
-| [Adaptive Reflective Interactive Agent (ARIA)](https://aclanthology.org/2025.emnlp-industry.115/) | Knowledge | Timestamped domain-knowledge repository. | Targeted human explanations and corrections requested after uncertainty assessment. | Authors report customer due-diligence name screening and public dynamic-knowledge tasks. |
+| [Adaptive Reflective Interactive Agent (ARIA)](https://aclanthology.org/2025.emnlp-industry.115/) | Knowledge | A repository of timestamped knowledge items with status and provenance metadata. | Uncertainty and unresolved conflicts trigger targeted requests for case labels, explanations or clarification from human experts. CUAD instead uses an LLM oracle. | For name screening at 100 queries, the authors report GPT-4o ARIA sensitivity/specificity of 0.8333/0.7423 versus 0.8013/0.7051 for budget-matched static retrieval (Table 1). |
 | [ContDa](https://github.com/Bingo-W/ContDa) | Knowledge | A tool-description corpus with relational notes. Knowledge is an editorial classification of API documentation; callable implementations are not the updated artifact. | Tool-probe observations guide description revisions and disambiguation; optional virtual-server observations may be LLM-simulated. | The paper reports stability/adaptation comparisons on dynamic StableToolBench and RestBench across three toolset-change patterns, with residual forgetting. |
 | [EvoOntology](https://github.com/ruc-datalab/EvoOntology) | Knowledge | Versioned semantic content and schema (Knowledge), plus separately editable callable interfaces (Tools); no model-weight update established. | Interaction traces guide single-layer patches; parent and candidate share validation tasks, decoding and interaction budgets. | DDR-Bench 10-K, InsightBench and BIRD (Oracle Knowledge); reciprocal two-fold testing freezes the ontology before the opposite fold. The adaptation fold is split 70/30 for construction and validation. Baselines include no ontology, static semantic context and initial ontology. |
 | [ERSkill](https://arxiv.org/abs/2608.12720) | Skills | Retrieval programs (Skills), router weights (Parameters), and a retained search-experience trie (Memory); fixed primitives and compiled memory are not separately evolving tools or knowledge. | GPT-4o-mini answer judgments guide candidate filtering, router learning, and validation-based selection. | LoCoMo and PerLTQA use train/validation/test partitions; LongMemEval is described as transfer. Table 1 compares memory/optimization baselines using F1, BLEU-1, and judge scores with two backbones. |
 | [SkillAdam](https://github.com/ruc-datalab/SkillAdam) | Skills | Skill documents plus a separately updated issue/outcome tracker; editorial targets Skills and Memory. Adam is an analogy, not model-weight training. | Paired case scores and diagnostics control acceptance and subsequent edit magnitude. | Seven benchmarks with frozen GPT-5.5 or Claude Sonnet 4.5, separate final test partitions, and skill-optimization baselines; results are author-reported. |
-| [Voyager](https://github.com/MineDojo/Voyager) | Skills | Growing library of reusable executable skills, alongside an adaptive curriculum. | Environment observations, execution errors, and self-verification. | Authors report exploration, milestone acquisition, and new-world skill reuse in Minecraft. |
-| [AgentFactory](https://github.com/zzatpku/AgentFactory) | Tools | Documented callable Python subagents. | Execution outcomes used to refine saved solutions. | Authors demonstrate capability accumulation and reduced effort for similar tasks. |
-| [ADAS](https://github.com/ShengranHu/ADAS) | Topology | Code-defined agent designs and an archive of discoveries. | Evaluation of candidate agent designs in Meta Agent Search. | Authors report coding, science, and mathematics experiments plus cross-domain/model transfer. |
-| [Agent0](https://github.com/aiming-lab/Agent0) | Co-evolution | Learned executor and curriculum-agent state. | Executor capability and task difficulty drive competitive curriculum/executor learning. | Authors report mathematical and general reasoning benchmarks for a Qwen3-8B-Base starting model. |
+| [Voyager](https://github.com/MineDojo/Voyager) | Skills | An expanding library of executable Minecraft skills and a curriculum that changes with exploration progress. | Execution errors, environment state and self-verification guide code revision. The next objective depends on agent progress and world state. | In Table 2 the authors report 3/3 successes for each of four unseen tasks. Removing the library still yields 3/3 on three tasks and 2/3 for the diamond pickaxe, where the full system averages 19 prompting iterations. |
+| [AgentFactory](https://github.com/zzatpku/AgentFactory) | Tools | Callable Python subagents saved with usage documentation. | The orchestrator executes retrieved code, evaluates its fit to new requirements and modifies subagents after failures. | On the second batch with Opus 4.6, authors report 2,971 mean orchestrator output tokens per task versus 7,022 for ReAct and 6,210 for textual experience (Table 1). |
+| [ADAS](https://github.com/ShengranHu/ADAS) | Topology | Code-defined agent designs and a running archive of evaluated candidates. | Meta Agent Search uses validation performance and execution errors. The meta-agent reflects on novelty and can repair evaluation errors up to five times. | Table 1 reports 53.4 ± 3.5% MGSM accuracy for Meta Agent Search versus 39.0 ± 3.4% for LLM Debate. The authors also test ARC, reading, multitask and science domains and transfer designs across tasks and models. |
+| [Agent0](https://github.com/aiming-lab/Agent0) | Co-evolution | Learned curriculum and executor policies initialized from the same base model. | The curriculum favors uncertain answers and tool use while penalizing repetition. The executor is rewarded for matching a majority-vote pseudo-label, not an external verifier. | Table 1 reports a 58.2 math average for Agent0 on Qwen3-8B-Base versus 53.2 for the base with a tool and 49.2 without one. Figure 4 tracks three iterations; Table 2 also reports general reasoning results. |
 | [SPLICE](https://arxiv.org/abs/2610.30790) | Co-evolution | Reusable procedural guidance about how to solve tasks and trained policy weights persist across rounds. The demonstrated guidance is categorized as Skills; the paper uses the broader term knowledge. | Task rewards on replays measure gains relative to current guidance; common gain favors improvements supported across alternative analyses of the same experience. A separate validation comparison decides whether to retain the consolidated revision. | Author-reported tests use Qwen3.5-4B and 9B on LiveMath, LiveCode, SpreadSheet and WebShop with separate train, validation and test tasks. Table 1 reports the best four-task average among the tested training methods; the 4B spreadsheet result is below ReSkill. |
 | [VERSE](https://github.com/wzekai/VERSE) | Co-evolution | Coupled executor/optimizer harnesses (Co-evolution): workflows/hooks (Topology), skill instructions (Skills), callable utilities (Tools), and accumulated notes (Memory). Model weights remain fixed. | Execution probes, failure replays, perturbations and cross-round audits guide proposals; validation summaries inform optimizer updates without exposing validation task content. | 110 training and 50 validation SWE-rebench tasks; 108 gradable March test tasks and 107 July multilingual test tasks. Four reimplemented host optimizers, fixed-weight baselines and verification/self-evolution ablations; final tests follow validation selection. |
 | [Are Self-Evolving Agents Continual Learners?](https://arxiv.org/abs/2610.25858) | Benchmarks and Evaluation | Evaluation study of persistent memory, prompts and controller workspaces; weights stay frozen. Indexed as longitudinal evaluation, not another evolution method. | Binary task success; Meta-Harness accepts edits that improve active-sub-block validation accuracy. | ReasoningBank, GEPA and Meta-Harness on Gemini 3.6 Flash; four BIRD/BFCL/ScienceWorld streams. Disjoint hold-outs evaluate frozen checkpoints with eight rollouts per instance. Table 1 reports gains alongside interference and forgetting. |
@@ -53,22 +53,24 @@ Limitations / next extraction:
 
 ## STaR
 
-Status: source-checked; checked 2026-09-08 by Codex (AI-assisted extraction; no independent human review).
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
 
 Citation identity: STaR: Bootstrapping Reasoning With Reasoning (2022).
 
-Retention: Fine-tuned weights seed subsequent generation and training rounds.
+Retention: The latest model generates fresh training examples. Each round fine-tunes the original pretrained checkpoint on the newly filtered set, not the previous tuned weights.
 
-Reproduction: not-run. Safety: not-assessed. COI: not-assessed.
+Reproduction: not-run. Safety: A correct answer can mask an invalid or biased rationale. Explanation faithfulness was not independently assessed.. COI: not-assessed.
 
 Sources inspected:
 
+- [NeurIPS 2022 proceedings: title, authors, track and DOI](https://proceedings.neurips.cc/paper_files/paper/2022/hash/639a9a172c044fbb64175b5fad42e9a5-Abstract-Conference.html)
+- [Section 3 and Algorithm 1; Sections 4.1–4.4, Figure 5 and Table 1 (pp. 3–7)](https://proceedings.neurips.cc/paper_files/paper/2022/file/639a9a172c044fbb64175b5fad42e9a5-Paper-Conference.pdf)
 - [Abstract and submission metadata, v2](https://arxiv.org/abs/2203.14465v2)
 
 Limitations / next extraction:
 
-- Abstract-level extraction only; extract splits, models, compute, seeds, and result tables before comparison.
-- Foundational parameter self-improvement, not by itself evidence about deployed multi-tool agents.
+- This is an offline parameter-learning precursor, not deployment evidence for an interactive agent. Gold training labels are required.
+- The reported development result is selected at saturation; the withheld test split is not the basis of this comparison. Equal total compute is not established.
 
 ## EvoRec
 
@@ -124,22 +126,24 @@ Limitations / next extraction:
 
 ## Reflexion
 
-Status: source-checked; checked 2026-09-08 by Codex (AI-assisted extraction; no independent human review).
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
 
 Citation identity: Reflexion: Language Agents with Verbal Reinforcement Learning (2023).
 
-Retention: Reflections condition decisions in subsequent trials.
+Retention: After reflection, the environment resets but the last three reflections condition the next ALFWorld attempt.
 
-Reproduction: not-run. Safety: not-assessed. COI: not-assessed.
+Reproduction: not-run. Safety: Agent-generated tests and critiques are not independent assurance; isolate executable coding tasks. Safety was not independently tested.. COI: not-assessed.
 
 Sources inspected:
 
+- [NeurIPS 2023 proceedings: title, authors, track and DOI](https://proceedings.neurips.cc/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html)
+- [Section 3, Algorithm 1; Section 4.1 and Figure 3 (pp. 4–6); Figure 4 and Tables 1–3 for reasoning and coding evaluations](https://proceedings.neurips.cc/paper_files/paper/2023/file/1b44b878bb782e6954cd888628510e90-Paper-Conference.pdf)
 - [Abstract and submission metadata, v4](https://arxiv.org/abs/2303.11366v4)
 
 Limitations / next extraction:
 
-- Extract trial/reset boundaries before treating repeated-attempt gains as cross-task transfer.
-- Abstract-level screening does not establish matched inference budgets or independent feedback quality.
+- Repeated attempts at the same problem do not establish transfer to independent tasks.
+- The baseline also retries, but reflection adds inference. The comparison does not establish a token-matched effect or the reliability of self-generated feedback.
 
 ## ReMe
 
@@ -169,22 +173,24 @@ Limitations / next extraction:
 
 ## Adaptive Reflective Interactive Agent (ARIA)
 
-Status: source-checked; checked 2026-09-08 by Codex (AI-assisted extraction; no independent human review).
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
 
 Citation identity: Enabling Self-Improving Agents to Learn at Test Time With Human-In-The-Loop Guidance (2025).
 
-Retention: Knowledge updates and conflict resolution support later changing-domain decisions.
+Retention: The system compares feedback with prior items and updates their validity. Later decisions retrieve items by status, recency and relevance.
 
-Reproduction: not-run. Safety: not-assessed. COI: not-assessed.
+Reproduction: not-run. Safety: Identifying data and consequential screening errors require privacy controls and human oversight. This extraction does not assess deployment suitability.. COI: not-assessed.
 
 Sources inspected:
 
-- [Abstract and EMNLP Industry 2025 metadata (ARIA)](https://aclanthology.org/2025.emnlp-industry.115/)
+- [EMNLP 2025 Industry Track metadata and abstract (ARIA)](https://aclanthology.org/2025.emnlp-industry.115/)
+- [Figure 1; Sections 3.2–3.3, 4–6; Eq. 3; Tables 1, 3–4 and Limitations (pp. 1627–1632)](https://aclanthology.org/2025.emnlp-industry.115.pdf)
 
 Limitations / next extraction:
 
-- Human guidance is part of the method; extract annotation cost and availability rather than labeling it autonomous.
-- Public and industrial evaluations require separate access and protocol checks; only the abstract was screened.
+- Guidance is part of the intervention. A query count does not capture expert availability, response delays or total human cost.
+- Sensitivity draws on only 156 positives. The case stream is used for adaptation, not a separate frozen evaluation. The public simulation does not replicate the industrial human-feedback setting.
+- The industrial data and model access conditions were not independently verified.
 
 ## ContDa
 
@@ -282,79 +288,88 @@ Limitations / next extraction:
 
 ## Voyager
 
-Status: source-checked; checked 2026-09-08 by Codex (AI-assisted extraction; no independent human review).
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
 
-Citation identity: Voyager: An Open-Ended Embodied Agent with Large Language Models (2023).
+Citation identity: Voyager: An Open-Ended Embodied Agent with Large Language Models (2024).
 
-Retention: Stored skills support subsequent exploration and tasks in a new Minecraft world.
+Retention: Self-verified programs are indexed by their descriptions and retrieved for composition. The transfer test keeps the library but clears inventory and resets the world.
 
-Reproduction: not-run. Safety: Execution requires isolation; sandbox effectiveness not assessed. COI: not-assessed.
+Reproduction: not-run. Safety: Generated JavaScript requires isolation. Self-verification is not an independent safety check; sandbox effectiveness was not assessed.. COI: not-assessed.
 
 Sources inspected:
 
+- [TMLR published PDF: indexed pp. 1 and 9, author line, forum ID, Figure 1 and Tables 1–2; direct OpenReview access challenged](https://openreview.net/pdf/625b7da181479e7642abce270739da66290f0fa3.pdf)
+- [arXiv v2, Sections 2.1–2.3 and 3.1–3.3, Tables 1–2; curriculum, execution, transfer and ablations](https://arxiv.org/html/2305.16291v2)
 - [Abstract and submission metadata, v2](https://arxiv.org/abs/2305.16291v2)
 
 Limitations / next extraction:
 
-- One executable skill library is not two independently evolving Skills and Tools artifacts.
-- Abstract-level screening only; inspect curriculum persistence, task splits, trial budgets, and generalization outside Minecraft.
+- The executable procedure is one Skills artifact, not an independent Tools update. The curriculum adapts in context; continued weight learning is not established.
+- Three trials per task and a high-level action interface limit generalization. An advantage over other agents does not isolate library effects; the within-system ablation is more informative.
+- Publication identity and tables were checked via indexed journal pages; methods were inspected in the preprint. Direct access to the OpenReview forum required browser verification.
 
 ## AgentFactory
 
-Status: source-checked; checked 2026-09-08 by Codex (AI-assisted extraction; no independent human review).
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
 
 Citation identity: AgentFactory: A Self-Evolving Framework Through Executable Subagent Accumulation and Reuse (2026).
 
-Retention: The executable subagent library accumulates and is reused for later tasks.
+Retention: Successful solutions move from the workspace into a reusable library, available for refinement and export on later tasks.
 
-Reproduction: not-run. Safety: Execution requires isolation; sandbox effectiveness not assessed. COI: not-assessed.
+Reproduction: not-run. Safety: Generated Python, browser automation and exported subagents require isolation and restricted permissions. Sandbox effectiveness was not assessed.. COI: not-assessed.
 
 Sources inspected:
 
-- [Abstract and ACL 2026 System Demonstrations metadata](https://aclanthology.org/2026.acl-demo.81/)
+- [ACL 2026 System Demonstrations metadata and abstract](https://aclanthology.org/2026.acl-demo.81/)
+- [Sections 3.1–3.4 and 5.1–5.2; Table 1 and its token accounting note (pp. 821–824)](https://aclanthology.org/2026.acl-demo.81.pdf)
 
 Limitations / next extraction:
 
-- A demonstration claim does not establish held-out effectiveness; extract tasks, baselines, and budgets from the paper.
-- Only abstract and bibliographic metadata were screened; code portability is author-reported.
+- The metric excludes LLM calls inside subagents; it cannot demonstrate lower total cost. No runtime error is not proof of task correctness.
+- The demo tests structurally similar tasks without a same-system empty-library control on batch two. Portability is author-reported.
 
 ## ADAS
 
-Status: source-checked; checked 2026-09-08 by Codex (AI-assisted extraction; no independent human review).
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
 
-Citation identity: Automated Design of Agentic Systems (2024).
+Citation identity: Automated Design of Agentic Systems (2025).
 
-Retention: The meta-agent proposes later designs using the accumulated archive.
+Retention: Designs and metrics enter the archive and condition new proposals. Inclusion in the archive is not evidence that every design improved.
 
-Reproduction: not-run. Safety: Generated code requires isolation; sandbox effectiveness not assessed. COI: not-assessed.
+Reproduction: not-run. Safety: Generated agent code requires isolation. The extraction does not verify containment or the safety of arbitrary self-modification.. COI: not-assessed.
 
 Sources inspected:
 
+- [ICLR 2025 proceedings, title and author list](https://proceedings.iclr.cc/paper_files/paper/2025/hash/36b7acf6f6010652b3f2a433774a66fe-Abstract-Conference.html)
+- [Sections 3 and 4.1–4.3, Tables 1–3; Appendix F (p. 29) for model versions and validation/test sampling](https://proceedings.iclr.cc/paper_files/paper/2025/file/36b7acf6f6010652b3f2a433774a66fe-Paper-Conference.pdf)
 - [Abstract and submission metadata; first submitted 2024, inspected v2 revised 2025](https://arxiv.org/abs/2408.08435v2)
 
 Limitations / next extraction:
 
-- The abstract motivates the loop; extract selection rules, search/test separation, and evaluation budgets from the full method.
-- Do not equate code-defined design search with arbitrary safe self-modification.
+- The main text uses GPT-4 and GPT-3.5 labels; the specific reasoning-domain versions here follow Appendix F. Extra search and inference cost is not controlled by using the same evaluation model.
+- Section 4.3 selects three ARC agents by GPT-3.5 test accuracy for model transfer. Distinguish this selection from a completely untouched test set. Overlapping intervals on GPQA caution against blanket superiority claims.
 
 ## Agent0
 
-Status: source-checked; checked 2026-09-08 by Codex (AI-assisted extraction; no independent human review).
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
 
-Citation identity: Agent0: Unleashing Self-Evolving Agents from Zero Data via Tool-Integrated Reasoning (2025).
+Citation identity: Agent0: Unleashing Self-Evolving Agents from Zero Data via Tool-Integrated Reasoning (2026).
 
-Retention: Successive co-evolution rounds build on learned agents and generated curricula.
+Retention: The curriculum agent generates tasks near the current executor’s capacity. Filtered tasks train the executor with ambiguity-aware policy optimization, changing subsequent curriculum feedback.
 
-Reproduction: not-run. Safety: Tool execution requires isolation; sandbox effectiveness not assessed. COI: not-assessed.
+Reproduction: not-run. Safety: The paper reports a sandboxed interpreter. Isolation was not tested; rewarding tool use and noisy consensus can introduce incentives unrelated to correctness.. COI: not-assessed.
 
 Sources inspected:
 
+- [Published COLM 2026 paper, p. 1; Sections 3.2–3.3, Eq. 7 and Sections 4.1–4.3; Tables 1–2, Figure 4 and Appendix A.1](https://proceedings.colm.cc/paper_files/paper/2026/file/01977a08d8e76cf4df40b5b57407c9eb-Paper-Conference.pdf)
+- [Submission history, authors, COLM comment and v2 revision date](https://arxiv.org/abs/2511.16043)
 - [Abstract and submission metadata, v1](https://arxiv.org/abs/2511.16043v1)
 
 Limitations / next extraction:
 
-- Tool integration is not evidence of tool evolution; classification is Co-evolution plus Parameters.
-- Abstract-level screening only; extract reward equations, contamination controls, training cost, and evaluation splits before comparison.
+- The interpreter is used, not shown to evolve. The changing objects are the coupled policies. No human-labeled training tasks does not exclude pretraining overlap.
+- With ten responses and threshold 0.25, Eq. 7 implies discrete self-consistency values from 0.3 through 0.7; Section 4.1 says 0.3 through 0.8. Verify the implemented upper cutoff before reproducing.
+- Table 1 emphasizes peak performance. Results mix decoding protocols and do not isolate the causal effect of curriculum coupling from training and tool budgets.
 
 ## SPLICE
 

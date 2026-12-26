@@ -5,6 +5,14 @@ review. The [inventory](catalog.md) covers every indexed resource; the
 [matrix](EVIDENCE.md) contains only entries with recorded extraction. An entry
 without a card is **not-extracted**, not implicitly verified or rejected.
 
+## Identify the study before comparing results
+
+Start with the [search record](SEARCH.md). Follow one study from its public
+project or preprint to its publication. Use the version that actually
+supports a claim: camera-ready and preprint tables can differ. A main track,
+Findings, an industry paper and a demo are different publication contexts;
+none tells us whether a retained update caused an improvement.
+
 ## Read and work in this order
 
 1. Use the [taxonomy](../TAXONOMY.md) to identify the retained update and its

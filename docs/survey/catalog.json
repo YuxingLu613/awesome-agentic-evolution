@@ -32,6 +32,10 @@
         {
           "label": "A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve",
           "url": "https://arxiv.org/abs/2507.21046"
+        },
+        {
+          "label": "TMLR 2026",
+          "url": "https://mlanthology.org/tmlr/2026/gao2026tmlr-survey/"
         }
       ],
       "sourceProfile": "paper-linked",
@@ -322,6 +326,10 @@
         {
           "label": "Self-Rewarding Language Models",
           "url": "https://arxiv.org/abs/2401.10020"
+        },
+        {
+          "label": "ICML 2024",
+          "url": "https://proceedings.mlr.press/v235/yuan24d.html"
         }
       ],
       "sourceProfile": "paper-linked",
@@ -342,35 +350,65 @@
         {
           "label": "STaR",
           "url": "https://arxiv.org/abs/2203.14465"
+        },
+        {
+          "label": "NeurIPS 2022",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/639a9a172c044fbb64175b5fad42e9a5-Abstract-Conference.html"
         }
       ],
       "sourceProfile": "paper-linked",
       "evidenceStatus": "source-checked",
       "review": {
         "status": "source-checked",
-        "reviewedAt": "2026-09-08",
+        "reviewedAt": "2026-12-26",
         "reviewer": "Codex (AI-assisted extraction; no independent human review)",
         "bibliography": {
           "title": "STaR: Bootstrapping Reasoning With Reasoning",
-          "year": 2022
+          "authors": [
+            "Eric Zelikman",
+            "Yuhuai Wu",
+            "Jesse Mu",
+            "Noah Goodman"
+          ],
+          "year": 2022,
+          "venue": "NeurIPS 2022 (Main Conference Track)",
+          "doi": "10.52202/068431-1126",
+          "version": "Advances in Neural Information Processing Systems 35, proceedings PDF; preprint 2203.14465v2"
         },
         "sources": [
+          {
+            "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/639a9a172c044fbb64175b5fad42e9a5-Abstract-Conference.html",
+            "locator": "NeurIPS 2022 proceedings: title, authors, track and DOI"
+          },
+          {
+            "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/639a9a172c044fbb64175b5fad42e9a5-Paper-Conference.pdf",
+            "locator": "Section 3 and Algorithm 1; Sections 4.1–4.4, Figure 5 and Table 1 (pp. 3–7)"
+          },
           {
             "url": "https://arxiv.org/abs/2203.14465v2",
             "locator": "Abstract and submission metadata, v2"
           }
         ],
-        "artifact": "Model parameters trained on generated correct-answer rationales.",
-        "feedback": "Answer correctness; failed generations are retried with the correct answer.",
-        "retention": "Fine-tuned weights seed subsequent generation and training rounds.",
-        "evaluation": "Authors compare iterative rationale training with direct-answer fine-tuning on reasoning datasets, including CommonsenseQA.",
+        "artifact": "GPT-J parameters trained on explanations generated for labeled problems.",
+        "feedback": "The gold answer filters candidate rationales. For failed attempts, the model gets an answer hint and tries again.",
+        "retention": "The latest model generates fresh training examples. Each round fine-tunes the original pretrained checkpoint on the newly filtered set, not the previous tuned weights.",
+        "evaluation": "In Table 1 the authors report 72.5% CommonsenseQA development accuracy with rationalization, 68.8% without it and 60.0% with direct-answer fine-tuning.",
         "reproducibility": "not-run",
-        "safety": "not-assessed",
+        "safety": "A correct answer can mask an invalid or biased rationale. Explanation faithfulness was not independently assessed.",
         "conflictOfInterest": "not-assessed",
         "limitations": [
-          "Abstract-level extraction only; extract splits, models, compute, seeds, and result tables before comparison.",
-          "Foundational parameter self-improvement, not by itself evidence about deployed multi-tool agents."
-        ]
+          "This is an offline parameter-learning precursor, not deployment evidence for an interactive agent. Gold training labels are required.",
+          "The reported development result is selected at saturation; the withheld test split is not the basis of this comparison. Equal total compute is not established."
+        ],
+        "comparison": {
+          "backbone": "GPT-J, 6B parameters.",
+          "tasksAndSplits": "CommonsenseQA: 9,741 training, 1,221 development and 1,285 withheld test questions. Separate arithmetic and GSM8K experiments.",
+          "baseline": "Direct-answer fine-tuning on all training questions; STaR without rationalization; few-shot prompting.",
+          "updateBudget": "Ten CQA rationale examples; default 40 initial inner steps, increasing 20% per outer iteration until saturation. Table 1 reports 86.7% of training examples used for the final model with rationalization.",
+          "metrics": "Five-way development accuracy; not rationale validity.",
+          "uncertainty": "Best results reported; no seed dispersion or confidence intervals in Table 1.",
+          "transferAndForgetting": "Figure 5 examines longer addition problems outside training lengths. This is not an agent-level transfer or forgetting test."
+        }
       }
     },
     {
@@ -387,6 +425,10 @@
         {
           "label": "WebWorld",
           "url": "https://arxiv.org/abs/2608.30530"
+        },
+        {
+          "label": "EMNLP 2026",
+          "url": "https://aclanthology.org/2026.emnlp-main.612/"
         }
       ],
       "sourceProfile": "paper-linked",
@@ -428,6 +470,10 @@
         {
           "label": "APEx: Distillation of Agent Procedural Experience",
           "url": "https://arxiv.org/abs/2609.02253"
+        },
+        {
+          "label": "EMNLP 2026",
+          "url": "https://aclanthology.org/2026.emnlp-main.1105/"
         }
       ],
       "sourceProfile": "paper-linked",
@@ -689,7 +735,11 @@
           "url": "https://github.com/LeapLabTHU/ExpeL"
         },
         {
-          "label": "Paper",
+          "label": "AAAI 2024",
+          "url": "https://doi.org/10.1609/aaai.v38i17.29936"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2308.10144"
         }
       ],
@@ -797,7 +847,11 @@
           "url": "https://github.com/brightjade/membrane"
         },
         {
-          "label": "Paper",
+          "label": "EMNLP 2026",
+          "url": "https://aclanthology.org/2026.emnlp-main.2651/"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2606.05743"
         }
       ],
@@ -983,7 +1037,11 @@
           "url": "https://github.com/KylJin/R2-MAD"
         },
         {
-          "label": "Paper",
+          "label": "Findings of EMNLP 2026",
+          "url": "https://aclanthology.org/2026.findings-emnlp.1753/"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2609.03619"
         }
       ],
@@ -1053,7 +1111,11 @@
           "url": "https://github.com/noahshinn/reflexion"
         },
         {
-          "label": "Paper",
+          "label": "NeurIPS 2023",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2303.11366"
         }
       ],
@@ -1061,29 +1123,56 @@
       "evidenceStatus": "source-checked",
       "review": {
         "status": "source-checked",
-        "reviewedAt": "2026-09-08",
+        "reviewedAt": "2026-12-26",
         "reviewer": "Codex (AI-assisted extraction; no independent human review)",
         "bibliography": {
           "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
-          "year": 2023
+          "authors": [
+            "Noah Shinn",
+            "Federico Cassano",
+            "Ashwin Gopinath",
+            "Karthik Narasimhan",
+            "Shunyu Yao"
+          ],
+          "year": 2023,
+          "venue": "NeurIPS 2023 (Main Conference Track)",
+          "doi": "10.52202/075280-0377",
+          "version": "Advances in Neural Information Processing Systems 36, proceedings PDF; preprint 2303.11366v4"
         },
         "sources": [
+          {
+            "url": "https://proceedings.neurips.cc/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html",
+            "locator": "NeurIPS 2023 proceedings: title, authors, track and DOI"
+          },
+          {
+            "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/1b44b878bb782e6954cd888628510e90-Paper-Conference.pdf",
+            "locator": "Section 3, Algorithm 1; Section 4.1 and Figure 3 (pp. 4–6); Figure 4 and Tables 1–3 for reasoning and coding evaluations"
+          },
           {
             "url": "https://arxiv.org/abs/2303.11366v4",
             "locator": "Abstract and submission metadata, v4"
           }
         ],
-        "artifact": "Reflective text in an episodic memory buffer; model weights are unchanged.",
-        "feedback": "Scalar or linguistic task feedback, external or internally simulated.",
-        "retention": "Reflections condition decisions in subsequent trials.",
-        "evaluation": "Authors report sequential decision-making, coding, and reasoning experiments with feedback ablations.",
+        "artifact": "Verbal reflections in a bounded episodic buffer, with no model weight update.",
+        "feedback": "Task-specific reward or feedback may come from the environment, a heuristic or a model. The ALFWorld heuristic flags loops and long trajectories.",
+        "retention": "After reflection, the environment resets but the last three reflections condition the next ALFWorld attempt.",
+        "evaluation": "With the heuristic, the authors report 130 of 134 ALFWorld tasks solved cumulatively over 12 trials (Section 4.1, Figure 3). Separate reasoning and programming experiments use different evaluators.",
         "reproducibility": "not-run",
-        "safety": "not-assessed",
+        "safety": "Agent-generated tests and critiques are not independent assurance; isolate executable coding tasks. Safety was not independently tested.",
         "conflictOfInterest": "not-assessed",
         "limitations": [
-          "Extract trial/reset boundaries before treating repeated-attempt gains as cross-task transfer.",
-          "Abstract-level screening does not establish matched inference budgets or independent feedback quality."
-        ]
+          "Repeated attempts at the same problem do not establish transfer to independent tasks.",
+          "The baseline also retries, but reflection adds inference. The comparison does not establish a token-matched effect or the reliability of self-generated feedback."
+        ],
+        "comparison": {
+          "backbone": "GPT-3 with a ReAct actor and two few-shot trajectories in ALFWorld.",
+          "tasksAndSplits": "134 ALFWorld environments across six task types; repeated trials on the same tasks, not a separate post-update transfer split.",
+          "baseline": "ReAct resets and retries without recording a reflection.",
+          "updateBudget": "12 consecutive trials; heuristic triggers after more than three repeated action/response cycles or more than 30 actions. Up to three recent reflections retained.",
+          "metrics": "Cumulative proportion solved, not one-shot success.",
+          "uncertainty": "Figure 3 reports cumulative task-level results, not an independent-seed confidence interval.",
+          "transferAndForgetting": "No cross-task transfer or long-term forgetting estimate follows from this repeated-trial curve."
+        }
       }
     },
     {
@@ -1281,7 +1370,11 @@
           "url": "https://github.com/ZhaohanM/SSE-Bio"
         },
         {
-          "label": "Paper",
+          "label": "Findings of EMNLP 2026",
+          "url": "https://aclanthology.org/2026.findings-emnlp.497/"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2608.22132"
         }
       ],
@@ -1329,29 +1422,59 @@
       "evidenceStatus": "source-checked",
       "review": {
         "status": "source-checked",
-        "reviewedAt": "2026-09-08",
+        "reviewedAt": "2026-12-26",
         "reviewer": "Codex (AI-assisted extraction; no independent human review)",
         "bibliography": {
           "title": "Enabling Self-Improving Agents to Learn at Test Time With Human-In-The-Loop Guidance",
-          "year": 2025
+          "authors": [
+            "Yufei He",
+            "Ruoyu Li",
+            "Alex Chen",
+            "Yue Liu",
+            "Yulin Chen",
+            "Yuan Sui",
+            "Cheng Chen",
+            "Yi Zhu",
+            "Luca Luo",
+            "Frank Yang",
+            "Bryan Hooi"
+          ],
+          "year": 2025,
+          "venue": "EMNLP 2025 (Industry Track)",
+          "doi": "10.18653/v1/2025.emnlp-industry.115",
+          "version": "ACL Anthology proceedings, pp. 1625–1653"
         },
         "sources": [
           {
             "url": "https://aclanthology.org/2025.emnlp-industry.115/",
-            "locator": "Abstract and EMNLP Industry 2025 metadata (ARIA)"
+            "locator": "EMNLP 2025 Industry Track metadata and abstract (ARIA)"
+          },
+          {
+            "url": "https://aclanthology.org/2025.emnlp-industry.115.pdf",
+            "locator": "Figure 1; Sections 3.2–3.3, 4–6; Eq. 3; Tables 1, 3–4 and Limitations (pp. 1627–1632)"
           }
         ],
-        "artifact": "Timestamped domain-knowledge repository.",
-        "feedback": "Targeted human explanations and corrections requested after uncertainty assessment.",
-        "retention": "Knowledge updates and conflict resolution support later changing-domain decisions.",
-        "evaluation": "Authors report customer due-diligence name screening and public dynamic-knowledge tasks.",
+        "artifact": "A repository of timestamped knowledge items with status and provenance metadata.",
+        "feedback": "Uncertainty and unresolved conflicts trigger targeted requests for case labels, explanations or clarification from human experts. CUAD instead uses an LLM oracle.",
+        "retention": "The system compares feedback with prior items and updates their validity. Later decisions retrieve items by status, recency and relevance.",
+        "evaluation": "For name screening at 100 queries, the authors report GPT-4o ARIA sensitivity/specificity of 0.8333/0.7423 versus 0.8013/0.7051 for budget-matched static retrieval (Table 1).",
         "reproducibility": "not-run",
-        "safety": "not-assessed",
+        "safety": "Identifying data and consequential screening errors require privacy controls and human oversight. This extraction does not assess deployment suitability.",
         "conflictOfInterest": "not-assessed",
         "limitations": [
-          "Human guidance is part of the method; extract annotation cost and availability rather than labeling it autonomous.",
-          "Public and industrial evaluations require separate access and protocol checks; only the abstract was screened."
-        ]
+          "Guidance is part of the intervention. A query count does not capture expert availability, response delays or total human cost.",
+          "Sensitivity draws on only 156 positives. The case stream is used for adaptation, not a separate frozen evaluation. The public simulation does not replicate the industrial human-feedback setting.",
+          "The industrial data and model access conditions were not independently verified."
+        ],
+        "comparison": {
+          "backbone": "GPT-4o and Qwen2.5-7B; cited comparison uses GPT-4o.",
+          "tasksAndSplits": "Chronological TikTok Pay screening stream: 11,846 cases, 156 matches. Separate public CUAD simulation: 13,101 clauses, 41 types and simulated drift.",
+          "baseline": "Static agent, offline training, fixed RAG with equivalent prior knowledge, random and uncertainty-triggered querying.",
+          "updateBudget": "Screening query caps of 50, 100, 500 or 1,000; active methods query during the stream, fixed RAG is prepared beforehand.",
+          "metrics": "Sensitivity and specificity for screening; keep CUAD clause identification separate.",
+          "uncertainty": "Table 1 gives point estimates without intervals over stream order or runs.",
+          "transferAndForgetting": "Separate domains use different oracles; neither cross-domain transfer of one repository nor long-term forgetting is established."
+        }
       }
     },
     {
@@ -1691,7 +1814,11 @@
           "url": "https://github.com/Zhang-Henry/CoEvoSkills"
         },
         {
-          "label": "Paper",
+          "label": "COLM 2026",
+          "url": "https://proceedings.colm.cc/paper_files/paper/2026/hash/68bad5506f0f9eea7ae75f01ae00d5e2-Abstract-Conference.html"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2604.01687"
         }
       ],
@@ -1803,7 +1930,11 @@
           "url": "https://github.com/A-EVO-Lab/a-evolve/tree/release/evo-harness"
         },
         {
-          "label": "Paper",
+          "label": "EMNLP 2026",
+          "url": "https://aclanthology.org/2026.emnlp-main.969/"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2608.15071"
         }
       ],
@@ -1826,6 +1957,10 @@
         {
           "label": "From Memory to Skills",
           "url": "https://arxiv.org/abs/2607.16621"
+        },
+        {
+          "label": "Findings of EMNLP 2026",
+          "url": "https://aclanthology.org/2026.findings-emnlp.1637/"
         }
       ],
       "sourceProfile": "paper-linked",
@@ -1890,7 +2025,11 @@
           "url": "https://github.com/metaevo-ai/meta-context-engineering"
         },
         {
-          "label": "Paper",
+          "label": "ICML 2026",
+          "url": "https://proceedings.mlr.press/v306/ye26g.html"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2601.21557"
         }
       ],
@@ -1934,7 +2073,11 @@
           "url": "https://openlair.github.io/openskill/"
         },
         {
-          "label": "Paper",
+          "label": "EMNLP 2026",
+          "url": "https://aclanthology.org/2026.emnlp-main.1118/"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2606.06741"
         }
       ],
@@ -2064,7 +2207,11 @@
           "url": "https://github.com/wbopan/retro-harness"
         },
         {
-          "label": "Paper",
+          "label": "Findings of EMNLP 2026",
+          "url": "https://aclanthology.org/2026.findings-emnlp.2439/"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2606.05922"
         }
       ],
@@ -2354,7 +2501,11 @@
           "url": "https://github.com/Tencent/SkillHone"
         },
         {
-          "label": "Paper",
+          "label": "EMNLP 2026 Industry",
+          "url": "https://aclanthology.org/2026.emnlp-industry.105/"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2606.08671"
         }
       ],
@@ -2491,7 +2642,11 @@
           "url": "https://github.com/MineDojo/Voyager"
         },
         {
-          "label": "Paper",
+          "label": "TMLR 2024",
+          "url": "https://openreview.net/forum?id=ehfRiF0R3a"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2305.16291"
         }
       ],
@@ -2499,29 +2654,59 @@
       "evidenceStatus": "source-checked",
       "review": {
         "status": "source-checked",
-        "reviewedAt": "2026-09-08",
+        "reviewedAt": "2026-12-26",
         "reviewer": "Codex (AI-assisted extraction; no independent human review)",
         "bibliography": {
           "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
-          "year": 2023
+          "authors": [
+            "Guanzhi Wang",
+            "Yuqi Xie",
+            "Yunfan Jiang",
+            "Ajay Mandlekar",
+            "Chaowei Xiao",
+            "Yuke Zhu",
+            "Linxi “Jim” Fan",
+            "Anima Anandkumar"
+          ],
+          "year": 2024,
+          "venue": "Transactions on Machine Learning Research",
+          "version": "March 2024 TMLR, OpenReview ehfRiF0R3a; method checked in arXiv 2305.16291v2 (2023)"
         },
         "sources": [
+          {
+            "url": "https://openreview.net/pdf/625b7da181479e7642abce270739da66290f0fa3.pdf",
+            "locator": "TMLR published PDF: indexed pp. 1 and 9, author line, forum ID, Figure 1 and Tables 1–2; direct OpenReview access challenged"
+          },
+          {
+            "url": "https://arxiv.org/html/2305.16291v2",
+            "locator": "arXiv v2, Sections 2.1–2.3 and 3.1–3.3, Tables 1–2; curriculum, execution, transfer and ablations"
+          },
           {
             "url": "https://arxiv.org/abs/2305.16291v2",
             "locator": "Abstract and submission metadata, v2"
           }
         ],
-        "artifact": "Growing library of reusable executable skills, alongside an adaptive curriculum.",
-        "feedback": "Environment observations, execution errors, and self-verification.",
-        "retention": "Stored skills support subsequent exploration and tasks in a new Minecraft world.",
-        "evaluation": "Authors report exploration, milestone acquisition, and new-world skill reuse in Minecraft.",
+        "artifact": "An expanding library of executable Minecraft skills and a curriculum that changes with exploration progress.",
+        "feedback": "Execution errors, environment state and self-verification guide code revision. The next objective depends on agent progress and world state.",
+        "retention": "Self-verified programs are indexed by their descriptions and retrieved for composition. The transfer test keeps the library but clears inventory and resets the world.",
+        "evaluation": "In Table 2 the authors report 3/3 successes for each of four unseen tasks. Removing the library still yields 3/3 on three tasks and 2/3 for the diamond pickaxe, where the full system averages 19 prompting iterations.",
         "reproducibility": "not-run",
-        "safety": "Execution requires isolation; sandbox effectiveness not assessed",
+        "safety": "Generated JavaScript requires isolation. Self-verification is not an independent safety check; sandbox effectiveness was not assessed.",
         "conflictOfInterest": "not-assessed",
         "limitations": [
-          "One executable skill library is not two independently evolving Skills and Tools artifacts.",
-          "Abstract-level screening only; inspect curriculum persistence, task splits, trial budgets, and generalization outside Minecraft."
-        ]
+          "The executable procedure is one Skills artifact, not an independent Tools update. The curriculum adapts in context; continued weight learning is not established.",
+          "Three trials per task and a high-level action interface limit generalization. An advantage over other agents does not isolate library effects; the within-system ablation is more informative.",
+          "Publication identity and tables were checked via indexed journal pages; methods were inspected in the preprint. Direct access to the OpenReview forum required browser verification."
+        ],
+        "comparison": {
+          "backbone": "GPT-4-0314, GPT-3.5-turbo-0301 and text-embedding-ada-002; MineDojo with Mineflayer.",
+          "tasksAndSplits": "Minecraft exploration and tech-tree progression; four new-world tasks: diamond pickaxe, golden sword, lava bucket and compass.",
+          "baseline": "Voyager without its skill library; adapted ReAct, Reflexion and AutoGPT, including AutoGPT with the library.",
+          "updateBudget": "160 prompting iterations for tech-tree mastery, 50 for each new-world task. Prompt counts are not total tokens.",
+          "metrics": "Task success fractions and prompting iterations; exploration also measures unique items and traversal.",
+          "uncertainty": "Three trials per task. Tables 1–2 give success counts and selected iteration spreads, not precise population effects.",
+          "transferAndForgetting": "Within-Minecraft new-world transfer after reset; no comparable longitudinal forgetting or outside-game test established here."
+        }
       }
     },
     {
@@ -2614,29 +2799,52 @@
       "evidenceStatus": "source-checked",
       "review": {
         "status": "source-checked",
-        "reviewedAt": "2026-09-08",
+        "reviewedAt": "2026-12-26",
         "reviewer": "Codex (AI-assisted extraction; no independent human review)",
         "bibliography": {
           "title": "AgentFactory: A Self-Evolving Framework Through Executable Subagent Accumulation and Reuse",
-          "year": 2026
+          "authors": [
+            "Zhang Zhang",
+            "Shuqi Lu",
+            "Hongjin Qian",
+            "Di He",
+            "Zheng Liu"
+          ],
+          "year": 2026,
+          "venue": "ACL 2026 (System Demonstrations)",
+          "doi": "10.18653/v1/2026.acl-demo.81",
+          "version": "ACL Anthology proceedings, Volume 3, pp. 819–828"
         },
         "sources": [
           {
             "url": "https://aclanthology.org/2026.acl-demo.81/",
-            "locator": "Abstract and ACL 2026 System Demonstrations metadata"
+            "locator": "ACL 2026 System Demonstrations metadata and abstract"
+          },
+          {
+            "url": "https://aclanthology.org/2026.acl-demo.81.pdf",
+            "locator": "Sections 3.1–3.4 and 5.1–5.2; Table 1 and its token accounting note (pp. 821–824)"
           }
         ],
-        "artifact": "Documented callable Python subagents.",
-        "feedback": "Execution outcomes used to refine saved solutions.",
-        "retention": "The executable subagent library accumulates and is reused for later tasks.",
-        "evaluation": "Authors demonstrate capability accumulation and reduced effort for similar tasks.",
+        "artifact": "Callable Python subagents saved with usage documentation.",
+        "feedback": "The orchestrator executes retrieved code, evaluates its fit to new requirements and modifies subagents after failures.",
+        "retention": "Successful solutions move from the workspace into a reusable library, available for refinement and export on later tasks.",
+        "evaluation": "On the second batch with Opus 4.6, authors report 2,971 mean orchestrator output tokens per task versus 7,022 for ReAct and 6,210 for textual experience (Table 1).",
         "reproducibility": "not-run",
-        "safety": "Execution requires isolation; sandbox effectiveness not assessed",
+        "safety": "Generated Python, browser automation and exported subagents require isolation and restricted permissions. Sandbox effectiveness was not assessed.",
         "conflictOfInterest": "not-assessed",
         "limitations": [
-          "A demonstration claim does not establish held-out effectiveness; extract tasks, baselines, and budgets from the paper.",
-          "Only abstract and bibliographic metadata were screened; code portability is author-reported."
-        ]
+          "The metric excludes LLM calls inside subagents; it cannot demonstrate lower total cost. No runtime error is not proof of task correctness.",
+          "The demo tests structurally similar tasks without a same-system empty-library control on batch two. Portability is author-reported."
+        ],
+        "comparison": {
+          "backbone": "Claude Opus 4.6 or Sonnet 4.6, using the same backbone for orchestrator and subagents within each configuration.",
+          "tasksAndSplits": "15 initial tasks and 15 related tasks with changed requirements, including retrieval, visualization, browser and audio tasks.",
+          "baseline": "ReAct from scratch; a self-evolving agent retaining textual summaries.",
+          "updateBudget": "Start with an empty library and carry saved subagents to batch two. Equal end-to-end compute or token caps were not established.",
+          "metrics": "Mean orchestrator output tokens per task, excluding subagent calls.",
+          "uncertainty": "Table 1 reports averages without confidence intervals or seed dispersion.",
+          "transferAndForgetting": "Near-transfer to similar tasks; no direct test of forgetting on earlier cases or far-domain generalization."
+        }
       }
     },
     {
@@ -2754,7 +2962,11 @@
           "url": "https://github.com/ShengranHu/ADAS"
         },
         {
-          "label": "Paper",
+          "label": "ICLR 2025",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/36b7acf6f6010652b3f2a433774a66fe-Abstract-Conference.html"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2408.08435"
         }
       ],
@@ -2762,29 +2974,53 @@
       "evidenceStatus": "source-checked",
       "review": {
         "status": "source-checked",
-        "reviewedAt": "2026-09-08",
+        "reviewedAt": "2026-12-26",
         "reviewer": "Codex (AI-assisted extraction; no independent human review)",
         "bibliography": {
           "title": "Automated Design of Agentic Systems",
-          "year": 2024
+          "authors": [
+            "Shengran Hu",
+            "Cong Lu",
+            "Jeff Clune"
+          ],
+          "year": 2025,
+          "venue": "ICLR 2025",
+          "version": "ICLR 2025 proceedings PDF; preprint 2408.08435 first posted 2024, revised as v2 in 2025"
         },
         "sources": [
+          {
+            "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/36b7acf6f6010652b3f2a433774a66fe-Abstract-Conference.html",
+            "locator": "ICLR 2025 proceedings, title and author list"
+          },
+          {
+            "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/36b7acf6f6010652b3f2a433774a66fe-Paper-Conference.pdf",
+            "locator": "Sections 3 and 4.1–4.3, Tables 1–3; Appendix F (p. 29) for model versions and validation/test sampling"
+          },
           {
             "url": "https://arxiv.org/abs/2408.08435v2",
             "locator": "Abstract and submission metadata; first submitted 2024, inspected v2 revised 2025"
           }
         ],
-        "artifact": "Code-defined agent designs and an archive of discoveries.",
-        "feedback": "Evaluation of candidate agent designs in Meta Agent Search.",
-        "retention": "The meta-agent proposes later designs using the accumulated archive.",
-        "evaluation": "Authors report coding, science, and mathematics experiments plus cross-domain/model transfer.",
+        "artifact": "Code-defined agent designs and a running archive of evaluated candidates.",
+        "feedback": "Meta Agent Search uses validation performance and execution errors. The meta-agent reflects on novelty and can repair evaluation errors up to five times.",
+        "retention": "Designs and metrics enter the archive and condition new proposals. Inclusion in the archive is not evidence that every design improved.",
+        "evaluation": "Table 1 reports 53.4 ± 3.5% MGSM accuracy for Meta Agent Search versus 39.0 ± 3.4% for LLM Debate. The authors also test ARC, reading, multitask and science domains and transfer designs across tasks and models.",
         "reproducibility": "not-run",
-        "safety": "Generated code requires isolation; sandbox effectiveness not assessed",
+        "safety": "Generated agent code requires isolation. The extraction does not verify containment or the safety of arbitrary self-modification.",
         "conflictOfInterest": "not-assessed",
         "limitations": [
-          "The abstract motivates the loop; extract selection rules, search/test separation, and evaluation budgets from the full method.",
-          "Do not equate code-defined design search with arbitrary safe self-modification."
-        ]
+          "The main text uses GPT-4 and GPT-3.5 labels; the specific reasoning-domain versions here follow Appendix F. Extra search and inference cost is not controlled by using the same evaluation model.",
+          "Section 4.3 selects three ARC agents by GPT-3.5 test accuracy for model transfer. Distinguish this selection from a completely untouched test set. Overlapping intervals on GPQA caution against blanket superiority claims."
+        ],
+        "comparison": {
+          "backbone": "Appendix F: gpt-4o-2024-05-13 for design and gpt-3.5-turbo-0125 for candidates and baselines in the four reasoning domains.",
+          "tasksAndSplits": "MGSM, DROP and MMLU: 128 validation and 800 test questions per domain. GPQA Diamond: 32/166. ARC uses 20/60 small-grid problems from the easy public training set.",
+          "baseline": "Hand-designed agents including CoT, Self-Refine and LLM Debate; prompt optimization.",
+          "updateBudget": "30 iterations per reasoning domain and 25 for ARC. GPQA and ARC evaluated five times; other reasoning domains once.",
+          "metrics": "Accuracy for MGSM, MMLU, GPQA and ARC; F1 for DROP.",
+          "uncertainty": "Table 1 reports 95% bootstrap intervals, not uncertainty across independently repeated full searches.",
+          "transferAndForgetting": "MGSM designs transfer to other tasks; ARC designs transfer across models. Forgetting of prior tasks after online updates is not measured by this search."
+        }
       }
     },
     {
@@ -2826,7 +3062,11 @@
           "url": "https://github.com/tsinghua-fib-lab/AgentSquare"
         },
         {
-          "label": "Paper",
+          "label": "ICLR 2025",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/0ae94013da7cd459402fd77874e09ee3-Abstract-Conference.html"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2410.06153"
         }
       ],
@@ -2922,7 +3162,11 @@
           "url": "https://github.com/jennyzzt/dgm"
         },
         {
-          "label": "Paper",
+          "label": "ICLR 2026",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/aa5f5e6eb6f613ec412f1d948dfa21a5-Abstract-Conference.html"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2505.22954"
         },
         {
@@ -2972,9 +3216,13 @@
         {
           "label": "EvoAgentX",
           "url": "https://github.com/EvoAgentX/EvoAgentX"
+        },
+        {
+          "label": "EMNLP 2025 Demonstrations",
+          "url": "https://aclanthology.org/2025.emnlp-demos.47/"
         }
       ],
-      "sourceProfile": "repository-only",
+      "sourceProfile": "paper-linked",
       "evidenceStatus": "not-extracted",
       "review": null
     },
@@ -3035,7 +3283,11 @@
           "url": "https://github.com/metauto-ai/GPTSwarm"
         },
         {
-          "label": "Paper",
+          "label": "ICML 2024",
+          "url": "https://proceedings.mlr.press/v235/zhuge24a.html"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2402.16823"
         }
       ],
@@ -3471,7 +3723,11 @@
           "url": "https://github.com/aiming-lab/Agent0"
         },
         {
-          "label": "Paper",
+          "label": "COLM 2026",
+          "url": "https://proceedings.colm.cc/paper_files/paper/2026/file/01977a08d8e76cf4df40b5b57407c9eb-Paper-Conference.pdf"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2511.16043"
         }
       ],
@@ -3479,29 +3735,59 @@
       "evidenceStatus": "source-checked",
       "review": {
         "status": "source-checked",
-        "reviewedAt": "2026-09-08",
+        "reviewedAt": "2026-12-26",
         "reviewer": "Codex (AI-assisted extraction; no independent human review)",
         "bibliography": {
           "title": "Agent0: Unleashing Self-Evolving Agents from Zero Data via Tool-Integrated Reasoning",
-          "year": 2025
+          "authors": [
+            "Peng Xia",
+            "Kaide Zeng",
+            "Jiaqi Liu",
+            "Can Qin",
+            "Fang Wu",
+            "Yiyang Zhou",
+            "Caiming Xiong",
+            "Huaxiu Yao"
+          ],
+          "year": 2026,
+          "venue": "COLM 2026",
+          "version": "COLM 2026 proceedings PDF; preprint 2511.16043v1 (2025), v2 posted September 2026"
         },
         "sources": [
+          {
+            "url": "https://proceedings.colm.cc/paper_files/paper/2026/file/01977a08d8e76cf4df40b5b57407c9eb-Paper-Conference.pdf",
+            "locator": "Published COLM 2026 paper, p. 1; Sections 3.2–3.3, Eq. 7 and Sections 4.1–4.3; Tables 1–2, Figure 4 and Appendix A.1"
+          },
+          {
+            "url": "https://arxiv.org/abs/2511.16043",
+            "locator": "Submission history, authors, COLM comment and v2 revision date"
+          },
           {
             "url": "https://arxiv.org/abs/2511.16043v1",
             "locator": "Abstract and submission metadata, v1"
           }
         ],
-        "artifact": "Learned executor and curriculum-agent state.",
-        "feedback": "Executor capability and task difficulty drive competitive curriculum/executor learning.",
-        "retention": "Successive co-evolution rounds build on learned agents and generated curricula.",
-        "evaluation": "Authors report mathematical and general reasoning benchmarks for a Qwen3-8B-Base starting model.",
+        "artifact": "Learned curriculum and executor policies initialized from the same base model.",
+        "feedback": "The curriculum favors uncertain answers and tool use while penalizing repetition. The executor is rewarded for matching a majority-vote pseudo-label, not an external verifier.",
+        "retention": "The curriculum agent generates tasks near the current executor’s capacity. Filtered tasks train the executor with ambiguity-aware policy optimization, changing subsequent curriculum feedback.",
+        "evaluation": "Table 1 reports a 58.2 math average for Agent0 on Qwen3-8B-Base versus 53.2 for the base with a tool and 49.2 without one. Figure 4 tracks three iterations; Table 2 also reports general reasoning results.",
         "reproducibility": "not-run",
-        "safety": "Tool execution requires isolation; sandbox effectiveness not assessed",
+        "safety": "The paper reports a sandboxed interpreter. Isolation was not tested; rewarding tool use and noisy consensus can introduce incentives unrelated to correctness.",
         "conflictOfInterest": "not-assessed",
         "limitations": [
-          "Tool integration is not evidence of tool evolution; classification is Co-evolution plus Parameters.",
-          "Abstract-level screening only; extract reward equations, contamination controls, training cost, and evaluation splits before comparison."
-        ]
+          "The interpreter is used, not shown to evolve. The changing objects are the coupled policies. No human-labeled training tasks does not exclude pretraining overlap.",
+          "With ten responses and threshold 0.25, Eq. 7 implies discrete self-consistency values from 0.3 through 0.7; Section 4.1 says 0.3 through 0.8. Verify the implemented upper cutoff before reproducing.",
+          "Table 1 emphasizes peak performance. Results mix decoding protocols and do not isolate the causal effect of curriculum coupling from training and tool budgets."
+        ],
+        "comparison": {
+          "backbone": "Qwen3-4B-Base and Qwen3-8B-Base for both roles; cited result uses 8B.",
+          "tasksAndSplits": "Generated training tasks. Evaluation: AMC, Minerva, MATH, GSM8K, Olympiad-Bench, AIME 2024/2025, SuperGPQA, MMLU-Pro and BBEH. Independent contamination screening was not verified.",
+          "baseline": "Base with and without a code interpreter; self-evolution methods including Absolute Zero and R-Zero.",
+          "updateBudget": "Three iterations; ten responses per task for uncertainty and pseudo-labeling. Appendix A.1 lists 40 executor and five curriculum maximum steps, both with global batch size 128.",
+          "metrics": "Greedy pass@1 except mean@32 for AMC and AIME. Math average is a mixed-protocol summary.",
+          "uncertainty": "Tables 1–2 give point estimates, not independent training-seed intervals. Mean@32 is not a replication count.",
+          "transferAndForgetting": "General-domain benchmarks probe transfer; no direct estimate of forgetting across earlier task streams was established."
+        }
       }
     },
     {
@@ -3522,7 +3808,11 @@
           "url": "https://github.com/Human-Agent-Society/CORAL"
         },
         {
-          "label": "Paper",
+          "label": "COLM 2026",
+          "url": "https://proceedings.colm.cc/paper_files/paper/2026/hash/7d4d1ddc0a06af78f40e396f7d92d493-Abstract-Conference.html"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2604.01658"
         }
       ],
@@ -3593,7 +3883,11 @@
           "url": "https://github.com/UCSB-AI/GEA"
         },
         {
-          "label": "Paper",
+          "label": "COLM 2026",
+          "url": "https://proceedings.colm.cc/paper_files/paper/2026/hash/87b321515dc33137ffcc5d1654b7d182-Abstract-Conference.html"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2602.04837"
         }
       ],
@@ -4269,11 +4563,15 @@
       "category": "Longitudinal and adaptation evaluation",
       "primaryTarget": null,
       "targets": [],
-      "description": "Proposes a framework and benchmark for continuous agent growth.",
+      "description": "Evaluates experience-driven learning across three phases of student life in StuLife.",
       "sources": [
         {
           "label": "Experience-driven Lifelong Learning",
           "url": "https://arxiv.org/abs/2508.19005"
+        },
+        {
+          "label": "Findings of EMNLP 2026",
+          "url": "https://aclanthology.org/2026.findings-emnlp.770/"
         }
       ],
       "sourceProfile": "paper-linked",
@@ -4312,7 +4610,11 @@
           "url": "https://github.com/thunlp/PACE-Bench"
         },
         {
-          "label": "Paper",
+          "label": "Findings of EMNLP 2026",
+          "url": "https://aclanthology.org/2026.findings-emnlp.1674/"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2608.14441"
         }
       ],
@@ -4414,7 +4716,11 @@
           "url": "https://github.com/thunlp/StudyBench"
         },
         {
-          "label": "Paper",
+          "label": "Findings of EMNLP 2026",
+          "url": "https://aclanthology.org/2026.findings-emnlp.2298/"
+        },
+        {
+          "label": "Preprint",
           "url": "https://arxiv.org/abs/2609.00787"
         }
       ],
@@ -4729,6 +5035,10 @@
         {
           "label": "EvoSkill Injection",
           "url": "https://arxiv.org/abs/2608.30429"
+        },
+        {
+          "label": "EMNLP 2026",
+          "url": "https://aclanthology.org/2026.emnlp-main.353/"
         }
       ],
       "sourceProfile": "paper-linked",
@@ -4862,14 +5172,18 @@
       "category": "General agent benchmarks",
       "primaryTarget": null,
       "targets": [],
-      "description": "Evaluates agents across multiple interactive environments.",
+      "description": "(ICLR 2024). Evaluates agents across multiple interactive environments.",
       "sources": [
         {
           "label": "AgentBench",
           "url": "https://github.com/THUDM/AgentBench"
+        },
+        {
+          "label": "Paper",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/e9df36b21ff4ee211a8b71ee8b7e9f57-Abstract-Conference.html"
         }
       ],
-      "sourceProfile": "repository-only",
+      "sourceProfile": "paper-linked",
       "evidenceStatus": "not-extracted",
       "review": null
     },
@@ -4880,14 +5194,18 @@
       "category": "General agent benchmarks",
       "primaryTarget": null,
       "targets": [],
-      "description": "Tests assistants on tasks requiring reasoning, tools, and multimodal information.",
+      "description": "(ICLR 2024). Tests assistants on tasks requiring reasoning, tools, and multimodal information.",
       "sources": [
         {
           "label": "GAIA",
           "url": "https://huggingface.co/gaia-benchmark"
+        },
+        {
+          "label": "Paper",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/25ae35b5b1738d80f1f03a8713e405ec-Abstract-Conference.html"
         }
       ],
-      "sourceProfile": "web-only",
+      "sourceProfile": "paper-linked",
       "evidenceStatus": "not-extracted",
       "review": null
     },
@@ -4898,14 +5216,18 @@
       "category": "General agent benchmarks",
       "primaryTarget": null,
       "targets": [],
-      "description": "Supplies real-world software issues used by self-improving coding-agent systems.",
+      "description": "(ICLR 2024). Supplies real-world software issues used by self-improving coding-agent systems.",
       "sources": [
         {
           "label": "SWE-bench",
           "url": "https://github.com/SWE-bench/SWE-bench"
+        },
+        {
+          "label": "Paper",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/edac78c3e300629acfe6cbe9ca88fb84-Abstract-Conference.html"
         }
       ],
-      "sourceProfile": "repository-only",
+      "sourceProfile": "paper-linked",
       "evidenceStatus": "not-extracted",
       "review": null
     },

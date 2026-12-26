@@ -131,7 +131,7 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | [CineForge: Self-Improving Agents for Long-Horizon Video Generation](https://arxiv.org/abs/2608.29621) | Topology | paper-linked | not-extracted |
 | [Darwin Gödel Machine](https://github.com/jennyzzt/dgm) | Topology | paper-linked | not-extracted |
 | [EMAS: Evolving Multi-Agent System](https://github.com/cf3i/Evolving-Multi-Agent-System) | Topology | paper-linked | not-extracted |
-| [EvoAgentX](https://github.com/EvoAgentX/EvoAgentX) | Topology | repository-only | not-extracted |
+| [EvoAgentX](https://github.com/EvoAgentX/EvoAgentX) | Topology | paper-linked | not-extracted |
 | [Factory](https://github.com/watt-mind/factory) | Topology | repository-only | not-extracted |
 | [From General Agents to RCA Experts: A Self-Evolving Harness for Root Cause Analysis](https://arxiv.org/abs/2608.25661) | Topology | paper-linked | not-extracted |
 | [GPTSwarm](https://github.com/metauto-ai/GPTSwarm) | Topology | paper-linked | not-extracted |
@@ -208,9 +208,9 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | [SIR: Self-Improving Red Teaming](https://arxiv.org/abs/2608.30207) | Safety, poisoning, and recoverability | paper-linked | not-extracted |
 | [SkillJack](https://github.com/Tencent/AI-Infra-Guard/tree/main/Research/SkillJack) | Safety, poisoning, and recoverability | paper-linked | not-extracted |
 | [When Experience Becomes Instruction](https://arxiv.org/abs/2608.05563) | Safety, poisoning, and recoverability | paper-linked | not-extracted |
-| [AgentBench](https://github.com/THUDM/AgentBench) | General agent benchmarks | repository-only | not-extracted |
-| [GAIA](https://huggingface.co/gaia-benchmark) | General agent benchmarks | web-only | not-extracted |
-| [SWE-bench](https://github.com/SWE-bench/SWE-bench) | General agent benchmarks | repository-only | not-extracted |
+| [AgentBench](https://github.com/THUDM/AgentBench) | General agent benchmarks | paper-linked | not-extracted |
+| [GAIA](https://huggingface.co/gaia-benchmark) | General agent benchmarks | paper-linked | not-extracted |
+| [SWE-bench](https://github.com/SWE-bench/SWE-bench) | General agent benchmarks | paper-linked | not-extracted |
 
 ## Articles and Technical Posts
 

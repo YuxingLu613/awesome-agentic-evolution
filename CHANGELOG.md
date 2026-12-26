@@ -2,6 +2,14 @@
 
 All notable editorial updates are recorded here.
 
+## 2026-12-26
+
+### Evidence survey
+
+- 1. Reconciled selected preprints and code releases with formal publications.
+  Kept the original resource IDs and separated publication, extraction and
+  reproduction. See the [search record](docs/survey/SEARCH.md) for scope and gaps.
+
 ## 2026-12-21
 
 ### Field updates

@@ -22,9 +22,9 @@ the change, what persists, and how the claimed improvement is evaluated.
   </a>
 </p>
 
-**Last editorial review:** 2026-09-20 (structure and selected sources; not a full evidence audit)
+**Last editorial review:** 2026-12-26 (selected sources and classification; not a full evidence audit)
 
-**Writing a survey?** Begin with the [survey workspace](docs/survey/README.md),
+**Which changes last, and how can we tell?** Begin with the [survey workspace](docs/survey/README.md),
 the [complete inventory and extraction status](docs/survey/catalog.md), and the
 [classification rules](docs/TAXONOMY.md). The repository is an evolving evidence
 base, not yet a completed systematic review or a verified living survey.
@@ -102,7 +102,8 @@ They are background sources, not additional method entries.
   — A 2026 system-level view of self-induced updates to foundation models and
   agent scaffolds.
 - [A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve](https://arxiv.org/abs/2507.21046)
-  — Organizes the field by update target, timing, feedback, and application.
+  — [TMLR 2026](https://mlanthology.org/tmlr/2026/gao2026tmlr-survey/).
+  Organizes the field by update target, timing, feedback, and application.
 - [A Comprehensive Survey of Self-Evolving AI Agents](https://arxiv.org/abs/2508.07407)
   — Presents a feedback-loop perspective spanning models, workflows, and
   domain-specific evolution.
@@ -115,7 +116,8 @@ They are background sources, not additional method entries.
 | --- | --- |
 | Find and classify a resource | [Taxonomy and boundary rules](docs/TAXONOMY.md) |
 | Inspect all entries and missing extraction | [Inventory](docs/survey/catalog.md) · [machine-readable JSON](docs/survey/catalog.json) |
-| Compare update loops and evidence | [Extraction protocol](docs/survey/PROTOCOL.md) · [source-checked seed matrix](docs/survey/EVIDENCE.md) |
+| Trace publication versions and screening decisions | [Search record](docs/survey/SEARCH.md) |
+| Compare update loops and evidence | [Extraction protocol](docs/survey/PROTOCOL.md) · [evidence matrix](docs/survey/EVIDENCE.md) |
 | Plan chapters and resolve gaps | [Research questions](docs/survey/README.md) · [review queue](docs/survey/REVIEW_QUEUE.md) |
 | Understand the repository layout | [Documentation map](docs/README.md) |
 
@@ -179,13 +181,13 @@ unless an evidence record explicitly documents independent reproduction.
   held-out generalization, and ablations against frozen-checker and teacher
   baselines.
   **Targets:** Parameters, Co-evolution.
-- [Self-Rewarding Language Models](https://arxiv.org/abs/2401.10020) — Uses
+- [Self-Rewarding Language Models](https://arxiv.org/abs/2401.10020) — [ICML 2024](https://proceedings.mlr.press/v235/yuan24d.html). Uses
   the model as both instruction follower and judge during iterative training.
   **Targets:** Parameters.
-- [STaR](https://arxiv.org/abs/2203.14465) — Iteratively generates successful
+- [STaR](https://arxiv.org/abs/2203.14465) — [NeurIPS 2022](https://proceedings.neurips.cc/paper_files/paper/2022/hash/639a9a172c044fbb64175b5fad42e9a5-Abstract-Conference.html). Iteratively generates successful
   rationales and updates model parameters on the retained examples.
   **Targets:** Parameters.
-- [WebWorld](https://arxiv.org/abs/2608.30530) — Uses browser-issued
+- [WebWorld](https://arxiv.org/abs/2608.30530) — [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.612/). Uses browser-issued
   acceptance certificates to ratchet verified web-code transitions into
   training data, improving HTMLBench and MiniAppBench under matched training.
   **Targets:** Parameters.
@@ -196,7 +198,7 @@ unless an evidence record explicitly documents independent reproduction.
   into reusable method-level rules, retains them across interactions, and
   reduces attack success across four families while preserving benign utility.
   **Targets:** Memory.
-- [APEx: Distillation of Agent Procedural Experience](https://arxiv.org/abs/2609.02253) — Distills trajectory memories
+- [APEx: Distillation of Agent Procedural Experience](https://arxiv.org/abs/2609.02253) — [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.1105/). Distills trajectory memories
   into procedural skills, then adapts a research planner with reward-guided
   test-time reinforcement learning across seven benchmarks.
   **Targets:** Memory, Parameters.
@@ -245,7 +247,7 @@ unless an evidence record explicitly documents independent reproduction.
   a no-reflection baseline on proprietary data.
   **Targets:** Memory.
 - [ExpeL](https://github.com/LeapLabTHU/ExpeL) —
-  [Paper](https://arxiv.org/abs/2308.10144). Distills transferable insights
+  [AAAI 2024](https://doi.org/10.1609/aaai.v38i17.29936) · [Preprint](https://arxiv.org/abs/2308.10144). Distills transferable insights
   from successes and failures without updating model weights.
   **Targets:** Memory.
 - [GeoForge](https://arxiv.org/abs/2608.10494) — Converts grounded
@@ -267,7 +269,7 @@ unless an evidence record explicitly documents independent reproduction.
   drift safeguards.
   **Targets:** Memory, Topology.
 - [Membrane](https://github.com/brightjade/membrane) —
-  [Paper](https://arxiv.org/abs/2606.05743). Evolves a contrastive
+  [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.2651/) · [Preprint](https://arxiv.org/abs/2606.05743). Evolves a contrastive
   safety-memory store from paired harmful/safe prompts and label-free
   test-time review, with HarmBench and AgentHarm evaluations.
   **Targets:** Memory.
@@ -290,7 +292,7 @@ unless an evidence record explicitly documents independent reproduction.
   reproducible scripts.
   **Targets:** Memory, Knowledge, Skills.
 - [R2-MAD: Remember and Reweight](https://github.com/KylJin/R2-MAD) —
-  [Paper](https://arxiv.org/abs/2609.03619). Builds persistent debate
+  [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.1753/) · [Preprint](https://arxiv.org/abs/2609.03619). Builds persistent debate
   experience memory, retrieves cases using consensus-aware states, and
   reweights peer influence by historical reliability across four reasoning
   benchmarks.
@@ -306,7 +308,7 @@ unless an evidence record explicitly documents independent reproduction.
   comparison across two host agents.
   **Targets:** Memory, Skills.
 - [Reflexion](https://github.com/noahshinn/reflexion) —
-  [Paper](https://arxiv.org/abs/2303.11366). Stores verbal reflections in
+  [NeurIPS 2023](https://proceedings.neurips.cc/paper_files/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html) · [Preprint](https://arxiv.org/abs/2303.11366). Stores verbal reflections in
   episodic memory for later trials.
   **Targets:** Memory.
 - [ReMe](https://aclanthology.org/2026.findings-acl.829/) —
@@ -334,7 +336,7 @@ unless an evidence record explicitly documents independent reproduction.
   held-out benchmarks.
   **Targets:** Memory, Knowledge, Skills.
 - [SSE-Bio](https://github.com/ZhaohanM/SSE-Bio) —
-  [Paper](https://arxiv.org/abs/2608.22132). Maintains structured reasoning
+  [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.497/) · [Preprint](https://arxiv.org/abs/2608.22132). Maintains structured reasoning
   and template memory, trains a retrieval proxy from decision-contrastive
   feedback, and reports gains on three biomedical QA benchmarks.
   **Targets:** Memory, Parameters.
@@ -406,7 +408,7 @@ unless an evidence record explicitly documents independent reproduction.
   stages.
   **Targets:** Skills, Co-evolution.
 - [CoEvoSkills](https://github.com/Zhang-Henry/CoEvoSkills) —
-  [Paper](https://arxiv.org/abs/2604.01687). Builds multi-file Skills through
+  [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/68bad5506f0f9eea7ae75f01ae00d5e2-Abstract-Conference.html) · [Preprint](https://arxiv.org/abs/2604.01687). Builds multi-file Skills through
   a generate–verify–refine loop, co-evolving a skill generator and surrogate
   verifier before isolated fresh-agent transfer tests.
   **Targets:** Skills, Co-evolution.
@@ -421,11 +423,11 @@ unless an evidence record explicitly documents independent reproduction.
   reproduction unverified.
   **Targets:** Skills, Parameters, Memory.
 - [Evo-Harness](https://github.com/A-EVO-Lab/a-evolve/tree/release/evo-harness)
-  — [Paper](https://arxiv.org/abs/2608.15071). Compiles noisy one-shot
+  — [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.969/) · [Preprint](https://arxiv.org/abs/2608.15071). Compiles noisy one-shot
   trajectories into reusable skill harnesses for cross-task adaptation,
   evaluating a frozen agent across five realistic benchmarks.
   **Targets:** Skills, Topology.
-- [From Memory to Skills](https://arxiv.org/abs/2607.16621) — Governs the
+- [From Memory to Skills](https://arxiv.org/abs/2607.16621) — [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.1637/). Governs the
   evidence-grounded conversion of retained traces into callable skills.
   **Targets:** Skills, Memory.
 - [HypoForge](https://arxiv.org/abs/2608.25770) — Learns reusable scientific
@@ -438,7 +440,7 @@ unless an evidence record explicitly documents independent reproduction.
   cross-task and regression-aware gains on coding-agent tasks.
   **Targets:** Skills, Topology.
 - [Meta Context Engineering (MCE)](https://github.com/metaevo-ai/meta-context-engineering) —
-  [Paper](https://arxiv.org/abs/2601.21557). Co-evolves context-engineering
+  [ICML 2026](https://proceedings.mlr.press/v306/ye26g.html) · [Preprint](https://arxiv.org/abs/2601.21557). Co-evolves context-engineering
   skills and context artifacts through agentic crossover and bi-level
   optimization, with released artifacts and five-domain offline/online
   evaluation.
@@ -447,7 +449,7 @@ unless an evidence record explicitly documents independent reproduction.
   testable, reusable assets that are refined across tasks.
   **Targets:** Skills.
 - [OpenSkill](https://openlair.github.io/openskill/) —
-  [Paper](https://arxiv.org/abs/2606.06741). Builds and refines reusable
+  [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.1118/) · [Preprint](https://arxiv.org/abs/2606.06741). Builds and refines reusable
   skills against self-created, evidence-grounded virtual tests, then evaluates
   frozen skills on held-out target tasks.
   **Targets:** Skills.
@@ -475,7 +477,7 @@ unless an evidence record explicitly documents independent reproduction.
   transfer checks.
   **Targets:** Skills.
 - [Retrospective Harness Optimization](https://github.com/wbopan/retro-harness) —
-  [Paper](https://arxiv.org/abs/2606.05922). Uses unlabeled past trajectories
+  [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.2439/) · [Preprint](https://arxiv.org/abs/2606.05922). Uses unlabeled past trajectories
   and self-preference to retain skill and tool updates that improve held-out
   behavior.
   **Targets:** Skills, Tools.
@@ -522,7 +524,7 @@ unless an evidence record explicitly documents independent reproduction.
   sparse feedback, evaluated on 87 SkillsBench tasks.
   **Targets:** Skills.
 - [SkillHone](https://github.com/Tencent/SkillHone) —
-  [Paper](https://arxiv.org/abs/2606.08671). Evolves whole skill folders
+  [EMNLP 2026 Industry](https://aclanthology.org/2026.emnlp-industry.105/) · [Preprint](https://arxiv.org/abs/2606.08671). Evolves whole skill folders
   through persistent decision history, practice probes, and regression-gated
   PRs, with validation-gated deep-research evaluation. Run only in an isolated
   sandbox.
@@ -552,7 +554,7 @@ unless an evidence record explicitly documents independent reproduction.
   on public and hidden CAR-bench sets.
   **Targets:** Skills.
 - [Voyager](https://github.com/MineDojo/Voyager) —
-  [Paper](https://arxiv.org/abs/2305.16291). Grows an executable skill library
+  [TMLR 2024](https://openreview.net/forum?id=ehfRiF0R3a) · [Preprint](https://arxiv.org/abs/2305.16291). Grows an executable skill library
   through environment feedback and an automatic curriculum.
   **Targets:** Skills, Co-evolution.
 - [When Self-Evolution Backfires](https://arxiv.org/abs/2608.05810) — Shows
@@ -603,7 +605,7 @@ unless an evidence record explicitly documents independent reproduction.
   evaluation.
   **Targets:** Topology, Memory, Parameters.
 - [ADAS](https://github.com/ShengranHu/ADAS) —
-  [Paper](https://arxiv.org/abs/2408.08435). Searches agent designs expressed
+  [ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/36b7acf6f6010652b3f2a433774a66fe-Abstract-Conference.html) · [Preprint](https://arxiv.org/abs/2408.08435). Searches agent designs expressed
   as code and retains an archive of evaluated candidates.
   **Targets:** Topology.
 - [AegisEvo](https://github.com/ETOLucy/AegisEvo) — Governs sandboxed harness
@@ -611,7 +613,7 @@ unless an evidence record explicitly documents independent reproduction.
   gates, publishing deterministic fixtures and reproducible reports.
   **Targets:** Topology.
 - [AgentSquare](https://github.com/tsinghua-fib-lab/AgentSquare) —
-  [Paper](https://arxiv.org/abs/2410.06153). Searches a modular space of
+  [ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/0ae94013da7cd459402fd77874e09ee3-Abstract-Conference.html) · [Preprint](https://arxiv.org/abs/2410.06153). Searches a modular space of
   planning, reasoning, tool-use, and memory components.
   **Targets:** Topology, Memory, Skills, Tools.
 - [AutoDesign](https://github.com/Yaxin9Luo/AutoDesign) —
@@ -631,7 +633,7 @@ unless an evidence record explicitly documents independent reproduction.
   suite plus two public benchmarks.
   **Targets:** Topology.
 - [Darwin Gödel Machine](https://github.com/jennyzzt/dgm) —
-  [Paper](https://arxiv.org/abs/2505.22954) ·
+  [ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/aa5f5e6eb6f613ec412f1d948dfa21a5-Abstract-Conference.html) · [Preprint](https://arxiv.org/abs/2505.22954) ·
   [Article](https://sakana.ai/dgm/). Rewrites coding-agent implementations and
   empirically validates descendants. Run only in an isolated sandbox.
   **Targets:** Topology, Skills, Tools.
@@ -641,7 +643,8 @@ unless an evidence record explicitly documents independent reproduction.
   candidate, and persists accepted versions while retaining rejected proposals
   for audit.
   **Targets:** Topology.
-- [EvoAgentX](https://github.com/EvoAgentX/EvoAgentX) — Builds, evaluates, and
+- [EvoAgentX](https://github.com/EvoAgentX/EvoAgentX) —
+  [EMNLP 2025 Demonstrations](https://aclanthology.org/2025.emnlp-demos.47/). Builds, evaluates, and
   evolves multi-agent workflows with pluggable optimization algorithms.
   **Targets:** Topology.
 - [Factory](https://github.com/watt-mind/factory) — Provides
@@ -655,7 +658,7 @@ unless an evidence record explicitly documents independent reproduction.
   industrial deployment.
   **Targets:** Topology, Knowledge.
 - [GPTSwarm](https://github.com/metauto-ai/GPTSwarm) —
-  [Paper](https://arxiv.org/abs/2402.16823). Represents language agents as
+  [ICML 2024](https://proceedings.mlr.press/v235/zhuge24a.html) · [Preprint](https://arxiv.org/abs/2402.16823). Represents language agents as
   graphs and optimizes node prompts and connectivity.
   **Targets:** Topology.
 - [HarnessEvolve](https://arxiv.org/abs/2609.00829) — Aligns failed runs with
@@ -758,11 +761,11 @@ unless an evidence record explicitly documents independent reproduction.
 ### Co-evolution
 
 - [Agent0](https://github.com/aiming-lab/Agent0) —
-  [Paper](https://arxiv.org/abs/2511.16043). Co-evolves a task curriculum and
+  [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/file/01977a08d8e76cf4df40b5b57407c9eb-Paper-Conference.pdf) · [Preprint](https://arxiv.org/abs/2511.16043). Co-evolves a task curriculum and
   a tool-using executor without human-curated task data.
   **Targets:** Co-evolution, Parameters.
 - [CORAL](https://github.com/Human-Agent-Society/CORAL) —
-  [Paper](https://arxiv.org/abs/2604.01658). Runs autonomous coding-agent
+  [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/7d4d1ddc0a06af78f40e396f7d92d493-Abstract-Conference.html) · [Preprint](https://arxiv.org/abs/2604.01658). Runs autonomous coding-agent
   organizations in isolated worktrees, sharing persistent attempts, notes, and
   skills while a grader scores commits and agents iterate on open-ended tasks.
   **Targets:** Co-evolution, Topology, Tools.
@@ -776,7 +779,7 @@ unless an evidence record explicitly documents independent reproduction.
   improving long-horizon RL on Terminal-Bench 2.1.
   **Targets:** Co-evolution.
 - [Group-Evolving Agents (GEA)](https://github.com/UCSB-AI/GEA) —
-  [Paper](https://arxiv.org/abs/2602.04837). Evolves populations of agent
+  [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/87b321515dc33137ffcc5d1654b7d182-Abstract-Conference.html) · [Preprint](https://arxiv.org/abs/2602.04837). Evolves populations of agent
   workflows and tools through archived experience sharing, retaining
   cross-lineage improvements on held-out coding benchmarks. Run only in an
   isolated sandbox.
@@ -874,13 +877,13 @@ general task benchmarks; none automatically demonstrates persistent learning.
   deployment from persistent adaptation under externally expanding tool, skill,
   and specialist-agent pools, measuring retention and transfer with held-out evaluation.
 - [Experience-driven Lifelong Learning](https://arxiv.org/abs/2508.19005) —
-  Proposes a framework and benchmark for continuous agent growth.
+  [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.770/). Evaluates experience-driven learning across three phases of student life in StuLife.
 - [FinEvo-Bench](https://arxiv.org/abs/2608.06144) — A longitudinal benchmark
   with 120 financial workflow tasks, interleaved streams, paired state-reset
   controls, expert-validated rubrics, and compliance metrics for retained-
   experience gains.
 - [PACE-Bench](https://github.com/thunlp/PACE-Bench) —
-  [Paper](https://arxiv.org/abs/2608.14441). Tests whether code-driven designs
+  [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.1674/) · [Preprint](https://arxiv.org/abs/2608.14441). Tests whether code-driven designs
   adapt after source-to-target physics mutations, with diagnostic sandbox
   feedback across 144 pairs and 180 evaluation environments.
 - [reef-eval](https://github.com/Human-Agent-Society/reef-eval) — Provides
@@ -899,7 +902,7 @@ general task benchmarks; none automatically demonstrates persistent learning.
   updates across train, frozen validation, held-out ID/OOD transfer, replay,
   and cost views, with checkpointed states and reproducible configurations.
 - [StudyBench](https://github.com/thunlp/StudyBench) —
-  [Paper](https://arxiv.org/abs/2609.00787). Releases fixed textbook
+  [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.2298/) · [Preprint](https://arxiv.org/abs/2609.00787). Releases fixed textbook
   materials, application/transfer splits, and evaluation scripts to measure
   whether self-evolution converts study material into transferable capability.
 - [tide-eval](https://github.com/Human-Agent-Society/tide-eval) — An
@@ -950,7 +953,7 @@ general task benchmarks; none automatically demonstrates persistent learning.
 - [EVOMAL: Self-Poisoning in Self-Evolving Coding Agents](https://arxiv.org/abs/2608.25776) — Measures self-poisoning
   propagation in evolving skill libraries across six models and 153 SWE-bench
   tasks, and evaluates a counter-prompt defense without task-completion loss.
-- [EvoSkill Injection](https://arxiv.org/abs/2608.30429) — Defines a red-team
+- [EvoSkill Injection](https://arxiv.org/abs/2608.30429) — [EMNLP 2026](https://aclanthology.org/2026.emnlp-main.353/). Defines a red-team
   threat model, EvoSkillBench trajectories, and post-attack safety tests for
   persistent malicious-skill formation and repeated activation. Run only in an
   isolated sandbox.
@@ -983,11 +986,14 @@ general task benchmarks; none automatically demonstrates persistent learning.
 
 ### General agent benchmarks
 
-- [AgentBench](https://github.com/THUDM/AgentBench) — Evaluates agents across
+- [AgentBench](https://github.com/THUDM/AgentBench) —
+  [Paper](https://proceedings.iclr.cc/paper_files/paper/2024/hash/e9df36b21ff4ee211a8b71ee8b7e9f57-Abstract-Conference.html) (ICLR 2024). Evaluates agents across
   multiple interactive environments.
-- [GAIA](https://huggingface.co/gaia-benchmark) — Tests assistants on tasks
+- [GAIA](https://huggingface.co/gaia-benchmark) —
+  [Paper](https://proceedings.iclr.cc/paper_files/paper/2024/hash/25ae35b5b1738d80f1f03a8713e405ec-Abstract-Conference.html) (ICLR 2024). Tests assistants on tasks
   requiring reasoning, tools, and multimodal information.
-- [SWE-bench](https://github.com/SWE-bench/SWE-bench) — Supplies real-world
+- [SWE-bench](https://github.com/SWE-bench/SWE-bench) —
+  [Paper](https://proceedings.iclr.cc/paper_files/paper/2024/hash/edac78c3e300629acfe6cbe9ca88fb84-Abstract-Conference.html) (ICLR 2024). Supplies real-world
   software issues used by self-improving coding-agent systems.
 
 For comparison tables, record the frozen backbone and baseline, optimizer-visible
