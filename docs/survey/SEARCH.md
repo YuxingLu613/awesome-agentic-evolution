@@ -83,3 +83,19 @@ extended the window to pre-LLM work. KNOWBOT and IntKB are historical
 comparators only. Defer [KG-Agent](https://aclanthology.org/2025.acl-long.468/)
 as a knowledge-write example until a cross-query graph update is located.
 Static retrieval alone does not pass this gate.
+
+## 4. Seek tests that could overturn an improvement claim
+
+Searches included `site:aclanthology.org 2026 benchmark "continual" LLM agents experience cross task forgetting agent memory`,
+`site:proceedings.iclr.cc 2026 benchmark "lifelong" LLM agents experience learning continual evaluation agents`,
+`"LEGO-Prover" "library" cost arxiv EACL 2026 budget sharing solver`
+and `site:aclanthology.org "Are Online Skill and Memory" token budget results compute agency`.
+Compare the specific budget, split and metric, not just the sign of a paper's
+headline result. Record mixed outcomes in the [contrast table](ATTRIBUTION.md).
+Keep the two-phase harness study and the recursion audit as preprints.
+
+Do not count [AMA-Bench](https://proceedings.mlr.press/v306/zhao26bs.html)
+trajectory QA or [UltraHorizon](https://proceedings.mlr.press/v306/luo26ai.html)
+within-episode discovery as proof of learning across tasks. MemoryArena is
+included as an explicit boundary case: its sessions do not imply that the
+agent carries state through a reset between independent episodes.

@@ -17,6 +17,9 @@ All notable editorial updates are recorded here.
   web tasks and scientific workflows. Added [study lineages](docs/survey/LINEAGES.md)
   to distinguish transferring a procedure from transferring a knowledge base,
   a policy or access to another agent's experience.
+- 4. Added nine evaluations and audits, including negative and model-dependent
+  results. [Matched comparisons](docs/survey/ATTRIBUTION.md) separate evidence
+  for use, benefit, transfer and regression after later updates.
 
 ## 2026-12-21
 

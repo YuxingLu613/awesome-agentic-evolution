@@ -22,6 +22,10 @@ not a shared evaluation protocol.
 
 ## Read and work in this order
 
+For a concrete example, start with the [matched comparisons](ATTRIBUTION.md).
+One study can support a claim about reuse but leave the effect of that reuse
+unresolved. Do not assign a single causal grade to an entire paper.
+
 1. Use the [taxonomy](../TAXONOMY.md) to identify the retained update and its
    boundaries. Do not classify by paper title alone.
 2. Search the [inventory](catalog.md) or [JSON export](catalog.json), then read

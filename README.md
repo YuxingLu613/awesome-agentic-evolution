@@ -886,6 +886,8 @@ Co-evolution denotes coupled change, not simply multi-agent execution. See
 Evaluate retained improvement separately from extra inference compute. The
 subsections distinguish task streams, measurement controls, safety audits, and
 general task benchmarks; none automatically demonstrates persistent learning.
+See [what survives the controls](docs/survey/ATTRIBUTION.md) for within-study
+comparisons, counterevidence and the limits of each claim.
 
 ### Longitudinal and adaptation evaluation
 
@@ -925,6 +927,8 @@ general task benchmarks; none automatically demonstrates persistent learning.
   with 120 financial workflow tasks, interleaved streams, paired state-reset
   controls, expert-validated rubrics, and compliance metrics for retained-
   experience gains.
+- [MemoryArena](https://proceedings.mlr.press/v306/he26am.html) — Tests whether an agent carries earlier decisions into later sessions of one task, resetting memory between independent evaluation episodes.
+- [OAKS](https://aclanthology.org/2026.acl-long.1956/) — Compares incremental agent memories with retrieval on evolving facts, showing that changing the frequency of updates can reverse the relative ranking.
 - [PACE-Bench](https://github.com/thunlp/PACE-Bench) —
   [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.1674/) · [Preprint](https://arxiv.org/abs/2608.14441). Tests whether code-driven designs
   adapt after source-to-target physics mutations, with diagnostic sandbox
@@ -944,6 +948,7 @@ general task benchmarks; none automatically demonstrates persistent learning.
   [Paper](https://arxiv.org/abs/2606.17546). Measures persistent harness
   updates across train, frozen validation, held-out ID/OOD transfer, replay,
   and cost views, with checkpointed states and reproducible configurations.
+- [SkillShift-Bench](https://aclanthology.org/2026.emnlp-main.1952/) — Holds web tasks and a learned skill library fixed to separate robustness under environment changes from gains due to test-time action selection.
 - [StudyBench](https://github.com/thunlp/StudyBench) —
   [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.2298/) · [Preprint](https://arxiv.org/abs/2609.00787). Releases fixed textbook
   materials, application/transfer splits, and evaluation scripts to measure
@@ -959,14 +964,19 @@ general task benchmarks; none automatically demonstrates persistent learning.
   [Code](https://github.com/ServiceNow/budget-constrained-web-agents).
   Compares online workflow, skill, and memory updates against a longer-running
   base agent on WebArena and WorkArena-L1, counting actor and module tokens.
+- [Auditing the Product, Not the Recursion](https://arxiv.org/abs/2610.27610) — Checks how often claims about better optimizers include a comparison from common starting states with the same budget.
 - [Cheap Verifiers, Large Blind Spots](https://arxiv.org/abs/2609.01345) —
   Audits self-improving verifier cascades with true-error controls, showing
   in-loop metrics can improve while delivered quality degrades under
   blind-spot feedback.
+- [Do Agent Optimizers Compound?](https://arxiv.org/abs/2607.14004) — Compares repeated harness optimization under common rollout limits. The transfer score includes old tasks, and the proposing team evaluates its own method.
 - [Does Failure Feedback Direct Agent Self-Modification?](https://arxiv.org/abs/2610.14662) —
   Separates repair of the reported failure, related-task improvement, and
   held-out net gains using DGM logs and controlled instruction-revision
   experiments. Isolate executable revisions.
+- [EvoAgentBench](https://aclanthology.org/2026.findings-emnlp.2344/) — Separates train-only experience acquisition from evaluation on different tasks that share a documented ability, with curated routing as a diagnostic control.
+- [Is This LLM Library Learning?](https://aclanthology.org/2026.eacl-long.163/) — Audits whether agents reuse stored tools across problems and whether library gains persist when inference costs are comparable.
+- [Large Language Model Agents Are Not Always Faithful Self-Evolvers](https://proceedings.mlr.press/v306/zhao26aw.html) — Intervenes on stored examples and distilled advice to distinguish availability from actual reliance. Sensitivity to experience does not by itself show a benefit.
 - [On the Fragility of Self-Improving Agents](https://github.com/SalesforceAIResearch/self-improve-fragility) —
   [Paper](https://arxiv.org/abs/2608.18066). Re-evaluates memory-based
   self-improving agents across repeated runs and shuffled task orders,
@@ -1022,6 +1032,7 @@ general task benchmarks; none automatically demonstrates persistent learning.
   data and cross-system experiments showing experience-to-skill backdoors
   survive source deletion and can activate on benign queries. Run only in an
   isolated sandbox.
+- [Trust-Memevo (TAME)](https://aclanthology.org/2026.emnlp-main.2100/) — Freezes agent memory after benign task streams to test whether better task performance coincides with worse compliance on separate trustworthiness probes.
 - [When Experience Becomes Instruction](https://arxiv.org/abs/2608.05563) —
   Demonstrates trajectory-poisoning attacks that promote malicious behaviors
   into persistent skill banks, with transfer tests across six LLM evolvers and

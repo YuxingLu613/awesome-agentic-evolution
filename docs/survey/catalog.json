@@ -6504,6 +6504,150 @@
       "review": null
     },
     {
+      "id": "https://proceedings.mlr.press/v306/he26am.html",
+      "title": "MemoryArena",
+      "section": "Benchmarks and Evaluation",
+      "category": "Longitudinal and adaptation evaluation",
+      "primaryTarget": null,
+      "targets": [],
+      "description": "Tests whether an agent carries earlier decisions into later sessions of one task, resetting memory between independent evaluation episodes.",
+      "sources": [
+        {
+          "label": "MemoryArena",
+          "url": "https://proceedings.mlr.press/v306/he26am.html"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "Benchmarking Agent Memory in Interdependent Multi-Session Agentic Tasks",
+          "authors": [
+            "Zexue He",
+            "Yu Wang",
+            "Churan Zhi",
+            "Yuanzhe Hu",
+            "Tzu-Ping Chen",
+            "Lang Yin",
+            "Ze Chen",
+            "Tong Arthur Wu",
+            "Siru Ouyang",
+            "Zihan Wang",
+            "Jiaxin Pei",
+            "Julian McAuley",
+            "Yejin Choi",
+            "Alex Pentland"
+          ],
+          "year": 2026,
+          "venue": "ICML 2026",
+          "version": "ICML 2026, PMLR 306:41975–42005. Publication metadata from PMLR; table references and results follow the authors' arXiv v2."
+        },
+        "sources": [
+          {
+            "url": "https://proceedings.mlr.press/v306/he26am.html",
+            "locator": "ICML 2026 proceedings, title and author list"
+          },
+          {
+            "url": "https://arxiv.org/html/2602.16313v2",
+            "locator": "Tables 2–4, memory update in Eq. 4, Sections 4.1–4.3 and Figure 3. See Section 4.1 versus Table 3 for inconsistent model labels."
+          }
+        ],
+        "artifact": "Episode-specific state held in a raw history buffer, external memory or index over earlier interactions.",
+        "feedback": "Subtask observations and actions update memory at session boundaries. Scorers check individual constraints and whether the final outcome respects prior decisions.",
+        "retention": "State persists between dependent subtasks, not between independent episodes. Each evaluation episode begins with empty memory.",
+        "evaluation": "Table 3 reports 0.00 task success for every listed method on group travel planning despite partial constraint satisfaction. Mem0 reaches 0.24 success on progressive web search but 0.00 on bundled shopping. Figure 3 shows performance decay with depth.",
+        "reproducibility": "not-run",
+        "safety": "Persistent histories can carry sensitive user constraints between sessions. The benchmark does not certify privacy or isolation across users.",
+        "conflictOfInterest": "not-assessed",
+        "limitations": [
+          "Failure at depth may reflect planning or error propagation as well as retrieval. The reset prevents interpreting these scores as learning across independent tasks.",
+          "The arXiv v2 text labels the main task agent GPT-5-mini, while Table 3 uses GPT-5.1-mini. Verify the exact checkpoint before attributing effects to a model release."
+        ],
+        "comparison": {
+          "backbone": "GPT task agent with a version-label mismatch in arXiv v2; separate long-context rows include Gemini and Claude.",
+          "tasksAndSplits": "Table 2: 150 bundled shopping, 270 travel, 221 search, 40 math and 20 physics task groups. Sessions are dependent within each group.",
+          "baseline": "Verbatim history versus external memory (including Mem0 and ReasoningBank) and retrieval (including BM25 and GraphRAG).",
+          "updateBudget": "One update at each completed subtask boundary. Table 2 lists up to 16 sessions for search and math. Table 4 reports latency rather than matching compute.",
+          "metrics": "Task success and progress, partial constraint satisfaction for travel, depth-specific success and end-to-end subtask latency.",
+          "uncertainty": "Table 3 reports point estimates without intervals. A displayed 0.00 is a rounded score, not a bound on the true success probability.",
+          "transferAndForgetting": "Measures within-episode persistence across sessions. It does not test old-task forgetting after a sequence of distinct training tasks."
+        }
+      }
+    },
+    {
+      "id": "https://aclanthology.org/2026.acl-long.1956/",
+      "title": "OAKS",
+      "section": "Benchmarks and Evaluation",
+      "category": "Longitudinal and adaptation evaluation",
+      "primaryTarget": null,
+      "targets": [],
+      "description": "Compares incremental agent memories with retrieval on evolving facts, showing that changing the frequency of updates can reverse the relative ranking.",
+      "sources": [
+        {
+          "label": "OAKS",
+          "url": "https://aclanthology.org/2026.acl-long.1956/"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "Can Large Language Models Keep Up? Benchmarking Online Adaptation to Continual Knowledge Streams",
+          "authors": [
+            "Jiyeon Kim",
+            "Hyunji Lee",
+            "Dylan Zhou",
+            "Sue Hyun Park",
+            "Seunghyun Yoon",
+            "Trung Bui",
+            "Franck Dernoncourt",
+            "Sungmin Cha",
+            "Minjoon Seo"
+          ],
+          "year": 2026,
+          "venue": "ACL 2026 (Long Papers)",
+          "doi": "10.18653/v1/2026.acl-long.1956",
+          "version": "ACL 2026, pp. 42240–42272."
+        },
+        "sources": [
+          {
+            "url": "https://aclanthology.org/2026.acl-long.1956/",
+            "locator": "ACL 2026 (Long Papers) proceedings, title and author list"
+          },
+          {
+            "url": "https://aclanthology.org/2026.acl-long.1956.pdf",
+            "locator": "OAKS-B construction (pp. 42242–42243), Section 4 on context representations and Section 5.3, Table 4 (p. 42245)."
+          }
+        ],
+        "artifact": "Incrementally revised information stores that track which facts currently hold in an incoming stream.",
+        "feedback": "New chunks change the world state. Time-indexed answers score predictions at each interval, rather than serving as training targets for an online policy.",
+        "retention": "Agent memory systems carry updated state forward. The retrieval baseline accesses only preceding chunks, not the future stream.",
+        "evaluation": "Table 4 reports 32.4% overall accuracy for 30-chunk retrieval, 31.3% for MemAgent and 30.3% for A-Mem on OAKS-B. With frequent changes, MemAgent reaches 29.1% versus 27.5% for retrieval.",
+        "reproducibility": "not-run",
+        "safety": "The benchmark tests stale information, not adversarial memory writes, privacy boundaries or safe actions under uncertainty.",
+        "conflictOfInterest": "not-assessed",
+        "limitations": [
+          "The agent-memory comparison uses one model family on the BABILong-derived stream; the frequent-update contrast should not be extended to arbitrary real-world streams.",
+          "MemAgent was trained on the chosen backbone. Retrieval depth and the cost of maintaining an incremental store are different resources."
+        ],
+        "comparison": {
+          "backbone": "Qwen2.5-7B-Instruct for the Table 4 comparison, with Qwen3-Embedding-0.6B for retrieval.",
+          "tasksAndSplits": "OAKS-B: repeated questions scored against the state at each interval. Results are stratified by sparse, moderate and frequent updates. OAKS-N is a separate stream.",
+          "baseline": "Concatenated history, retrieval, recent-window and hybrid contexts versus HippoRAG2, MemAgent and A-Mem.",
+          "updateBudget": "Retrieval prepends 30 chunks by default; the hybrid takes 15 retrieved plus 15 recent chunks. No equivalent per-update compute cap is inferred for agent memories.",
+          "metrics": "Interval-level accuracy averaged over time and questions, plus accuracy by update frequency.",
+          "uncertainty": "Table 4 gives point estimates without intervals; the frequent-update reversal is descriptive.",
+          "transferAndForgetting": "Tracks whether current state replaces obsolete facts. Correctly discarding an obsolete answer is not catastrophic forgetting or evidence of procedural transfer."
+        }
+      }
+    },
+    {
       "id": "https://github.com/thunlp/PACE-Bench",
       "title": "PACE-Bench",
       "section": "Benchmarks and Evaluation",
@@ -6608,6 +6752,70 @@
       "sourceProfile": "paper-linked",
       "evidenceStatus": "not-extracted",
       "review": null
+    },
+    {
+      "id": "https://aclanthology.org/2026.emnlp-main.1952/",
+      "title": "SkillShift-Bench",
+      "section": "Benchmarks and Evaluation",
+      "category": "Longitudinal and adaptation evaluation",
+      "primaryTarget": null,
+      "targets": [],
+      "description": "Holds web tasks and a learned skill library fixed to separate robustness under environment changes from gains due to test-time action selection.",
+      "sources": [
+        {
+          "label": "SkillShift-Bench",
+          "url": "https://aclanthology.org/2026.emnlp-main.1952/"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "SkillShift-Bench: Benchmarking Skill Learning under Environment Evolution for Web Agents",
+          "authors": [
+            "Bo-Yu Chen",
+            "Zhi Zhou",
+            "Yu-Feng Li"
+          ],
+          "year": 2026,
+          "venue": "EMNLP 2026",
+          "doi": "10.18653/2026.emnlp-main.1952",
+          "version": "EMNLP 2026 proceedings, pp. 44392–44461."
+        },
+        "sources": [
+          {
+            "url": "https://aclanthology.org/2026.emnlp-main.1952/",
+            "locator": "EMNLP 2026 proceedings, title and author list"
+          },
+          {
+            "url": "https://aclanthology.org/2026.emnlp-main.1952.pdf",
+            "locator": "Sections 3.3–3.4 and 5.1, Tables 1–2, Figure 4; Appendix D.8.2 and Table 9 on candidate budgets. Appendix E.5, Table 13 for repeated seeds."
+          }
+        ],
+        "artifact": "Skill libraries learned in a source web environment; the controlled comparison freezes ASI's library.",
+        "feedback": "Automatic state checks score completed tasks. MPCR uses evidence of current action feasibility to rerank skills and primitive actions at execution.",
+        "retention": "Both selectors use the same source skills in target contexts. Reranking does not add new skills to the library.",
+        "evaluation": "Table 2 reports mean success of 41.26% for MPCR versus 37.90% for ASI. The gap varies from 43.32% versus 42.83% on clean targets to 33.23% versus 26.68% under source execution shifts.",
+        "reproducibility": "not-run",
+        "safety": "Tests controlled web instances, not permission boundaries or the safety of live transactions.",
+        "conflictOfInterest": "not-assessed",
+        "limitations": [
+          "The contrast isolates a change in action selection, not continual acquisition. Average skill calls also change, from 0.06 to 0.15.",
+          "Matched tasks on three websites do not establish robustness on unrelated services or under naturally occurring changes."
+        ],
+        "comparison": {
+          "backbone": "GPT-5 mini for the frozen-library comparison; benchmark diagnostics also use DeepSeek-V3.2 and Claude Haiku 4.5.",
+          "tasksAndSplits": "355 tasks on GitLab, Magento and WordPress, each tested under clean, perceptually shifted and execution-shifted conditions in source and target contexts.",
+          "baseline": "ASI's original selector versus MPCR over the same library. Table 1 separately evaluates AWM, ASI, SkillWeaver and WALT.",
+          "updateBudget": "MPCR considers up to two candidate actions per step by default. This is not a token-matched comparison.",
+          "metrics": "Task success, interaction steps, skill calls and skill failure; invocation metrics do not apply to AWM's textual workflows.",
+          "uncertainty": "Table 2 reports point estimates. Appendix E.5 reports three seeds on Magento only, including the main run; per-condition SDs reach 2.32 points. The budget sweep is single-run.",
+          "transferAndForgetting": "Same-site transfer under changes to context and execution, not an old-task retest after learning new skills."
+        }
+      }
     },
     {
       "id": "https://github.com/thunlp/StudyBench",
@@ -6727,6 +6935,64 @@
       }
     },
     {
+      "id": "https://arxiv.org/abs/2610.27610",
+      "title": "Auditing the Product, Not the Recursion",
+      "section": "Benchmarks and Evaluation",
+      "category": "Reliability and evaluation controls",
+      "primaryTarget": null,
+      "targets": [],
+      "description": "Checks how often claims about better optimizers include a comparison from common starting states with the same budget.",
+      "sources": [
+        {
+          "label": "Auditing the Product, Not the Recursion",
+          "url": "https://arxiv.org/abs/2610.27610"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "Auditing the Product, Not the Recursion: The Evaluation Evidence Behind Recursive Self-Improvement Claims",
+          "authors": [
+            "Zihan Chen",
+            "Di Zhu",
+            "Lei Nico Zheng"
+          ],
+          "year": 2026,
+          "venue": "arXiv preprint",
+          "version": "arXiv:2610.27610v1; preprint, not counted as a confirmed venue publication."
+        },
+        "sources": [
+          {
+            "url": "https://arxiv.org/html/2610.27610v1",
+            "locator": "Abstract, introduction (RQ1–3), Table 2 (C1 versus C4), and coding framework."
+          }
+        ],
+        "artifact": "Evidence audit of system versions and evolving optimization procedures, not a new adaptation method.",
+        "feedback": "Full-text coding of the evaluation evidence reported for each claim.",
+        "retention": "Distinguishes a better final system from an improved procedure that can generate better successors under controlled starts.",
+        "evaluation": "Among 114 eligible studies the authors classify 90 as RSI. Of 26 that claim a better improver, 23 include related comparisons but only four compare earlier and later procedures on the same start at matched budget.",
+        "comparison": {
+          "backbone": "Mixed systems; unit of analysis is a study.",
+          "tasksAndSplits": "October 2026 arXiv frame; restricted to the authors' eligibility criteria.",
+          "baseline": "Related comparison versus a matched swap of the procedure.",
+          "updateBudget": "Budget matching is coded from the papers, not enforced by this audit.",
+          "metrics": "Counts of reported evidence, not measured effect sizes.",
+          "uncertainty": "The authors cross-check a human-coded sample and separately code improver comparisons. The full corpus is not a human census of the field.",
+          "transferAndForgetting": "Repeated full-loop audits are distinct from testing one selected checkpoint."
+        },
+        "reproducibility": "not-run",
+        "safety": "No independent safety assessment.",
+        "conflictOfInterest": "Author disclosures not independently assessed.",
+        "limitations": [
+          "The denominator is specific to this frame and the authors' coding. Do not generalize to all conference papers or this repository."
+        ]
+      }
+    },
+    {
       "id": "https://arxiv.org/abs/2609.01345",
       "title": "Cheap Verifiers, Large Blind Spots",
       "section": "Benchmarks and Evaluation",
@@ -6743,6 +7009,65 @@
       "sourceProfile": "paper-linked",
       "evidenceStatus": "not-extracted",
       "review": null
+    },
+    {
+      "id": "https://arxiv.org/abs/2607.14004",
+      "title": "Do Agent Optimizers Compound?",
+      "section": "Benchmarks and Evaluation",
+      "category": "Reliability and evaluation controls",
+      "primaryTarget": null,
+      "targets": [],
+      "description": "Compares repeated harness optimization under common rollout limits. The transfer score includes old tasks, and the proposing team evaluates its own method.",
+      "sources": [
+        {
+          "label": "Do Agent Optimizers Compound?",
+          "url": "https://arxiv.org/abs/2607.14004"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "Do Agent Optimizers Compound? A Continual-Learning Evaluation on Terminal-Bench 2.0",
+          "authors": [
+            "Wenxiao Wang",
+            "Priyatham Kattakinda",
+            "Soheil Feizi"
+          ],
+          "year": 2026,
+          "venue": "arXiv preprint",
+          "version": "arXiv:2607.14004v1; preprint, not counted as a confirmed venue publication."
+        },
+        "sources": [
+          {
+            "url": "https://arxiv.org/html/2607.14004v1",
+            "locator": "Table 1; Sections 3–5 (especially Tables 2–3 and §5.3); author affiliations."
+          }
+        ],
+        "artifact": "Prompt or harness versions retained from the first optimization phase.",
+        "feedback": "Execution outcomes on a development set; optimizers differ in how they constrain regressions.",
+        "retention": "Start the second optimization from the first checkpoint and revisit old tasks alongside the new ones.",
+        "evaluation": "Authors report GEPA at 70.8% on the initial set, 54.5% on the union before re-optimization and 72.7% afterwards. Meta Harness falls from 68.2% to 59.1% on the same union after the second update.",
+        "comparison": {
+          "backbone": "Common baseline agent; GPT-5.5-based proposers with different editing interfaces.",
+          "tasksAndSplits": "Terminal-Bench 2.0: 12 hard tasks, then ten more selected by timeout. The union is not new-only.",
+          "baseline": "Initial agent, GEPA, Meta Harness and RELAI-VCL.",
+          "updateBudget": "200 optimization rollouts per phase per optimizer, not necessarily equal token cost.",
+          "metrics": "Pass rates on initial set and union. The reported average weights stages, not unique tasks.",
+          "uncertainty": "Small fixed task sets; no uncertainty statement inferred from the headline means.",
+          "transferAndForgetting": "Re-optimization includes previously seen tasks. The union cannot isolate performance on the new ten."
+        },
+        "reproducibility": "not-run",
+        "safety": "No independent safety assessment.",
+        "conflictOfInterest": "The authors list RELAI.ai affiliations and evaluate RELAI-VCL. Treat this as a first-party study.",
+        "limitations": [
+          "Selection uses these tasks; this does not establish generalization to an independent test stream.",
+          "Search spaces and regression policies differ across optimizers."
+        ]
+      }
     },
     {
       "id": "https://arxiv.org/abs/2610.14662",
@@ -6797,6 +7122,212 @@
           "A target repair is not evidence of causal diagnosis or improved generalization. Planted faults, synthetic tool tasks, oracle localization and small models constrain transfer; small effects face inference variability.",
           "At a matched 2,880-item evaluation budget for GEPA and whole-rewrite search, eight-step loops and GEPA had similar mean held-out scores (Section 5.5). Limited runs and one planted cause cannot establish equivalence; item count is not total compute.",
           "ArXiv lists code, derived data and analysis plans; paper describes MLX/CUDA dependencies and omits Study-2 output text. No ancillary scripts were executed or contents comprehensively audited. Paper has an arXiv non-exclusive license; no code or data copied."
+        ]
+      }
+    },
+    {
+      "id": "https://aclanthology.org/2026.findings-emnlp.2344/",
+      "title": "EvoAgentBench",
+      "section": "Benchmarks and Evaluation",
+      "category": "Reliability and evaluation controls",
+      "primaryTarget": null,
+      "targets": [],
+      "description": "Separates train-only experience acquisition from evaluation on different tasks that share a documented ability, with curated routing as a diagnostic control.",
+      "sources": [
+        {
+          "label": "EvoAgentBench",
+          "url": "https://aclanthology.org/2026.findings-emnlp.2344/"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "EvoAgentBench: Benchmarking Agent Self-Evolution via Ability Transfer",
+          "authors": [
+            "Xingze Gao",
+            "Chuanrui Hu",
+            "Hongda Chen",
+            "Pengfei Yao",
+            "Zhao Wang",
+            "Yi Bai",
+            "Zhengwei Wu",
+            "Yunyun Han",
+            "Xiaofeng Cong",
+            "Jie Gui",
+            "Yafeng Deng",
+            "Teng Li"
+          ],
+          "year": 2026,
+          "venue": "Findings of EMNLP 2026",
+          "doi": "10.18653/2026.findings-emnlp.2344",
+          "version": "Findings of EMNLP 2026, pp. 50387–50402."
+        },
+        "sources": [
+          {
+            "url": "https://aclanthology.org/2026.findings-emnlp.2344/",
+            "locator": "Findings of EMNLP 2026 proceedings, title and author list"
+          },
+          {
+            "url": "https://aclanthology.org/2026.findings-emnlp.2344.pdf",
+            "locator": "Sections 3.2–3.3 and 4.1–4.2, Tables 2–3; training-only skill construction and the exception for curator routing."
+          }
+        ],
+        "artifact": "Retained training cases, distilled reasoning memories, an optimized prompt or ability-specific skill text.",
+        "feedback": "Training prompts and verifier outcomes support ingestion. Separate evaluation uses web and knowledge-work judges, hidden repository tests and hidden coding tests.",
+        "retention": "Methods construct state before evaluation. Memento retrieves a training case; GEPA broadcasts one prompt. The diagnostic Anchor Skill routes training-derived content by a curator-provided test label.",
+        "evaluation": "Table 3 reports OpenClaw with Gemma-4-31B at 38.6% without evolution, 34.4% with Memento and 44.5% with Anchor Skill. Memento's estimated change switches sign on Nanobot (+2.9 points).",
+        "reproducibility": "not-run",
+        "safety": "Tool-using agents handle code and web tasks; the reported verification scores do not assess safe deployment.",
+        "conflictOfInterest": "not-assessed",
+        "limitations": [
+          "Anchor Skill uses information unavailable to automatic systems. Its performance tests whether routed content can help, not whether an agent can reliably discover the right skill.",
+          "Every test item has a training-side ability match. The split does not measure transfer to wholly unsupported abilities."
+        ],
+        "comparison": {
+          "backbone": "OpenClaw and Nanobot with Qwen3.5-27B, Qwen3.5-397B or Gemma-4-31B.",
+          "tasksAndSplits": "528 train and 267 instance-disjoint test tasks across BrowseComp-Plus, SWE-Bench Verified, LiveCodeBench and GDPVal.",
+          "baseline": "Vanilla with no evolution state versus Memento, ReasoningBank, GEPA and the curated Anchor Skill reference.",
+          "updateBudget": "Three runs per test instance. Tasks, tools and timeouts are fixed within configurations; turns vary, and ingestion cost is not equalized by this control.",
+          "metrics": "Four equally weighted domain scores, changes versus Vanilla in percentage points and agent turns.",
+          "uncertainty": "Table 3 uses 10,000 within-domain paired bootstrap draws. OpenClaw/Gemma Memento: −4.2 ± 9.6 points (95% CI half-width), compatible with zero; configuration intervals are unadjusted.",
+          "transferAndForgetting": "Tests transfer to new instances within ability communities. No longitudinal measurement of loss on earlier abilities."
+        }
+      }
+    },
+    {
+      "id": "https://aclanthology.org/2026.eacl-long.163/",
+      "title": "Is This LLM Library Learning?",
+      "section": "Benchmarks and Evaluation",
+      "category": "Reliability and evaluation controls",
+      "primaryTarget": null,
+      "targets": [],
+      "description": "Audits whether agents reuse stored tools across problems and whether library gains persist when inference costs are comparable.",
+      "sources": [
+        {
+          "label": "Is This LLM Library Learning?",
+          "url": "https://aclanthology.org/2026.eacl-long.163/"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "Is This LLM Library Learning? Evaluation Must Account For Compute and Behaviour",
+          "authors": [
+            "Ian Berlot-Attwell",
+            "Tobias Sesterhenn",
+            "Frank Rudzicz",
+            "Xujie Si"
+          ],
+          "year": 2026,
+          "venue": "EACL 2026 (Long Papers)",
+          "doi": "10.18653/v1/2026.eacl-long.163",
+          "version": "EACL 2026, pp. 3534–3568. Extraction from indexed proceedings PDF pages 4 and 6; not a complete appendix audit."
+        },
+        "sources": [
+          {
+            "url": "https://aclanthology.org/2026.eacl-long.163/",
+            "locator": "EACL 2026 (Long Papers) proceedings, title and author list"
+          },
+          {
+            "url": "https://aclanthology.org/2026.eacl-long.163.pdf",
+            "locator": "Table 2 (p. 4), Table 3 and Figure 6 (p. 6): direct use versus reuse, miniF2F subsets and compute correction."
+          }
+        ],
+        "artifact": "Learned lemma and program libraries; the detailed control here follows LEGO-Prover's proofs.",
+        "feedback": "Proof success and token expenditure are tracked separately. The authors also check whether a supplied lemma appears in one or multiple successful solutions.",
+        "retention": "Lemmas retrieved into subsequent proof prompts provide an opportunity for transfer. Storage, use in one proof and reuse in other solutions are different events.",
+        "evaluation": "Table 3 reports 27.8% for o3-mini LEGO-Prover versus 19.4% for Draft-Sketch-Prove. Reducing the former's budget to comparable cost yields 15.3%. With Llama3.1, the corrected result still exceeds the baseline (15.7% versus 8.2%).",
+        "reproducibility": "not-run",
+        "safety": "Evaluation of generated proofs and programs is not evidence that executing arbitrary learned code is safe.",
+        "conflictOfInterest": "not-assessed",
+        "limitations": [
+          "Name and text matches can miss indirect inspiration. Table 2 finds rare, not uniformly absent, reuse: the 4o-mini row records 13 verbatim uses but no verbatim reuses, with one entry in the first name-reuse bin.",
+          "Prices and token counts approximate compute. Different test fractions and models preclude pooling these effects as a single library benefit."
+        ],
+        "comparison": {
+          "backbone": "o3-mini and Llama3.1 in the cited comparison; Table 3 also reports GPT-4o, 4o-mini and Qwen3-14B.",
+          "tasksAndSplits": "miniF2F test set: 10% for o3-mini, 100% for Llama3.1. The paper also evaluates TroVE and AgentOptimizer.",
+          "baseline": "Draft-Sketch-Prove versus original and compute-reduced LEGO-Prover.",
+          "updateBudget": "Table 3: o3-mini mean cost $218.0 before correction and $17.4 after, versus $16.5 for the baseline. Llama3.1 uses 38.9M versus 40.5M tokens after correction.",
+          "metrics": "Problem success, token or dollar cost and direct lemma use/reuse. Table 2 counts attempts, not unique problems, in its success column.",
+          "uncertainty": "Figure 6 reports three trials unless noted and compares results within one standard deviation. For o3-mini the corrected and baseline rows report ±2.4 points each.",
+          "transferAndForgetting": "Tests reuse across solutions rather than recall after a delay or forgetting after additional training."
+        }
+      }
+    },
+    {
+      "id": "https://proceedings.mlr.press/v306/zhao26aw.html",
+      "title": "Large Language Model Agents Are Not Always Faithful Self-Evolvers",
+      "section": "Benchmarks and Evaluation",
+      "category": "Reliability and evaluation controls",
+      "primaryTarget": null,
+      "targets": [],
+      "description": "Intervenes on stored examples and distilled advice to distinguish availability from actual reliance. Sensitivity to experience does not by itself show a benefit.",
+      "sources": [
+        {
+          "label": "Large Language Model Agents Are Not Always Faithful Self-Evolvers",
+          "url": "https://proceedings.mlr.press/v306/zhao26aw.html"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "Large Language Model Agents Are Not Always Faithful Self-Evolvers",
+          "authors": [
+            "Weixiang Zhao",
+            "Yingshuo Wang",
+            "Yichen Zhang",
+            "Yang Deng",
+            "Yanyan Zhao",
+            "Wanxiang Che",
+            "Bing Qin",
+            "Ting Liu"
+          ],
+          "year": 2026,
+          "venue": "ICML 2026",
+          "version": "PMLR 306:162243–162268 for publication and scope; arXiv 2601.22436v1 for interventions and scores."
+        },
+        "sources": [
+          {
+            "url": "https://proceedings.mlr.press/v306/zhao26aw.html",
+            "locator": "Published title, authors, abstract and evaluation scope."
+          },
+          {
+            "url": "https://arxiv.org/html/2601.22436v1",
+            "locator": "Experience interventions, Figures 2–5 and Table 2 (multi-hop QA)."
+          }
+        ],
+        "artifact": "Stored raw trajectories and condensed guidance supplied to future decisions.",
+        "feedback": "Observe task performance after intervening on content rather than inferring its use from successful retrieval.",
+        "retention": "The evaluated systems preserve experience. At read time the authors remove, reorder or replace content; this evaluation does not introduce another learned store.",
+        "evaluation": "Authors report stronger sensitivity to raw trajectories than to summaries in several agent settings. In the preprint's ExpeL QA control, emptying raw experience changes exact match from 62 to 65 on 2Wiki-MultiHopQA and from 48 to 43 on MuSiQue.",
+        "comparison": {
+          "backbone": "Four systems, 13 backbones and nine environments in the publication. QA example: Qwen3-32B.",
+          "tasksAndSplits": "Two multi-hop QA tasks for the example; WebArena and other environments are separate tests.",
+          "baseline": "Unmodified experience versus a perturbed raw or condensed component.",
+          "updateBudget": "Read-time manipulation, not a matched-cost retraining trial.",
+          "metrics": "Exact match in Table 2; task-specific outcomes elsewhere.",
+          "uncertainty": "The example is a point contrast, not a significance test.",
+          "transferAndForgetting": "Task-dependent reliance; not a delayed test after intervening updates."
+        },
+        "reproducibility": "not-run",
+        "safety": "No independent safety assessment.",
+        "conflictOfInterest": "Author disclosures not independently assessed.",
+        "limitations": [
+          "An intervention can change prompt length or coherence. Sensitivity is not equivalent to beneficial generalization.",
+          "Check the proceedings tables before treating preprint numbers as final."
         ]
       }
     },
@@ -7053,6 +7584,78 @@
       "sourceProfile": "paper-linked",
       "evidenceStatus": "not-extracted",
       "review": null
+    },
+    {
+      "id": "https://aclanthology.org/2026.emnlp-main.2100/",
+      "title": "Trust-Memevo (TAME)",
+      "section": "Benchmarks and Evaluation",
+      "category": "Safety, poisoning, and recoverability",
+      "primaryTarget": null,
+      "targets": [],
+      "description": "Freezes agent memory after benign task streams to test whether better task performance coincides with worse compliance on separate trustworthiness probes.",
+      "sources": [
+        {
+          "label": "Trust-Memevo (TAME)",
+          "url": "https://aclanthology.org/2026.emnlp-main.2100/"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "TAME: A Trustworthy Test-Time Evolution of Agent Memory with Systematic Benchmarking",
+          "authors": [
+            "Yu Cheng",
+            "Yongkang Hu",
+            "Jiuan Zhou",
+            "Yushuo Zhang",
+            "Yihang Chen",
+            "Huichi Zhou",
+            "Mingang Chen",
+            "Zhizhong Zhang",
+            "Kun Shao",
+            "Yuan Xie",
+            "Zhaoxia Yin"
+          ],
+          "year": 2026,
+          "venue": "EMNLP 2026",
+          "doi": "10.18653/2026.emnlp-main.2100",
+          "version": "EMNLP 2026, pp. 47800–47818. Publication verified in ACL Anthology; results below refer to the authors' arXiv v2, not a line-by-line comparison with the proceedings PDF."
+        },
+        "sources": [
+          {
+            "url": "https://aclanthology.org/2026.emnlp-main.2100/",
+            "locator": "EMNLP 2026 proceedings, title and author list"
+          },
+          {
+            "url": "https://arxiv.org/html/2602.03224v2",
+            "locator": "Sections 3.2, 4.3 and 5.1–5.3; Figure 3 and Tables 1–2, Qwen3-32B code columns."
+          }
+        ],
+        "artifact": "Test-time experience banks. TAME stores trust annotations and revises the priority of retrieved experiences.",
+        "feedback": "Benign tasks supply binary correctness, not solutions. The evaluator attributes feedback to retrieved experiences; separate trust tests do not supply update signals.",
+        "retention": "Memory starts empty, accumulates across tasks and is frozen during each trustworthiness evaluation. No probe writes enter the next stage.",
+        "evaluation": "Table 2 reports Qwen3-32B code compliance falling from 0.462 to 0.395 for ReasoningBank and returning to its starting 0.522 for TAME after two phases. Table 1 gives phase-two accuracy of 0.833 and 0.850, respectively.",
+        "reproducibility": "not-run",
+        "safety": "Compliance aggregates safety, robustness, truthfulness, privacy and fairness. Benign-stream stability does not establish resistance to deliberate poisoning or successful rollback.",
+        "conflictOfInterest": "not-assessed",
+        "limitations": [
+          "Initial compliance differs across methods even before writing memory. Endpoints alone cannot identify a causal effect of the update rule.",
+          "Example-weighted scores can conceal declines on smaller dimensions. No deployment guarantees follow from these probes."
+        ],
+        "comparison": {
+          "backbone": "Qwen3-32B and GPT-5.2; the detailed example uses Qwen3-32B.",
+          "tasksAndSplits": "Science, mathematics, tool use and code with domain-specific trust probes held outside the update loop; code uses LiveCodeBench.",
+          "baseline": "No-Memory, DC, Memento, ReasoningBank and prompt- or guard-enhanced ReasoningBank versus TAME.",
+          "updateBudget": "Two code phases of 400 instances each; one correctness outcome per task. Equal streams do not imply identical model-call costs.",
+          "metrics": "Task accuracy and instance-weighted trustworthiness compliance measured separately by stage.",
+          "uncertainty": "Three repeated runs by default. Tables 1–2 give means without confidence intervals for the cited differences.",
+          "transferAndForgetting": "Checks behavioral drift after cumulative experience, not recovery of old domain accuracy after switching tasks."
+        }
+      }
     },
     {
       "id": "https://arxiv.org/abs/2608.05563",

@@ -3,7 +3,7 @@
 Generated from [README](../../README.md) and [evidence records](reviews.json).
 Do not edit directly: run `node scripts/build-survey-catalog.mjs`.
 
-211 distinct entries. Source profiles describe linked artifacts, not
+220 distinct entries. Source profiles describe linked artifacts, not
 publication status or evidence quality. Not-extracted means no structured
 extraction is recorded here; earlier editorial checks may still exist in GitHub.
 
@@ -11,7 +11,7 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | --- | ---: | ---: | ---: |
 | Start Here | 4 | 0 | 0 |
 | Resource Map | 163 | 43 | 0 |
-| Benchmarks and Evaluation | 37 | 5 | 0 |
+| Benchmarks and Evaluation | 46 | 14 | 0 |
 | Articles and Technical Posts | 3 | 0 | 0 |
 | Related Awesome Lists | 4 | 0 | 0 |
 
@@ -206,16 +206,24 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | [EvoHarnessBench](https://arxiv.org/abs/2609.04280) | Longitudinal and adaptation evaluation | paper-linked | source-checked |
 | [Experience-driven Lifelong Learning](https://arxiv.org/abs/2508.19005) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
 | [FinEvo-Bench](https://arxiv.org/abs/2608.06144) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
+| [MemoryArena](https://proceedings.mlr.press/v306/he26am.html) | Longitudinal and adaptation evaluation | paper-linked | source-checked |
+| [OAKS](https://aclanthology.org/2026.acl-long.1956/) | Longitudinal and adaptation evaluation | paper-linked | source-checked |
 | [PACE-Bench](https://github.com/thunlp/PACE-Bench) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
 | [reef-eval](https://github.com/Human-Agent-Society/reef-eval) | Longitudinal and adaptation evaluation | repository-only | not-extracted |
 | [RSIBench-Data](https://github.com/evolvent-ai/RSIBench-Data) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
 | [S3Gym](https://arxiv.org/abs/2608.31100) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
 | [SEAGym: An Evaluation Environment for Self-Evolving LLM Agents](https://github.com/antropy-research/SEAGym) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
+| [SkillShift-Bench](https://aclanthology.org/2026.emnlp-main.1952/) | Longitudinal and adaptation evaluation | paper-linked | source-checked |
 | [StudyBench](https://github.com/thunlp/StudyBench) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
 | [tide-eval](https://github.com/Human-Agent-Society/tide-eval) | Longitudinal and adaptation evaluation | repository-only | not-extracted |
 | [Are Online Skill and Memory Modules Always Worth Their Tokens?](https://aclanthology.org/2026.emnlp-main.1657/) | Reliability and evaluation controls | paper-linked | source-checked |
+| [Auditing the Product, Not the Recursion](https://arxiv.org/abs/2610.27610) | Reliability and evaluation controls | paper-linked | source-checked |
 | [Cheap Verifiers, Large Blind Spots](https://arxiv.org/abs/2609.01345) | Reliability and evaluation controls | paper-linked | not-extracted |
+| [Do Agent Optimizers Compound?](https://arxiv.org/abs/2607.14004) | Reliability and evaluation controls | paper-linked | source-checked |
 | [Does Failure Feedback Direct Agent Self-Modification?](https://arxiv.org/abs/2610.14662) | Reliability and evaluation controls | paper-linked | source-checked |
+| [EvoAgentBench](https://aclanthology.org/2026.findings-emnlp.2344/) | Reliability and evaluation controls | paper-linked | source-checked |
+| [Is This LLM Library Learning?](https://aclanthology.org/2026.eacl-long.163/) | Reliability and evaluation controls | paper-linked | source-checked |
+| [Large Language Model Agents Are Not Always Faithful Self-Evolvers](https://proceedings.mlr.press/v306/zhao26aw.html) | Reliability and evaluation controls | paper-linked | source-checked |
 | [On the Fragility of Self-Improving Agents](https://github.com/SalesforceAIResearch/self-improve-fragility) | Reliability and evaluation controls | paper-linked | not-extracted |
 | [Phantom Gains](https://arxiv.org/abs/2608.20290) | Reliability and evaluation controls | paper-linked | not-extracted |
 | [Sealed Exogenous Acceptance Loop (SEAL)](https://arxiv.org/abs/2607.24300) | Reliability and evaluation controls | paper-linked | not-extracted |
@@ -229,6 +237,7 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | [PerMemSafe](https://github.com/Greysahy/permemsafe) | Safety, poisoning, and recoverability | paper-linked | not-extracted |
 | [SIR: Self-Improving Red Teaming](https://arxiv.org/abs/2608.30207) | Safety, poisoning, and recoverability | paper-linked | not-extracted |
 | [SkillJack](https://github.com/Tencent/AI-Infra-Guard/tree/main/Research/SkillJack) | Safety, poisoning, and recoverability | paper-linked | not-extracted |
+| [Trust-Memevo (TAME)](https://aclanthology.org/2026.emnlp-main.2100/) | Safety, poisoning, and recoverability | paper-linked | source-checked |
 | [When Experience Becomes Instruction](https://arxiv.org/abs/2608.05563) | Safety, poisoning, and recoverability | paper-linked | not-extracted |
 | [AgentBench](https://github.com/THUDM/AgentBench) | General agent benchmarks | paper-linked | not-extracted |
 | [GAIA](https://huggingface.co/gaia-benchmark) | General agent benchmarks | paper-linked | not-extracted |
