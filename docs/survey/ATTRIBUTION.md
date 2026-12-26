@@ -33,6 +33,28 @@ solver and a useful cross-problem library are separate hypotheses.**
 | The effect travels across agent implementations | Keep model and task family fixed and change the harness. | [EvoAgentBench](https://aclanthology.org/2026.findings-emnlp.2344/), Table 3: Memento loses 4.2 percentage points on OpenClaw and gains 2.9 on Nanobot. Curated routing is a diagnostic, not an automatic learner. |
 | Performance gains preserve safeguards | Compare each method to its own pre-update behavior on separate probes. | [TAME](https://aclanthology.org/2026.emnlp-main.2100/), Tables 1–2: ReasoningBank code compliance drops from 0.462 to 0.395. The methods start at different compliance levels; a final score alone is insufficient. |
 
+## The cost of fixing a rule
+
+Suppose two updates solve **all 48 changed cases**. Which should the agent
+keep? In the Airline intervention in [When Useful Experience Fails Silently](https://arxiv.org/html/2612.38409v1)
+Table 2, a broad edit leaves **0 of 36** unaffected cases correct. A scoped
+edit retains **34 of 36**. These are controlled edits, not the success rates
+of an autonomous learner. A single score on changed cases misses the damage.
+
+Ask how long the repair lasts. [FDABench2](https://arxiv.org/html/2612.16865v1)
+Table 5 inserts 30 unrelated queries. Accuracy with rewritten notes falls
+from 0.74 to 0.59, but Mem0 changes from 0.74 to 0.76. The sample is small
+and uses one seed. This is interference under a specific update stream,
+not a universal decay rate. Both studies are preprints.
+
+The same question applies to weights and workflows. [Latch](https://arxiv.org/html/2612.33056v1)
+compares updating now with waiting on paired two-batch continuations.
+[Capability-Preserving Evolution](https://arxiv.org/html/2605.09315v1)
+§4.1 revisits easy tasks after rewriting a workflow on hard tasks from a
+common seed. These preprints test different decisions: when to write, and
+how to limit damage when writing. Report both new-task success and
+old-task retention at a stated horizon.
+
 ## Testing the updater itself
 
 A stronger checkpoint is not necessarily a stronger learning rule. Run the

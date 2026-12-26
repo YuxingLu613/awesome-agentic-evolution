@@ -13,12 +13,22 @@ card. Claim a task in a focused PR and link the resulting evidence card/review.
 | [MCE](https://arxiv.org/abs/2601.21557) | Are context artifacts factual knowledge, procedural skills, or harness functions? | Separate bi-level operators and offline versus online evaluation |
 | [Mem²Evolve](https://arxiv.org/abs/2604.10923), [SciToolAgent-Evo](https://arxiv.org/abs/2607.28692) | Are skill, memory, graph, and tool updates distinct artifacts? | Per-artifact update/retention evidence |
 | [COBRA-Skills](https://github.com/Jerry-LuP/COBRA-Skills), [skill-up](https://github.com/alibaba/skill-up) | Does the retained process establish coupled adaptation, rather than skill search or an editable test suite alone? | Identify both changing parties and their coupling; keep or remove Co-evolution accordingly |
-| [CORAL](https://arxiv.org/abs/2604.01658), [HELIX](https://arxiv.org/abs/2608.13951), [SafeEvolve](https://arxiv.org/abs/2609.02786) | Which internal targets and external processes actually co-adapt? | Source-located coupling diagram and frozen controls |
+| [CORAL](https://arxiv.org/abs/2604.01658), [HELIX](https://arxiv.org/abs/2608.13951), [SafeEvolve](https://arxiv.org/abs/2609.02786) | Which feedback paths are reciprocal? CORAL's stored artifacts are now classified separately from the coupling claim. | Source-located coupling diagram and frozen controls |
 | [Meta-Harness](https://github.com/davidyang07/Meta-Harness) | Distinguish this implementation from the research it builds upon; bound replay, isolation, and effectiveness claims | Upstream citation, exact revision, and inspected evaluation/limitations |
 | [RubSE](https://arxiv.org/abs/2608.24138), [SkillZip](https://arxiv.org/abs/2608.11079), [SkillZip Pro](https://arxiv.org/abs/2608.30785) | Is the contribution cross-cycle agent improvement, within-output repair, or supporting compression infrastructure? | Persistence horizon and role decision; relocate if needed |
 | [OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve), [Astar](https://arxiv.org/abs/2608.27287) | Does the evolved program/model constitute an agent update or broader optimization background? | Explicit scope decision and downstream agent relevance |
 
 ## Priority 2 — Comparable evidence, not more links
+
+- Audit [proof sharing](ATTRIBUTION.md#a-worked-example-a-growing-library-of-proofs)
+  first: verify split, backbone, inference spend and the precise disabled
+  component. Then seek a frozen curriculum for coupled systems and a
+  same-budget graph ablation for topology. Use [coverage](catalog.md#method-coverage)
+  to prioritize sparse categories, not to estimate effect prevalence.
+- For ERSkill reconcile LongMemEval split exposure and the inconsistent
+  author spelling in the source metadata before promoting the card.
+- For SkillOS and EvoMemBench verify the proceedings text against the author
+  version. The program confirms presentation, not final table identity.
 
 - Reconcile [WebRL](https://proceedings.iclr.cc/paper_files/paper/2025/hash/c66e1fcc9691aae706250638f36f681b-Abstract-Conference.html)
   Table 1 and §3.3 (70B: 49.1% vs 47.3%) and

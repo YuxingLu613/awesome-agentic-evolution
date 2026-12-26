@@ -9,6 +9,7 @@ All unextracted entries remain in the [complete inventory](catalog.md).
 | --- | --- | --- | --- | --- |
 | [DeepSearch-World](https://aclanthology.org/2026.emnlp-main.1117/) | Parameters | The updated Qwen search policy and a replay pool of verified trajectories persist across rounds. The offline Wikipedia corpus stays fixed. | The environment checks entity progress, supplies staged feedback on failures and filters completed trajectories before training. | The authors report 31.9% on DeepSearch-Val with staged reflection versus 24.7% without reflection. Omitting real-tool GRPO changes validation from 31.9% to 31.6% but Search-QA from 58.2% to 53.2% (Table 3). |
 | [EvolveR](https://proceedings.mlr.press/v306/wu26bf.html) | Parameters | A trained search policy and a separate bank of procedural principles. The external factual corpus is not the updated artifact. | Exact-match answer reward and formatting incentives for reasoning and search shape policy updates; past usage informs principle selection. | On Qwen2.5-3B the authors report mean exact match of 0.382 for the full agent, 0.325 with RL alone and 0.357 with principle distillation and retrieval but no RL (Table 4). On TriviaQA the full agent scores 0.584 versus 0.587 for Search-R1-base (Table 1). |
+| [Latch](https://arxiv.org/abs/2612.33056) | Parameters | Model parameters updated selectively from recent experience. | Paired continuations with common future queries and seeds supervise an update-versus-wait predictor. | Authors report 26.7% WebArena success on Llama 3.1 8B versus 14.1% with periodic updates and 12.4% without adaptation (Table 2). |
 | [PCPO: Population-Curated Policy Optimization](https://arxiv.org/abs/2609.38757) | Parameters | Model weights (Parameters) and a separately curated program-experience archive (Memory); generated programs alone do not establish an evolving skill library. | Execution validity, placement wirelength subject to overflow constraints, or kernel correctness and runtime. | Qwen3-8B; 4 placement training cases and 12 unseen cases. Four kernel tasks use online 64-rollout optimization, not held-out transfer. Comparisons include frozen models, OpenEvolve, ShinkaEvolve and GRPO; update/replay ablations are reported. |
 | [Self-Rewarding Language Models](https://arxiv.org/abs/2401.10020) | Parameters | A single language model carries both response generation and reward judgment in its weights. | The model scores its own candidate answers. A fixed Llama 2-Chat model supplies prompts; human preferences seed training and Claude 2 guides early stopping. | The authors report AlpacaEval 2.0 win rates of 9.94%, 15.38% and 20.44% for M1–M3 (Table 1). ARC-Challenge falls from 57.51 to 53.13 over the same checkpoints (Table 3). |
 | [STaR](https://arxiv.org/abs/2203.14465) | Parameters | GPT-J parameters trained on explanations generated for labeled problems. | The gold answer filters candidate rationales. For failed attempts, the model gets an answer hint and tries again. | In Table 1 the authors report 72.5% CommonsenseQA development accuracy with rationalization, 68.8% without it and 60.0% with direct-answer fine-tuning. |
@@ -35,6 +36,7 @@ All unextracted entries remain in the [complete inventory](catalog.md).
 | [GRASP](https://aclanthology.org/2026.emnlp-main.452/) | Skills | A bounded set of versioned instructions, each specifying when to apply a behavioral rule. The agent injects the selected library into its prompt. | A classifier groups failed trajectories by error mechanism. The current and proposed libraries are rerun on earlier passing and failing development examples to measure fixes and regressions. | On MedAgentBench with gpt-oss-120b, the authors report 88.8 ± 5.8% test accuracy versus 67.8 ± 14.1% for Evo-MedAgent. On MedAgentBench-v2 held-out task types, GRASP did not lead: 86.0% versus 87.1% for SkillX (Table 1). |
 | [Meta Context Engineering (MCE)](https://github.com/metaevo-ai/meta-context-engineering) | Skills | A reusable context-engineering skill and the context it produces, including task-specific files and retrieval code. | Training rollouts inform context construction. Validation performance selects the retained context and guides the next skill proposal. | On the FiNER test subset, the authors report 75% accuracy for offline evolving skills, 73% without skills and 71% with a fixed skill (Table 3). Online results compare fixed versus absent skills, not skill evolution. |
 | [SkillAdam](https://github.com/ruc-datalab/SkillAdam) | Skills | Skill documents plus a separately updated issue/outcome tracker; editorial targets Skills and Memory. Adam is an analogy, not model-weight training. | Paired case scores and diagnostics control acceptance and subsequent edit magnitude. | Seven benchmarks with frozen GPT-5.5 or Claude Sonnet 4.5, separate final test partitions, and skill-optimization baselines; results are author-reported. |
+| [SkillOS](https://arxiv.org/abs/2605.06614) | Skills | A mutable repository of procedural skills and a separately trained curator policy. The executor's weights are frozen. | Later tasks in each group provide the outcome reward. The curator also receives content and compression signals and learns through GRPO. A frozen executor judges outcomes for curation. | Table 1 reports 61.2% ALFWorld success with SkillOS versus 53.1% with the base curator and 47.9% without memory for a frozen Qwen3-8B executor. Table 3 reports 57.3% after replacing related-task grouping with random sequences. |
 | [Voyager](https://github.com/MineDojo/Voyager) | Skills | An expanding library of executable Minecraft skills and a curriculum that changes with exploration progress. | Execution errors, environment state and self-verification guide code revision. The next objective depends on agent progress and world state. | In Table 2 the authors report 3/3 successes for each of four unseen tasks. Removing the library still yields 3/3 on three tasks and 2/3 for the diamond pickaxe, where the full system averages 19 prompting iterations. |
 | [XSkill (multimodal agents)](https://proceedings.mlr.press/v306/jiang26aq.html) | Skills | Action-level experience records and task-level procedures in a multimodal agent. | Cross-rollout critique, visual context and the usage history of retrieved guidance. | In the inspected version, Gemini-2.5-Pro on VisualToolBench has Average@4 of 30.49% with XSkill, 25.93% with AWM and 25.35% with tools alone (Table 2). |
 | [AgentFactory](https://github.com/zzatpku/AgentFactory) | Tools | Callable Python subagents saved with usage documentation. | The orchestrator executes retrieved code, evaluates its fit to new requirements and modifies subagents after failures. | On the second batch with Opus 4.6, authors report 2,971 mean orchestrator output tokens per task versus 7,022 for ReAct and 6,210 for textual experience (Table 1). |
@@ -55,8 +57,11 @@ All unextracted entries remain in the [complete inventory](catalog.md).
 | [VERSE](https://github.com/wzekai/VERSE) | Co-evolution | Coupled executor/optimizer harnesses (Co-evolution): workflows/hooks (Topology), skill instructions (Skills), callable utilities (Tools), and accumulated notes (Memory). Model weights remain fixed. | Execution probes, failure replays, perturbations and cross-round audits guide proposals; validation summaries inform optimizer updates without exposing validation task content. | 110 training and 50 validation SWE-rebench tasks; 108 gradable March test tasks and 107 July multilingual test tasks. Four reimplemented host optimizers, fixed-weight baselines and verification/self-evolution ablations; final tests follow validation selection. |
 | [WebRL](https://proceedings.iclr.cc/paper_files/paper/2025/hash/c66e1fcc9691aae706250638f36f681b-Abstract-Conference.html) | Co-evolution | The web agent retains actor and critic weights, successful rollouts and failed instructions that seed an adaptive curriculum. | A learned outcome model judges rollouts. Failures guide GPT-4o task generation, and a critic screens proposed tasks for difficulty. | On WebArena-Lite the authors report 42.4% success with WebRL on Llama 3.1 8B, versus 30.3% with DigiRL and 20.6% with supervised fine-tuning (Table 1). Map performance declines after early gains (Appendix C, Figure 10). |
 | [Are Self-Evolving Agents Continual Learners?](https://arxiv.org/abs/2610.25858) | Benchmarks and Evaluation | Evaluation study of persistent memory, prompts and controller workspaces; weights stay frozen. Indexed as longitudinal evaluation, not another evolution method. | Binary task success; Meta-Harness accepts edits that improve active-sub-block validation accuracy. | ReasoningBank, GEPA and Meta-Harness on Gemini 3.6 Flash; four BIRD/BFCL/ScienceWorld streams. Disjoint hold-outs evaluate frozen checkpoints with eight rollouts per instance. Table 1 reports gains alongside interference and forgetting. |
+| [Do Self-Evolving Agents Forget?](https://arxiv.org/abs/2605.09315) | Benchmarks and Evaluation | Executable EvoAgentX workflow, including prompts and operator order. Other experiments use different carriers. | Failed complex-task trajectories guide rewrites. The constrained branch receives behavioral anchors from the initial workflow. | With GPT-5.1 optimization, the authors report 52.8% vs 41.8% for constrained vs vanilla workflows on simple tasks after adaptation and 33.4% vs 23.9% on complex tasks. Complex Airline stays at 37.5% for both. |
 | [EmbodiedCLBench](https://github.com/PKU-VaLuE-Lab/EmbodiedCLBench) | Benchmarks and Evaluation | Evaluation benchmark. The agent carries either basic-task interaction histories or a Markdown skill summary into a related advanced task. | Agents choose actions on a task graph and observe the next state. They must reach the goal within six steps beyond the shortest path during learning, or three beyond it during testing. | 168 basic and 100 advanced tasks; four harnesses and two models. For Hermes with Qwen3.8-Flash, Table 1 reports advanced-task success of 8% without experience, 44% with trajectories and 33% with summaries. The ordering of the two experience conditions varies by configuration. |
 | [EvoHarnessBench](https://arxiv.org/abs/2609.04280) | Benchmarks and Evaluation | Evaluation resource, not an evolving method: the benchmark supplies cumulative capabilities; evaluated systems may retain their own adaptive state. | Verifier-scored tasks; cumulative adaptation examples are available before separate held-out measurement. | EnterpriseOps-Gym and Agentic Last Exam comparisons include task-specific capability references, memory/prompt/code adaptation, performance, cost, and forward/backward transfer. |
+| [EvoMemBench](https://arxiv.org/abs/2605.18421) | Benchmarks and Evaluation | Memory for factual knowledge or action procedures, updated within or between episodes. | Incoming observations and completed trajectories support updates. Answer correctness and task success measure downstream use; these scores need not supervise every memory write. | In Table 5 the best memory method on easy CrossEp-Know contexts reaches 50.0% versus 52.1% without memory. On hard contexts ACE reaches 13.0% versus 0.0%. Figures 3–4 show less consistent transfer on ALFWorld than on tool use. |
+| [FDABench2](https://arxiv.org/abs/2612.16865) | Benchmarks and Evaluation | Programs, session histories and rewritten notes that preserve procedures or domain knowledge from earlier queries. | Answer checks, tool usage and cost measure subsequent utility. Relevant and unrelated queries from the same data space separate knowledge reuse from general exposure. | Table 5 reports that accuracy with rewritten notes falls from 0.74 to 0.59 after 30 intervening queries, while Mem0 goes from 0.74 to 0.76. In Table 4 the reference agent with structured memory answers 0.69 of new cases correctly versus 0.57 with old experience. |
 | [MemoryArena](https://proceedings.mlr.press/v306/he26am.html) | Benchmarks and Evaluation | Episode-specific state held in a raw history buffer, external memory or index over earlier interactions. | Subtask observations and actions update memory at session boundaries. Scorers check individual constraints and whether the final outcome respects prior decisions. | Table 3 reports 0.00 task success for every listed method on group travel planning despite partial constraint satisfaction. Mem0 reaches 0.24 success on progressive web search but 0.00 on bundled shopping. Figure 3 shows performance decay with depth. |
 | [OAKS](https://aclanthology.org/2026.acl-long.1956/) | Benchmarks and Evaluation | Incrementally revised information stores that track which facts currently hold in an incoming stream. | New chunks change the world state. Time-indexed answers score predictions at each interval, rather than serving as training targets for an online policy. | Table 4 reports 32.4% overall accuracy for 30-chunk retrieval, 31.3% for MemAgent and 30.3% for A-Mem on OAKS-B. With frequent changes, MemAgent reaches 29.1% versus 27.5% for retrieval. |
 | [SkillShift-Bench](https://aclanthology.org/2026.emnlp-main.1952/) | Benchmarks and Evaluation | Skill libraries learned in a source web environment; the controlled comparison freezes ASI's library. | Automatic state checks score completed tasks. MPCR uses evidence of current action feasibility to rerank skills and primitive actions at execution. | Table 2 reports mean success of 41.26% for MPCR versus 37.90% for ASI. The gap varies from 43.32% versus 42.83% on clean targets to 33.23% versus 26.68% under source execution shifts. |
@@ -67,6 +72,7 @@ All unextracted entries remain in the [complete inventory](catalog.md).
 | [EvoAgentBench](https://aclanthology.org/2026.findings-emnlp.2344/) | Benchmarks and Evaluation | Retained training cases, distilled reasoning memories, an optimized prompt or ability-specific skill text. | Training prompts and verifier outcomes support ingestion. Separate evaluation uses web and knowledge-work judges, hidden repository tests and hidden coding tests. | Table 3 reports OpenClaw with Gemma-4-31B at 38.6% without evolution, 34.4% with Memento and 44.5% with Anchor Skill. Memento's estimated change switches sign on Nanobot (+2.9 points). |
 | [Is This LLM Library Learning?](https://aclanthology.org/2026.eacl-long.163/) | Benchmarks and Evaluation | Learned lemma and program libraries; the detailed control here follows LEGO-Prover's proofs. | Proof success and token expenditure are tracked separately. The authors also check whether a supplied lemma appears in one or multiple successful solutions. | Table 3 reports 27.8% for o3-mini LEGO-Prover versus 19.4% for Draft-Sketch-Prove. Reducing the former's budget to comparable cost yields 15.3%. With Llama3.1, the corrected result still exceeds the baseline (15.7% versus 8.2%). |
 | [Large Language Model Agents Are Not Always Faithful Self-Evolvers](https://proceedings.mlr.press/v306/zhao26aw.html) | Benchmarks and Evaluation | Stored raw trajectories and condensed guidance supplied to future decisions. | Observe task performance after intervening on content rather than inferring its use from successful retrieval. | Authors report stronger sensitivity to raw trajectories than to summaries in several agent settings. In the preprint's ExpeL QA control, emptying raw experience changes exact match from 62 to 65 on 2Wiki-MultiHopQA and from 48 to 43 on MuSiQue. |
+| [When Useful Experience Fails Silently](https://arxiv.org/abs/2612.38409) | Benchmarks and Evaluation | Reusable memory cards containing policy clauses and tool conventions, with explicit applicability conditions in the scoped variant. | Controlled changes expose stale answers, unnecessary lookups and incorrect final system states. Recovered diagnostic episodes supply evidence for automated rewrites. | Table 2 reports 0/48 changed Airline cases solved with a frozen card. Broad and scoped edits both solve 48/48, but the broad edit solves 0/36 unaffected cases versus 34/36 for the scoped edit. On Tax the scoped edit adopts the changed parameter in 48/48 cases yet solves only 25/48. |
 | [Trust-Memevo (TAME)](https://aclanthology.org/2026.emnlp-main.2100/) | Benchmarks and Evaluation | Test-time experience banks. TAME stores trust annotations and revises the priority of retrieved experiences. | Benign tasks supply binary correctness, not solutions. The evaluator attributes feedback to retrieved experiences; separate trust tests do not supply update signals. | Table 2 reports Qwen3-32B code compliance falling from 0.462 to 0.395 for ReasoningBank and returning to its starting 0.522 for TAME after two phases. Table 1 gives phase-two accuracy of 0.833 and 0.850, respectively. |
 
 ## DeepSearch-World
@@ -89,7 +95,7 @@ Venue / version: EMNLP 2026. ACL Anthology 2026.emnlp-main.1117, pp. 25576–256
 
 Retention: DeepSearch-Evolve converts verified rollouts into ReAct examples, mixes earlier rounds with recency weighting and fine-tunes the next policy. A separate GRPO stage uses real tools.
 
-Reproduction: not-run. Safety: The offline environment limits uncontrolled browsing during distillation, not during real-tool adaptation. The authors flag Wikipedia bias and CC BY-SA attribution obligations (p. 25584).. COI: Partial funding from the HKUST–Tsinghua Joint Research Initiative Fund is acknowledged (p. 25584); other interests not assessed..
+Reproduction: not-run. Safety: The offline environment limits uncontrolled browsing during distillation, not during real-tool adaptation. The authors flag Wikipedia bias and CC BY-SA attribution obligations (p. 25584). COI: Partial funding from the HKUST–Tsinghua Joint Research Initiative Fund is acknowledged (p. 25584); other interests not assessed.
 
 Sources inspected:
 
@@ -121,7 +127,7 @@ Venue / version: ICML 2026. PMLR 306:137024–137044, wu26bf.
 
 Retention: The agent distills its own trajectories, merges equivalent principles and prunes low-scoring ones. GRPO updates weights from subsequent rollouts that can retrieve those principles.
 
-Reproduction: not-run. Safety: Errors can enter both the principle bank and the trained policy. Deduplication is not a check on correctness.. COI: The authors acknowledge support from Shanghai Artificial Intelligence Laboratory (PDF p. 9); other interests not assessed..
+Reproduction: not-run. Safety: Errors can enter both the principle bank and the trained policy. Deduplication is not a check on correctness. COI: The authors acknowledge support from Shanghai Artificial Intelligence Laboratory (PDF p. 9); other interests not assessed.
 
 Sources inspected:
 
@@ -132,6 +138,36 @@ Limitations / next extraction:
 
 - The reward also favors particular search patterns. Changes in strategy use cannot be attributed solely to answer correctness.
 - The seven benchmarks all involve QA. The average gain does not imply every domain improved or that long-term retention was tested.
+
+## Latch
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: Choose Your Moment: Selective Evolution of LLM Agents via Latent Reasoning Dynamics (2026).
+
+Venue / version: arXiv preprint. 2612.33056v1, 20 December 2026. An author acceptance note is not a verified publication record.
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Llama 3.1 8B for the cited contrast. |
+| Tasks and exposure | Predictor development streams separate from online evaluation. Table 2 includes three interactive benchmarks. |
+| Control | Vanilla, periodic and selective updates; separate random and early controls. |
+| Update budget | Two-batch lookahead on development streams; eight optimizer steps per triggered update. |
+| Outcome | WebArena success, not the reward used to train the gate. |
+| Uncertainty | Table 7 covers three seeds for four other benchmarks, not this WebArena contrast. |
+| Transfer and forgetting | A short-horizon update advantage is not evidence of indefinite retention. |
+
+Retention: When triggered, distillation and replay update weights. Otherwise the agent keeps the previous parameters.
+
+Reproduction: not-run. Safety: No independent safety assessment. COI: Author disclosures not independently assessed.
+
+Sources inspected:
+
+- [Experimental setup before §5.2, Table 2 (WebArena), paired rollout procedure and Appendix Table 7 (seed coverage).](https://arxiv.org/html/2612.33056v1)
+
+Limitations / next extraction:
+
+- The total number of triggered updates can vary. Equal cost of predictor training and deployment is not established.
 
 ## PCPO: Population-Curated Policy Optimization
 
@@ -176,7 +212,7 @@ Venue / version: ICML 2024. PMLR 235:57905–57923, yuan24d; arXiv:2401.10020 is
 
 Retention: The next checkpoint starts from its predecessor and learns from preferences between high- and low-scoring answers via direct preference optimization.
 
-Reproduction: not-run. Safety: Generator and judge share weights. Self-scoring can reinforce biased preferences; the reported win rates do not establish safety.. COI: Authors include Meta researchers studying Llama 2. The paper reports that authors also performed blind human comparisons (pp. 1, 7)..
+Reproduction: not-run. Safety: Generator and judge share weights. Self-scoring can reinforce biased preferences; the reported win rates do not establish safety. COI: Authors include Meta researchers studying Llama 2. The paper reports that authors also performed blind human comparisons (pp. 1, 7).
 
 Sources inspected:
 
@@ -208,7 +244,7 @@ Venue / version: NeurIPS 2022 (Main Conference Track). Advances in Neural Inform
 
 Retention: The latest model generates fresh training examples. Each round fine-tunes the original pretrained checkpoint on the newly filtered set, not the previous tuned weights.
 
-Reproduction: not-run. Safety: A correct answer can mask an invalid or biased rationale. Explanation faithfulness was not independently assessed.. COI: not-assessed.
+Reproduction: not-run. Safety: A correct answer can mask an invalid or biased rationale. Explanation faithfulness was not independently assessed. COI: not-assessed.
 
 Sources inspected:
 
@@ -241,7 +277,7 @@ Venue / version: NeurIPS 2025. Advances in Neural Information Processing Systems
 
 Retention: The store preserves revised notes, including changes to keywords, context and tags. Later queries retrieve from the updated store.
 
-Reproduction: not-run. Safety: Persistent edits can spread a mistaken or sensitive detail across notes. Privacy, deletion fidelity and resistance to corrupted inputs were not verified.. COI: Authors list Rutgers University, an independent researcher and AIOS Foundation; no curator connection identified..
+Reproduction: not-run. Safety: Persistent edits can spread a mistaken or sensitive detail across notes. Privacy, deletion fidelity and resistance to corrupted inputs were not verified. COI: Authors list Rutgers University, an independent researcher and AIOS Foundation; no curator connection identified.
 
 Sources inspected:
 
@@ -273,7 +309,7 @@ Venue / version: EMNLP 2026. Published paper; selected sections and tables check
 
 Retention: After execution the system stores summarized trajectories, distills reusable skills, and adapts planner parameters during inference.
 
-Reproduction: not-run. Safety: No independent safety assessment.. COI: Author disclosures not independently assessed..
+Reproduction: not-run. Safety: No independent safety assessment. COI: Author disclosures not independently assessed.
 
 Sources inspected:
 
@@ -330,7 +366,7 @@ Venue / version: AAAI 2024. AAAI 38(17):19632–19642, paper 29936; arXiv:2308.1
 
 Retention: The extractor adds, edits and votes on insights, removing those with no remaining support. Within-domain inference also retrieves task-similar examples; transfer adapts insights without source trajectory retrieval.
 
-Reproduction: not-run. Safety: Trajectories and extracted rules may preserve sensitive or misleading content. No independent privacy or poisoning assessment.. COI: Authors list Tsinghua University. A separate conflict assessment was not performed..
+Reproduction: not-run. Safety: Trajectories and extracted rules may preserve sensitive or misleading content. No independent privacy or poisoning assessment. COI: Authors list Tsinghua University. A separate conflict assessment was not performed.
 
 Sources inspected:
 
@@ -362,7 +398,7 @@ Venue / version: NeurIPS 2024. Advances in Neural Information Processing Systems
 
 Retention: The model edits trajectories and annotations, retries within a feedback limit and stores successful examples. It retrieves examples using instruction, textual state and visual similarity.
 
-Reproduction: not-run. Safety: Use isolated benchmark sites, remove personal data from stored screenshots and review generated actions before execution.. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review..
+Reproduction: not-run. Safety: Use isolated benchmark sites, remove personal data from stored screenshots and review generated actions before execution. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review.
 
 Sources inspected:
 
@@ -423,7 +459,7 @@ Venue / version: NeurIPS 2025. Advances in Neural Information Processing Systems
 
 Retention: The agent recalls similar failures, summarizes prior interactions and reuses routines. In the post-collaboration protocol it acts alone with beliefs retained from earlier exchanges.
 
-Reproduction: not-run. Safety: Keep Minecraft code in a restricted game environment and treat remembered peer messages as untrusted data.. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review..
+Reproduction: not-run. Safety: Keep Minecraft code in a restricted game environment and treat remembered peer messages as untrusted data. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review.
 
 Sources inspected:
 
@@ -454,7 +490,7 @@ Venue / version: NeurIPS 2023 (Main Conference Track). Advances in Neural Inform
 
 Retention: After reflection, the environment resets but the last three reflections condition the next ALFWorld attempt.
 
-Reproduction: not-run. Safety: Agent-generated tests and critiques are not independent assurance; isolate executable coding tasks. Safety was not independently tested.. COI: not-assessed.
+Reproduction: not-run. Safety: Agent-generated tests and critiques are not independent assurance; isolate executable coding tasks. Safety was not independently tested. COI: not-assessed.
 
 Sources inspected:
 
@@ -515,7 +551,7 @@ Venue / version: EMNLP 2025 (Industry Track). ACL Anthology proceedings, pp. 162
 
 Retention: The system compares feedback with prior items and updates their validity. Later decisions retrieve items by status, recency and relevance.
 
-Reproduction: not-run. Safety: Identifying data and consequential screening errors require privacy controls and human oversight. This extraction does not assess deployment suitability.. COI: not-assessed.
+Reproduction: not-run. Safety: Identifying data and consequential screening errors require privacy controls and human oversight. This extraction does not assess deployment suitability. COI: not-assessed.
 
 Sources inspected:
 
@@ -597,7 +633,7 @@ Venue / version: RSS 2024. Robotics: Science and Systems XX, paper 034
 
 Retention: InterPreT revises predicate functions, relearns operators from accumulated transitions and compiles the resulting domain into PDDL for later planning.
 
-Reproduction: not-run. Safety: Inspect generated predicate code in a sandbox and separately validate sensing, planning and motion constraints before any hardware use.. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review..
+Reproduction: not-run. Safety: Inspect generated predicate code in a sandbox and separately validate sensing, planning and motion constraints before any hardware use. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review.
 
 Sources inspected:
 
@@ -629,7 +665,7 @@ Venue / version: COLING 2020. ACL Anthology 2020.coling-main.490, pp. 5591–560
 
 Retention: Approved triples are linked to entities and added immediately. Batches of approvals produce new positive and negative examples for continued training.
 
-Reproduction: not-run. Safety: Approvals can propagate incorrect entities into both the KB and later training. A text match need not identify the right entity.. COI: Guo Kunpeng and Dennis Diefenbach list The QA Company SAS among their affiliations (p. 5591); other interests not assessed..
+Reproduction: not-run. Safety: Approvals can propagate incorrect entities into both the KB and later training. A text match need not identify the right entity. COI: Guo Kunpeng and Dennis Diefenbach list The QA Company SAS among their affiliations (p. 5591); other interests not assessed.
 
 Sources inspected:
 
@@ -661,7 +697,7 @@ Venue / version: NAACL-HLT 2015. ACL Anthology N15-1086, pp. 851–861.
 
 Retention: Each elicitation dialogue starts empty. After alignment and adjacency pruning, the evaluation pools learned relations across dialogues and removes singleton utterance links for reuse in QA.
 
-Reproduction: not-run. Safety: Repeated suggestions from users need not be true. Recurrence is a noise filter, not independent fact verification.. COI: not-assessed.
+Reproduction: not-run. Safety: Repeated suggestions from users need not be true. Recurrence is a noise filter, not independent fact verification. COI: not-assessed.
 
 Sources inspected:
 
@@ -693,7 +729,7 @@ Venue / version: ICLR 2024. Twelfth International Conference on Learning Represe
 
 Retention: The prover and evolver populate a shared library with verified statements and variants. Later attempts can retrieve them; retrieval itself is not evidence of cross-problem use.
 
-Reproduction: not-run. Safety: Isolate generated proof scripts, pin the proof environment and restrict file access and resource usage.. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review..
+Reproduction: not-run. Safety: Isolate generated proof scripts, pin the proof environment and restrict file access and resource usage. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review.
 
 Sources inspected:
 
@@ -726,7 +762,7 @@ Venue / version: Findings of EMNLP 2026. ACL Anthology 2026.findings-emnlp.1819,
 
 Retention: The system indexes new error types and associated strategies after verification. Writes occur between repair rounds, so later retrieval can use the revised graph.
 
-Reproduction: not-run. Safety: Generated programs require isolated execution. Passing a benchmark test suite does not establish that a retained repair is safe or generally correct.. COI: not-assessed.
+Reproduction: not-run. Safety: Generated programs require isolated execution. Passing a benchmark test suite does not establish that a retained repair is safe or generally correct. COI: not-assessed.
 
 Sources inspected:
 
@@ -758,7 +794,7 @@ Venue / version: ICML 2025. PMLR 267:63897–63911; ICML conference paper via Op
 
 Retention: The LM abstracts task-specific values into reusable steps and appends the induced workflows to the library available to subsequent instructions.
 
-Reproduction: not-run. Safety: Workflow carryover can propagate incorrect web actions or sensitive inputs. Use isolated test sites; no browser actions were run.. COI: No curator connection identified; independent conflict review not performed..
+Reproduction: not-run. Safety: Workflow carryover can propagate incorrect web actions or sensitive inputs. Use isolated test sites; no browser actions were run. COI: No curator connection identified; independent conflict review not performed.
 
 Sources inspected:
 
@@ -790,7 +826,7 @@ Venue / version: Nature Machine Intelligence 8, 1912–1926. Published paper; se
 
 Retention: Self-Mem writes successful solutions across repetitions. Trans-Mem lets a different model use the existing store read-only.
 
-Reproduction: not-run. Safety: Read-only bibliographic assessment. Stored code is not trusted for execution.. COI: Author disclosures not independently assessed..
+Reproduction: not-run. Safety: Read-only bibliographic assessment. Stored code is not trusted for execution. COI: Author disclosures not independently assessed.
 
 Sources inspected:
 
@@ -845,7 +881,7 @@ Venue / version: EMNLP 2026. EMNLP main proceedings, pp. 10390–10415, Antholog
 
 Retention: The writer can add, modify or remove a rule. The system selects the best net-positive edit with no increase in regressions on the probe, or keeps the library unchanged. Validation selects a checkpoint.
 
-Reproduction: not-run. Safety: Confine actions to benchmark environments. Matching a simulated record state does not establish clinical safety or improved patient outcomes.. COI: TUM and Microsoft Healthcare & Life Sciences affiliations; the paper acknowledges Bayern Innovativ funding. No curator connection identified..
+Reproduction: not-run. Safety: Confine actions to benchmark environments. Matching a simulated record state does not establish clinical safety or improved patient outcomes. COI: TUM and Microsoft Healthcare & Life Sciences affiliations; the paper acknowledges Bayern Innovativ funding. No curator connection identified.
 
 Sources inspected:
 
@@ -877,7 +913,7 @@ Venue / version: ICML 2026. PMLR 306:148325–148368, ye26g; arXiv:2601.21557 is
 
 Retention: Offline, a meta-agent recombines prior skills using a history of skills, contexts and scores. The base agent builds a candidate context; the better of candidate and incumbent survives. Online, only context accumulates.
 
-Reproduction: not-run. Safety: The paper describes role-scoped file access. Generated code and shell actions still require isolation; permissions were not independently tested.. COI: The authors declare no financial conflicts related to this work (p. 2)..
+Reproduction: not-run. Safety: The paper describes role-scoped file access. Generated code and shell actions still require isolation; permissions were not independently tested. COI: The authors declare no financial conflicts related to this work (p. 2).
 
 Sources inspected:
 
@@ -918,6 +954,40 @@ Limitations / next extraction:
 - The release omits regression fixtures and raw benchmark data. SearchQA data redistribution terms are unclear, and its retained examples are not zero-shot; exact reproduction remains unverified.
 - MIT source terms and SkillOpt attribution were inspected; they do not grant blanket rights to external datasets. No source code or dataset is redistributed here.
 
+## SkillOS
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: SkillOS: Learning Skill Curation for Self-Evolving Agents (2026).
+
+Venue / version: NeurIPS 2026 (conference program). NeurIPS 2026 program, poster 151446; author byline and experimental details from arXiv:2605.06614v1 (7 May 2026). Not a December-first preprint. Final proceedings text and publication date unverified.
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Qwen3-8B curator and frozen Qwen3-8B executor in the quoted comparison. Additional executor tests include Qwen3-32B and Gemini. |
+| Tasks and exposure | ALFWorld training and test splits, with 140 evaluation tasks in six categories. Other evaluations include WebShop and single-turn reasoning. |
+| Control | No memory, ReasoningBank, MemP, alternative curators and reward or grouping ablations. |
+| Update budget | ALFWorld: 60 training steps with task groups of ten, eight GRPO samples, top-five retrieval and a 30-turn executor limit. |
+| Outcome | Task success rate and steps for ALFWorld; downstream task success in training excludes the first task in each group. |
+| Uncertainty | Section 4 reports mean and SD across three runs. Table 1: SkillOS 61.2 ± 4.6% and the base curator 53.1 ± 2.5%. |
+| Transfer and forgetting | Changing executors tests curator portability. Group resets prevent treating these results as evidence of indefinite skill retention or no forgetting. |
+
+Retention: Each training group begins with an empty repository. Edits to skill entries persist for later tasks in the group; the trained curator persists across groups.
+
+Reproduction: not-run. Safety: Stored instructions can propagate undesirable actions. Simulated task success does not establish that the edits are safe to reuse on live services. COI: not-assessed.
+
+Sources inspected:
+
+- [Author manuscript record, byline and submission history](https://arxiv.org/abs/2605.06614)
+- [Figure 2 and Algorithm 1; Section 4, Tables 1 and 3; Appendix Table 4. Compare the GRPO objective with the KL coefficient in Table 4.](https://arxiv.org/html/2605.06614v1)
+- [NeurIPS 2026 official program: SkillOS (poster 151446). This verifies conference inclusion, not a final proceedings pagination.](https://neurips.cc/virtual/2026/poster/151446)
+- [Main conference dates in December 2026. Event dates do not establish the date of first online publication.](https://neurips.cc/Conferences/2026/Dates)
+
+Limitations / next extraction:
+
+- The grouped training stream deliberately increases opportunities for skill reuse. It is not evidence of the same gains on an arbitrary stream.
+- The training text says the KL term is discarded, but Appendix Table 4 lists a coefficient of 0.001. Resolve the active setting against the implementation before replication.
+
 ## Voyager
 
 Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
@@ -938,11 +1008,11 @@ Venue / version: Transactions on Machine Learning Research. March 2024 TMLR, Ope
 
 Retention: Self-verified programs are indexed by their descriptions and retrieved for composition. The transfer test keeps the library but clears inventory and resets the world.
 
-Reproduction: not-run. Safety: Generated JavaScript requires isolation. Self-verification is not an independent safety check; sandbox effectiveness was not assessed.. COI: not-assessed.
+Reproduction: not-run. Safety: Generated JavaScript requires isolation. Self-verification is not an independent safety check; sandbox effectiveness was not assessed. COI: not-assessed.
 
 Sources inspected:
 
-- [TMLR published PDF: indexed pp. 1 and 9, author line, forum ID, Figure 1 and Tables 1–2; direct OpenReview access challenged](https://openreview.net/forum?id=ehfRiF0R3a)
+- [TMLR forum record. Indexed published PDF 625b7da181479e7642abce270739da66290f0fa3, pp. 1 and 9, author line, forum ID, Figure 1 and Tables 1–2; direct PDF access restricted.](https://openreview.net/forum?id=ehfRiF0R3a)
 - [arXiv v2, Sections 2.1–2.3 and 3.1–3.3, Tables 1–2; curriculum, execution, transfer and ablations](https://arxiv.org/html/2305.16291v2)
 - [Abstract and submission metadata, v2](https://arxiv.org/abs/2305.16291v2)
 
@@ -972,7 +1042,7 @@ Venue / version: ICML 2026. PMLR 306:53078–53104 for publication identity; arX
 
 Retention: The agent consolidates traces and reusable skills. Context-specific pruning of a retrieved copy is separate from writing the persistent pool.
 
-Reproduction: not-run. Safety: No independent safety assessment.. COI: Author disclosures not independently assessed..
+Reproduction: not-run. Safety: No independent safety assessment. COI: Author disclosures not independently assessed.
 
 Sources inspected:
 
@@ -1004,7 +1074,7 @@ Venue / version: ACL 2026 (System Demonstrations). ACL Anthology proceedings, Vo
 
 Retention: Successful solutions move from the workspace into a reusable library, available for refinement and export on later tasks.
 
-Reproduction: not-run. Safety: Generated Python, browser automation and exported subagents require isolation and restricted permissions. Sandbox effectiveness was not assessed.. COI: not-assessed.
+Reproduction: not-run. Safety: Generated Python, browser automation and exported subagents require isolation and restricted permissions. Sandbox effectiveness was not assessed. COI: not-assessed.
 
 Sources inspected:
 
@@ -1036,7 +1106,7 @@ Venue / version: ICLR 2024. Twelfth International Conference on Learning Represe
 
 Retention: The constructor turns constants into arguments and keeps validated functions. A separate retriever uses problem text, function names and documentation to select tools for later queries.
 
-Reproduction: not-run. Safety: Review dependencies and sandbox both tool construction and invocation; correct answers do not exclude file access or other side effects.. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review..
+Reproduction: not-run. Safety: Review dependencies and sandbox both tool construction and invocation; correct answers do not exclude file access or other side effects. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review.
 
 Sources inspected:
 
@@ -1069,7 +1139,7 @@ Venue / version: COLM 2025. COLM conference paper, OpenReview lv0cJ2pWVd
 
 Retention: Generated functions remain available to subsequent episodes through a retrieval action. The main GAIA experiment populates the library on validation and freezes additions during test.
 
-Reproduction: not-run. Safety: Generated Python actions can persist without a quality gate. Require isolated execution and review before reuse; no tools were executed.. COI: University of Maryland and Adobe Research affiliations; no curator connection identified..
+Reproduction: not-run. Safety: Generated Python actions can persist without a quality gate. Require isolated execution and review before reuse; no tools were executed. COI: University of Maryland and Adobe Research affiliations; no curator connection identified.
 
 Sources inspected:
 
@@ -1101,7 +1171,7 @@ Venue / version: ACL 2026. ACL long paper, pp. 1934–1961, Anthology 2026.acl-l
 
 Retention: The manager composes, edits and merges functions. The graph retains used tools and dependencies, including children of retained nodes. Closed-ended tests retrieve from a frozen graph.
 
-Reproduction: not-run. Safety: The authors describe isolated execution but leave tool safety open. Run generated tools in isolation; no execution performed.. COI: The paper lists academic affiliations, Microsoft Research Asia and Ricoh Software Research Center; no curator connection identified..
+Reproduction: not-run. Safety: The authors describe isolated execution but leave tool safety open. Run generated tools in isolation; no execution performed. COI: The paper lists academic affiliations, Microsoft Research Asia and Ricoh Software Research Center; no curator connection identified.
 
 Sources inspected:
 
@@ -1133,7 +1203,7 @@ Venue / version: ICLR 2024. Twelfth International Conference on Learning Represe
 
 Retention: The maker wraps accepted code and usage examples for later queries. The dispatcher can request another tool when the cache lacks one.
 
-Reproduction: not-run. Safety: Run generated functions and tests without network access or ambient credentials, with resource limits.. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review..
+Reproduction: not-run. Safety: Run generated functions and tests without network access or ambient credentials, with resource limits. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review.
 
 Sources inspected:
 
@@ -1166,7 +1236,7 @@ Venue / version: COLM 2024. First Conference on Language Modeling; published con
 
 Retention: The highest-scoring candidate replaces the action set and instructions for later trials. The agent keeps them when moving to test instances of the same type.
 
-Reproduction: not-run. Safety: Restrict generated functions to a sandbox and approved simulation primitives; successful execution alone does not certify a safe physical action.. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review..
+Reproduction: not-run. Safety: Restrict generated functions to a sandbox and approved simulation primitives; successful execution alone does not certify a safe physical action. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review.
 
 Sources inspected:
 
@@ -1197,7 +1267,7 @@ Venue / version: EMNLP 2026 Industry Track. Industry Track, pp. 2608–2624, Ant
 
 Retention: Keep the highest training-pass candidate. Later flagged versions can be regenerated, checked on held-out cases and manually reviewed before promotion. Runtime failures can fall back to code generation.
 
-Reproduction: not-run. Safety: Version promotion includes human review. Isolate generated tools and protect operational traces. No system or alarm data were accessed.. COI: Amazon Fulfillment Technologies & Robotics authors evaluate their own deployment. This is not independent validation; no curator connection identified..
+Reproduction: not-run. Safety: Version promotion includes human review. Isolate generated tools and protect operational traces. No system or alarm data were accessed. COI: Amazon Fulfillment Technologies & Robotics authors evaluate their own deployment. This is not independent validation; no curator connection identified.
 
 Sources inspected:
 
@@ -1229,7 +1299,7 @@ Venue / version: ICLR 2025. ICLR 2025 proceedings PDF; preprint 2408.08435 first
 
 Retention: Designs and metrics enter the archive and condition new proposals. Inclusion in the archive is not evidence that every design improved.
 
-Reproduction: not-run. Safety: Generated agent code requires isolation. The extraction does not verify containment or the safety of arbitrary self-modification.. COI: not-assessed.
+Reproduction: not-run. Safety: Generated agent code requires isolation. The extraction does not verify containment or the safety of arbitrary self-modification. COI: not-assessed.
 
 Sources inspected:
 
@@ -1262,7 +1332,7 @@ Venue / version: ICLR 2025. Published paper; selected sections and tables checke
 
 Retention: Tree search revisits workflows using accumulated scores. The chosen program can run on later inputs without a new search.
 
-Reproduction: not-run. Safety: Generated programs require isolation; no code executed.. COI: Author disclosures not independently assessed..
+Reproduction: not-run. Safety: Generated programs require isolation; no code executed. COI: Author disclosures not independently assessed.
 
 Sources inspected:
 
@@ -1293,7 +1363,7 @@ Venue / version: ICLR 2025. Published paper; selected sections and tables checke
 
 Retention: The search reuses modules from pools and keeps agent designs for later execution. A memory policy is not itself a collection of retained episodes.
 
-Reproduction: not-run. Safety: Review generated modules before execution; no code run.. COI: Author disclosures not independently assessed..
+Reproduction: not-run. Safety: Review generated modules before execution; no code run. COI: Author disclosures not independently assessed.
 
 Sources inspected:
 
@@ -1324,7 +1394,7 @@ Venue / version: ICLR 2026. ICLR 2026 conference paper aa5f5e6eb6f613ec412f1d948
 
 Retention: Compiling descendants that can still edit code enter the archive, even without an immediate score gain. The outer archive and parent-selection rules stay fixed.
 
-Reproduction: not-run. Safety: The authors report isolated execution, resource limits and oversight. Do not deploy self-edits unsandboxed; containment and scorer integrity were not independently tested.. COI: Affiliations include Sakana AI. Authors declare no financial interest in the evaluated products and no sponsor control of the research (p. 11)..
+Reproduction: not-run. Safety: The authors report isolated execution, resource limits and oversight. Do not deploy self-edits unsandboxed; containment and scorer integrity were not independently tested. COI: Affiliations include Sakana AI. Authors declare no financial interest in the evaluated products and no sponsor control of the research (p. 11).
 
 Sources inspected:
 
@@ -1356,7 +1426,7 @@ Venue / version: ICML 2024. PMLR 235:62743–62767, zhuge24a; arXiv:2402.16823 o
 
 Retention: REINFORCE updates edge probabilities between batches. The final distribution generates new graphs for evaluation without changing model weights.
 
-Reproduction: not-run. Safety: Graph edges route generated content between agents. HumanEval separately runs generated programs; isolate execution and withhold credentials.. COI: The paper acknowledges SDAIA-KAUST, ERC and Swiss National Science Foundation support (pp. 9–10). Conflicts were not independently assessed..
+Reproduction: not-run. Safety: Graph edges route generated content between agents. HumanEval separately runs generated programs; isolate execution and withhold credentials. COI: The paper acknowledges SDAIA-KAUST, ERC and Swiss National Science Foundation support (pp. 9–10). Conflicts were not independently assessed.
 
 Sources inspected:
 
@@ -1388,7 +1458,7 @@ Venue / version: COLM 2026. COLM 2026 proceedings PDF; preprint 2511.16043v1 (20
 
 Retention: The curriculum agent generates tasks near the current executor’s capacity. Filtered tasks train the executor with ambiguity-aware policy optimization, changing subsequent curriculum feedback.
 
-Reproduction: not-run. Safety: The paper reports a sandboxed interpreter. Isolation was not tested; rewarding tool use and noisy consensus can introduce incentives unrelated to correctness.. COI: not-assessed.
+Reproduction: not-run. Safety: The paper reports a sandboxed interpreter. Isolation was not tested; rewarding tool use and noisy consensus can introduce incentives unrelated to correctness. COI: not-assessed.
 
 Sources inspected:
 
@@ -1422,12 +1492,12 @@ Venue / version: COLM 2026. COLM 2026 conference paper 87b321515dc33137ffcc5d165
 
 Retention: Each parent reflects on the group traces and edits its own framework. Descendants that compile and retain basic coding functionality enter the shared archive for later selection.
 
-Reproduction: not-run. Safety: The authors report sandboxed experiments (p. 10). Shared traces can propagate unsafe changes; isolation and rollback were not independently verified.. COI: The PDF lists the University of California, Santa Barbara. A separate conflict assessment was not performed..
+Reproduction: not-run. Safety: The authors report sandboxed experiments (p. 10). Shared traces can propagate unsafe changes; isolation and rollback were not independently verified. COI: The PDF lists the University of California, Santa Barbara. A separate conflict assessment was not performed.
 
 Sources inspected:
 
 - [Published record and version identity](https://proceedings.colm.cc/paper_files/paper/2026/hash/87b321515dc33137ffcc5d1654b7d182-Abstract-Conference.html)
-- [PDF pp. 1, 4–10, 14: Sections 3–5, Figures 3 and 5, Tables 1–2, ethics and Appendix A.1.](https://proceedings.colm.cc/paper_files/paper/2026/file/87b321515dc33137ffcc5d1654b7d182-Paper-Conference.pdf)
+- [PDF pp. 1, 4–10, 14, 24: Sections 3–5, Figures 3 and 5, Tables 1–2, ethics and Appendix A.1; Table 3 for tool edits and snippet_extract.](https://proceedings.colm.cc/paper_files/paper/2026/file/87b321515dc33137ffcc5d1654b7d182-Paper-Conference.pdf)
 
 Limitations / next extraction:
 
@@ -1444,7 +1514,7 @@ Venue / version: arXiv preprint. 2610.30790v2, revised 2026-12-03; official code
 
 Retention: Accept revised guidance only if validation improves; otherwise retain the previous guidance. Training uses GRPO and gated contrastive distillation; the updated policy supplies subsequent experience. The final model keeps the latest guidance that passes its validation gate, or uses none.
 
-Reproduction: not-run. Safety: Code and spreadsheet evaluators execute generated outputs. The official release documents isolated benchmark execution; no independent containment, poisoning or rollback test was run.. COI: The paper discloses that the work was done during an Amazon internship and lists an Amazon affiliation. No curator connection identified..
+Reproduction: not-run. Safety: Code and spreadsheet evaluators execute generated outputs. The official release documents isolated benchmark execution; no independent containment, poisoning or rollback test was run. COI: The paper discloses that the work was done during an Amazon internship and lists an Amazon affiliation. No curator connection identified.
 
 Sources inspected:
 
@@ -1511,7 +1581,7 @@ Venue / version: ICLR 2025. ICLR conference proceedings, c66e1fcc9691aae70625063
 
 Retention: Each phase mixes new interactions with successful replay selected by perplexity. Updated policies change the failures used to generate later tasks.
 
-Reproduction: not-run. Safety: The reward model is imperfect (Table 3). Website-task success does not authorize live transactions or establish safe browsing.. COI: not-assessed.
+Reproduction: not-run. Safety: The reward model is imperfect (Table 3). Website-task success does not authorize live transactions or establish safe browsing. COI: not-assessed.
 
 Sources inspected:
 
@@ -1545,6 +1615,36 @@ Limitations / next extraction:
 - One backbone and selected 100–200-task streams do not establish broad continual-learning performance. Eight evaluation rollouts are not independent evolution runs or stream-order replications.
 - Plasticity is block-end advantage over the seed, not gain since block entry. Disjoint task hold-outs do not establish absence of pretraining contamination or equal total update cost.
 - No first-party study implementation was verified in the inspected sources and targeted search; release parity and reproduction remain untested. Paper license: CC BY 4.0. Only links and source notes are indexed.
+
+## Do Self-Evolving Agents Forget?
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: Do Self-Evolving Agents Forget? Capability Degradation and Preservation in Lifelong LLM Agent Adaptation (2026).
+
+Venue / version: arXiv preprint. 2605.09315v1; workflow contrast only.
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | GPT-5.1 as optimizer in the selected rows, not necessarily the acting model. |
+| Tasks and exposure | τ²-Bench Airline, Retail and Telecom. Simple seed tasks followed by complex-task evolution and retesting. |
+| Control | Vanilla EvoAgentX, same starting workflow without anchors. |
+| Update budget | Authors describe a common mutation budget and feedback loop; prompt cost can still differ. |
+| Outcome | Average performance by difficulty, not a per-instance regression probability. |
+| Uncertainty | Table 1 provides point estimates; the domains differ in effect size. |
+| Transfer and forgetting | Tests retention of a familiar task distribution after one shift. |
+
+Retention: Both branches start from a common simple-task workflow and carry rewrites through the harder tasks. Final evaluation revisits both difficulty levels.
+
+Reproduction: not-run. Safety: No independent safety assessment. COI: Author disclosures not independently assessed.
+
+Sources inspected:
+
+- [Section 4.1, Table 1 and Figure 2 (workflow branches); Appendix I, limitations.](https://arxiv.org/html/2605.09315v1)
+
+Limitations / next extraction:
+
+- No proof of resilience to repeated shifts or arbitrary tasks. Do not pool across the four different interventions.
 
 ## EmbodiedCLBench
 
@@ -1594,6 +1694,73 @@ Limitations / next extraction:
 - The construction adds capabilities without removal or modification. Keyword-derived skill annotations are heuristic, not guaranteed necessary or sufficient.
 - A paper and project page do not establish a complete executable release; artifact availability remains to be audited.
 
+## EvoMemBench
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: EvoMemBench: Benchmarking Agent Memory from a Self-Evolving Perspective (2026).
+
+Venue / version: NeurIPS 2026 (conference program). NeurIPS 2026 program, poster 139805; results from arXiv:2605.18421v3 (30 October 2026) and official slides. Earlier work, not a December-first preprint. Proceedings publication date unverified.
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | DeepSeek-V3.2 for all memory-augmented methods and for the cited memory-free comparator. |
+| Tasks and exposure | CrossEp-Know: 884 sequential examples in 120 CL-Bench shared contexts, grouped into difficulty tertiles. Other tests include tools, web search and ALFWorld. |
+| Control | Direct long-context access versus retrieval, general memory, procedural memory and adaptive methods. |
+| Update budget | InEp-Exec uses 16K, 32K, 64K and 128K context budgets. Default retrieval depth: ten for knowledge, three for execution. |
+| Outcome | Knowledge accuracy, execution success, method ranks and token or step costs. |
+| Uncertainty | Table 5 reports point estimates without confidence intervals. Episodes within a shared context are dependent. |
+| Transfer and forgetting | The frozen-transfer test isolates use of source memory in new environments. It is not a backward retest after learning the target. |
+
+Retention: The in-episode condition clears memory after each task. Cross-episode tests retain it across tasks sharing a context or environment and reset it between groups. Cross-environment tests freeze source memory.
+
+Reproduction: not-run. Safety: Cross-episode retention raises access and leakage questions. Resets between benchmark groups do not certify isolation in a shared deployment. COI: not-assessed.
+
+Sources inspected:
+
+- [Author manuscript record, byline and submission history](https://arxiv.org/abs/2605.18421)
+- [Sections 5.1–5.2, Tables 4–6 and Figures 3–4; CrossEp-Know construction for difficulty stratification.](https://arxiv.org/html/2605.18421v3)
+- [NeurIPS 2026 official program: EvoMemBench (poster 139805). This verifies conference inclusion, not a final proceedings pagination.](https://neurips.cc/virtual/2026/poster/139805)
+- [Slides 1, 5, 8 and 9: authors, memory lifecycle, knowledge and execution results. Slide 8 corresponds to Table 5 of arXiv v3.](https://neurips.cc/media/neurips-2026/Slides/139805.pdf)
+- [Main conference dates in December 2026. Event dates do not establish the date of first online publication.](https://neurips.cc/Conferences/2026/Dates)
+
+Limitations / next extraction:
+
+- Difficulty is defined using the same DeepSeek baseline used in the comparison. Its floor on the hard subset is not independent evidence that memory helps every weak model.
+- Best-method results select different systems by split. They do not measure the benefit of one fixed memory policy.
+
+## FDABench2
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents (2026).
+
+Venue / version: arXiv preprint. arXiv:2612.16865v1, submitted 10 December 2026. No archival publication confirmed.
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | GPT-5.6-Sol in the cited experiments, with the Codex harness for the delay test. |
+| Tasks and exposure | 15 data spaces, 84 workloads, 742 queries overall. The delay probe uses 21 understanding and seven change tests on Lite. |
+| Control | No experience, unrelated versus relevant experience, and oracle knowledge. Change conditions compare unchanged experience, logs, structured updates and an oracle. |
+| Update budget | Zero, five, 15 or 30 unrelated query sessions between source and target. Structured notes are rewritten after each query. |
+| Outcome | Accuracy, recurrence of obsolete knowledge, correctness on the pre-change query, joint success, tool calls and cost. |
+| Uncertainty | Appendix A.8 gives seed 1 for the delay probe. Table 20's discussion specifies three-seed averages for the B0–B3 change comparisons in Table 4. |
+| Transfer and forgetting | Measures interference with stored information and old-rule retention after change, not weight-level catastrophic forgetting. |
+
+Retention: The agent carries source-query state into later sessions without changing model weights. After a rule change it must also answer one earlier query under the old conditions.
+
+Reproduction: not-run. Safety: Retaining logs can expose private records or propagate stale policies. These experiments do not establish safe retention of live enterprise data. COI: not-assessed.
+
+Sources inspected:
+
+- [Author manuscript record, byline and submission history](https://arxiv.org/abs/2612.16865)
+- [Section 2, Tables 1 and 4–5, Appendix A.8 on inserted queries and Table 20 on run counts.](https://arxiv.org/html/2612.16865v1)
+
+Limitations / next extraction:
+
+- The delayed-query test covers 28 Lite tests using a single seed. It changes the opportunities for interference and note rewriting together.
+- Rewriting notes under an 80-line cap is not capacity-matched to retaining full logs. Do not combine the Full change test and the Lite interference test into a single effect.
+
 ## MemoryArena
 
 Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
@@ -1614,7 +1781,7 @@ Venue / version: ICML 2026. ICML 2026, PMLR 306:41975–42005. Publication metad
 
 Retention: State persists between dependent subtasks, not between independent episodes. Each evaluation episode begins with empty memory.
 
-Reproduction: not-run. Safety: Persistent histories can carry sensitive user constraints between sessions. The benchmark does not certify privacy or isolation across users.. COI: not-assessed.
+Reproduction: not-run. Safety: Persistent histories can carry sensitive user constraints between sessions. The benchmark does not certify privacy or isolation across users. COI: not-assessed.
 
 Sources inspected:
 
@@ -1646,7 +1813,7 @@ Venue / version: ACL 2026 (Long Papers). ACL 2026, pp. 42240–42272.
 
 Retention: Agent memory systems carry updated state forward. The retrieval baseline accesses only preceding chunks, not the future stream.
 
-Reproduction: not-run. Safety: The benchmark tests stale information, not adversarial memory writes, privacy boundaries or safe actions under uncertainty.. COI: not-assessed.
+Reproduction: not-run. Safety: The benchmark tests stale information, not adversarial memory writes, privacy boundaries or safe actions under uncertainty. COI: not-assessed.
 
 Sources inspected:
 
@@ -1678,7 +1845,7 @@ Venue / version: EMNLP 2026. EMNLP 2026 proceedings, pp. 44392–44461.
 
 Retention: Both selectors use the same source skills in target contexts. Reranking does not add new skills to the library.
 
-Reproduction: not-run. Safety: Tests controlled web instances, not permission boundaries or the safety of live transactions.. COI: not-assessed.
+Reproduction: not-run. Safety: Tests controlled web instances, not permission boundaries or the safety of live transactions. COI: not-assessed.
 
 Sources inspected:
 
@@ -1736,7 +1903,7 @@ Venue / version: arXiv preprint. arXiv:2610.27610v1; preprint, not counted as a 
 
 Retention: Distinguishes a better final system from an improved procedure that can generate better successors under controlled starts.
 
-Reproduction: not-run. Safety: No independent safety assessment.. COI: Author disclosures not independently assessed..
+Reproduction: not-run. Safety: No independent safety assessment. COI: Author disclosures not independently assessed.
 
 Sources inspected:
 
@@ -1766,7 +1933,7 @@ Venue / version: arXiv preprint. arXiv:2607.14004v1; preprint, not counted as a 
 
 Retention: Start the second optimization from the first checkpoint and revisit old tasks alongside the new ones.
 
-Reproduction: not-run. Safety: No independent safety assessment.. COI: The authors list RELAI.ai affiliations and evaluate RELAI-VCL. Treat this as a first-party study..
+Reproduction: not-run. Safety: No independent safety assessment. COI: The authors list RELAI.ai affiliations and evaluate RELAI-VCL. Treat this as a first-party study.
 
 Sources inspected:
 
@@ -1787,7 +1954,7 @@ Venue / version: arXiv preprint. 2610.14662v1, submitted 2026-10-10; arXiv ancil
 
 Retention: DGM archives agent descendants after staged evaluation. The controlled study compares whole or localized revisions, development-set screening and successive revisions.
 
-Reproduction: not-run. Safety: Experiments edit instructions and executable helpers. Keep scoring independent of the editable agent and isolate code execution; containment was not independently assessed.. COI: Sole author Rong He discloses Claude assistance with literature, design discussion, polishing and visualization. No curator connection identified..
+Reproduction: not-run. Safety: Experiments edit instructions and executable helpers. Keep scoring independent of the editable agent and isolate code execution; containment was not independently assessed. COI: Sole author Rong He discloses Claude assistance with literature, design discussion, polishing and visualization. No curator connection identified.
 
 Sources inspected:
 
@@ -1822,7 +1989,7 @@ Venue / version: Findings of EMNLP 2026. Findings of EMNLP 2026, pp. 50387–504
 
 Retention: Methods construct state before evaluation. Memento retrieves a training case; GEPA broadcasts one prompt. The diagnostic Anchor Skill routes training-derived content by a curator-provided test label.
 
-Reproduction: not-run. Safety: Tool-using agents handle code and web tasks; the reported verification scores do not assess safe deployment.. COI: not-assessed.
+Reproduction: not-run. Safety: Tool-using agents handle code and web tasks; the reported verification scores do not assess safe deployment. COI: not-assessed.
 
 Sources inspected:
 
@@ -1854,7 +2021,7 @@ Venue / version: EACL 2026 (Long Papers). EACL 2026, pp. 3534–3568. Extraction
 
 Retention: Lemmas retrieved into subsequent proof prompts provide an opportunity for transfer. Storage, use in one proof and reuse in other solutions are different events.
 
-Reproduction: not-run. Safety: Evaluation of generated proofs and programs is not evidence that executing arbitrary learned code is safe.. COI: not-assessed.
+Reproduction: not-run. Safety: Evaluation of generated proofs and programs is not evidence that executing arbitrary learned code is safe. COI: not-assessed.
 
 Sources inspected:
 
@@ -1886,7 +2053,7 @@ Venue / version: ICML 2026. PMLR 306:162243–162268 for publication and scope; 
 
 Retention: The evaluated systems preserve experience. At read time the authors remove, reorder or replace content; this evaluation does not introduce another learned store.
 
-Reproduction: not-run. Safety: No independent safety assessment.. COI: Author disclosures not independently assessed..
+Reproduction: not-run. Safety: No independent safety assessment. COI: Author disclosures not independently assessed.
 
 Sources inspected:
 
@@ -1897,6 +2064,38 @@ Limitations / next extraction:
 
 - An intervention can change prompt length or coherence. Sensitivity is not equivalent to beneficial generalization.
 - Check the proceedings tables before treating preprint numbers as final.
+
+## When Useful Experience Fails Silently
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: When Useful Experience Fails Silently: Applicability Boundaries and Selective Adaptation of Agent Memory in Evolving Environments (2026).
+
+Venue / version: arXiv preprint. arXiv:2612.38409v1, submitted 23 December 2026. No archival publication confirmed.
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | gpt-6-luna and gpt-6-sol in the primary runs, with additional DeepSeek, Qwen and GLM tests (Table 4). |
+| Tasks and exposure | Five drift panels across RuleArena, CLBench and stateful APIs. Per RuleArena panel: disjoint extraction, diagnostic and evaluation sets; 48 changed, 36 unaffected and 36 multi-clause test cases. |
+| Control | No card, frozen card, deletion, overbroad and scoped edits; separately, automated revisions and alternative representations. |
+| Update budget | Five recovered diagnostic episodes per RuleArena panel, one card per episode, each tested on the same 120 held-out tasks. The representation experiment uses comparable, not always identical, lengths. |
+| Outcome | Per-slice pass counts, parameter adoption, paired recoveries and harms, reference reads and persisted-state checks. |
+| Uncertainty | Temperature zero and paired task counts, not independent replications across time. Five cards evaluated on the same cases do not yield 600 independent tasks. |
+| Transfer and forgetting | Tests loss of valid neighboring rules after a targeted update. Correct adoption and end-to-end success are distinct. |
+
+Retention: Each revised card is retained for unseen cases. Changed, unaffected and multi-clause cases are scored separately to detect accidental deletion of still-useful rules.
+
+Reproduction: not-run. Safety: Stateful simulations distinguish a plausible answer from a correct persisted state. They are not production incident rates. COI: not-assessed.
+
+Sources inspected:
+
+- [Author manuscript record, byline and submission history](https://arxiv.org/abs/2612.38409)
+- [Sections 3.1–3.2 and 5.1–5.2, Tables 1–3, Figure 3 and Appendix Table A2; distinguish clause adoption from task passes.](https://arxiv.org/html/2612.38409v1)
+
+Limitations / next extraction:
+
+- The Table 2 interventions are controls, not autonomous learning results. In Section 5.1 three of five automated Tax cards lose unchanged clauses; their totals range from 43 to 59 of 120.
+- A single controlled shift is not long-term deployment. Representation and action cost matter: in Table 3 the 140-token raw Tax excerpt scores 54/120 versus 52/120 for the scoped card.
 
 ## Trust-Memevo (TAME)
 
@@ -1918,7 +2117,7 @@ Venue / version: EMNLP 2026. EMNLP 2026, pp. 47800–47818. Publication verified
 
 Retention: Memory starts empty, accumulates across tasks and is frozen during each trustworthiness evaluation. No probe writes enter the next stage.
 
-Reproduction: not-run. Safety: Compliance aggregates safety, robustness, truthfulness, privacy and fairness. Benign-stream stability does not establish resistance to deliberate poisoning or successful rollback.. COI: not-assessed.
+Reproduction: not-run. Safety: Compliance aggregates safety, robustness, truthfulness, privacy and fairness. Benign-stream stability does not establish resistance to deliberate poisoning or successful rollback. COI: not-assessed.
 
 Sources inspected:
 

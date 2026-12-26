@@ -1,4 +1,336 @@
 {
+  "https://arxiv.org/abs/2605.18421": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "EvoMemBench: Benchmarking Agent Memory from a Self-Evolving Perspective",
+      "authors": [
+        "Yuyao Wang",
+        "Zhongjian Zhang",
+        "Mo Chi",
+        "Kaichi Yu",
+        "Yuhan Li",
+        "Miao Peng",
+        "Bing Tong",
+        "Chen Zhang",
+        "Yan Zhou",
+        "Jia Li"
+      ],
+      "year": 2026,
+      "venue": "NeurIPS 2026 (conference program)",
+      "version": "NeurIPS 2026 program, poster 139805; results from arXiv:2605.18421v3 (30 October 2026) and official slides. Earlier work, not a December-first preprint. Proceedings publication date unverified."
+    },
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2605.18421",
+        "locator": "Author manuscript record, byline and submission history"
+      },
+      {
+        "url": "https://arxiv.org/html/2605.18421v3",
+        "locator": "Sections 5.1–5.2, Tables 4–6 and Figures 3–4; CrossEp-Know construction for difficulty stratification."
+      },
+      {
+        "url": "https://neurips.cc/virtual/2026/poster/139805",
+        "locator": "NeurIPS 2026 official program: EvoMemBench (poster 139805). This verifies conference inclusion, not a final proceedings pagination."
+      },
+      {
+        "url": "https://neurips.cc/media/neurips-2026/Slides/139805.pdf",
+        "locator": "Slides 1, 5, 8 and 9: authors, memory lifecycle, knowledge and execution results. Slide 8 corresponds to Table 5 of arXiv v3."
+      },
+      {
+        "url": "https://neurips.cc/Conferences/2026/Dates",
+        "locator": "Main conference dates in December 2026. Event dates do not establish the date of first online publication."
+      }
+    ],
+    "artifact": "Memory for factual knowledge or action procedures, updated within or between episodes.",
+    "feedback": "Incoming observations and completed trajectories support updates. Answer correctness and task success measure downstream use; these scores need not supervise every memory write.",
+    "retention": "The in-episode condition clears memory after each task. Cross-episode tests retain it across tasks sharing a context or environment and reset it between groups. Cross-environment tests freeze source memory.",
+    "evaluation": "In Table 5 the best memory method on easy CrossEp-Know contexts reaches 50.0% versus 52.1% without memory. On hard contexts ACE reaches 13.0% versus 0.0%. Figures 3–4 show less consistent transfer on ALFWorld than on tool use.",
+    "reproducibility": "not-run",
+    "safety": "Cross-episode retention raises access and leakage questions. Resets between benchmark groups do not certify isolation in a shared deployment.",
+    "conflictOfInterest": "not-assessed",
+    "limitations": [
+      "Difficulty is defined using the same DeepSeek baseline used in the comparison. Its floor on the hard subset is not independent evidence that memory helps every weak model.",
+      "Best-method results select different systems by split. They do not measure the benefit of one fixed memory policy."
+    ],
+    "comparison": {
+      "backbone": "DeepSeek-V3.2 for all memory-augmented methods and for the cited memory-free comparator.",
+      "tasksAndSplits": "CrossEp-Know: 884 sequential examples in 120 CL-Bench shared contexts, grouped into difficulty tertiles. Other tests include tools, web search and ALFWorld.",
+      "baseline": "Direct long-context access versus retrieval, general memory, procedural memory and adaptive methods.",
+      "updateBudget": "InEp-Exec uses 16K, 32K, 64K and 128K context budgets. Default retrieval depth: ten for knowledge, three for execution.",
+      "metrics": "Knowledge accuracy, execution success, method ranks and token or step costs.",
+      "uncertainty": "Table 5 reports point estimates without confidence intervals. Episodes within a shared context are dependent.",
+      "transferAndForgetting": "The frozen-transfer test isolates use of source memory in new environments. It is not a backward retest after learning the target."
+    }
+  },
+  "https://arxiv.org/abs/2605.06614": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "SkillOS: Learning Skill Curation for Self-Evolving Agents",
+      "authors": [
+        "Siru Ouyang",
+        "Jun Yan",
+        "Yanfei Chen",
+        "Rujun Han",
+        "Zifeng Wang",
+        "Bhavana Dalvi Mishra",
+        "Rui Meng",
+        "Chun-Liang Li",
+        "Yizhu Jiao",
+        "Kaiwen Zha",
+        "Maohao Shen",
+        "Vishy Tirumalashetty",
+        "George Lee",
+        "Jiawei Han",
+        "Tomas Pfister",
+        "Chen-Yu Lee"
+      ],
+      "year": 2026,
+      "venue": "NeurIPS 2026 (conference program)",
+      "version": "NeurIPS 2026 program, poster 151446; author byline and experimental details from arXiv:2605.06614v1 (7 May 2026). Not a December-first preprint. Final proceedings text and publication date unverified."
+    },
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2605.06614",
+        "locator": "Author manuscript record, byline and submission history"
+      },
+      {
+        "url": "https://arxiv.org/html/2605.06614v1",
+        "locator": "Figure 2 and Algorithm 1; Section 4, Tables 1 and 3; Appendix Table 4. Compare the GRPO objective with the KL coefficient in Table 4."
+      },
+      {
+        "url": "https://neurips.cc/virtual/2026/poster/151446",
+        "locator": "NeurIPS 2026 official program: SkillOS (poster 151446). This verifies conference inclusion, not a final proceedings pagination."
+      },
+      {
+        "url": "https://neurips.cc/Conferences/2026/Dates",
+        "locator": "Main conference dates in December 2026. Event dates do not establish the date of first online publication."
+      }
+    ],
+    "artifact": "A mutable repository of procedural skills and a separately trained curator policy. The executor's weights are frozen.",
+    "feedback": "Later tasks in each group provide the outcome reward. The curator also receives content and compression signals and learns through GRPO. A frozen executor judges outcomes for curation.",
+    "retention": "Each training group begins with an empty repository. Edits to skill entries persist for later tasks in the group; the trained curator persists across groups.",
+    "evaluation": "Table 1 reports 61.2% ALFWorld success with SkillOS versus 53.1% with the base curator and 47.9% without memory for a frozen Qwen3-8B executor. Table 3 reports 57.3% after replacing related-task grouping with random sequences.",
+    "reproducibility": "not-run",
+    "safety": "Stored instructions can propagate undesirable actions. Simulated task success does not establish that the edits are safe to reuse on live services.",
+    "conflictOfInterest": "not-assessed",
+    "limitations": [
+      "The grouped training stream deliberately increases opportunities for skill reuse. It is not evidence of the same gains on an arbitrary stream.",
+      "The training text says the KL term is discarded, but Appendix Table 4 lists a coefficient of 0.001. Resolve the active setting against the implementation before replication."
+    ],
+    "comparison": {
+      "backbone": "Qwen3-8B curator and frozen Qwen3-8B executor in the quoted comparison. Additional executor tests include Qwen3-32B and Gemini.",
+      "tasksAndSplits": "ALFWorld training and test splits, with 140 evaluation tasks in six categories. Other evaluations include WebShop and single-turn reasoning.",
+      "baseline": "No memory, ReasoningBank, MemP, alternative curators and reward or grouping ablations.",
+      "updateBudget": "ALFWorld: 60 training steps with task groups of ten, eight GRPO samples, top-five retrieval and a 30-turn executor limit.",
+      "metrics": "Task success rate and steps for ALFWorld; downstream task success in training excludes the first task in each group.",
+      "uncertainty": "Section 4 reports mean and SD across three runs. Table 1: SkillOS 61.2 ± 4.6% and the base curator 53.1 ± 2.5%.",
+      "transferAndForgetting": "Changing executors tests curator portability. Group resets prevent treating these results as evidence of indefinite skill retention or no forgetting."
+    }
+  },
+  "https://arxiv.org/abs/2612.16865": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "From Solving Data Tasks to Learning a Data Space: Benchmarking Learning Capabilities of Data Agents",
+      "authors": [
+        "Ziting Wang",
+        "Mengying Xu",
+        "Zheng Wang",
+        "Yunyang Liu",
+        "Zuhao Yang",
+        "Yanyu Chen",
+        "Rui Lin",
+        "Xinghan Ren",
+        "Yichu Chen",
+        "Chengyi Zhang",
+        "Zhongyi Liu",
+        "Zili Wang",
+        "Keming Wu",
+        "Chuanjie Gong",
+        "Xiaoying Tan",
+        "Luning Wang",
+        "Cong Wang",
+        "Ran Bai",
+        "Zhenghai Zhang",
+        "Wei Liu",
+        "Yang Ren",
+        "Xun Xue",
+        "Gao Cong"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "version": "arXiv:2612.16865v1, submitted 10 December 2026. No archival publication confirmed."
+    },
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2612.16865",
+        "locator": "Author manuscript record, byline and submission history"
+      },
+      {
+        "url": "https://arxiv.org/html/2612.16865v1",
+        "locator": "Section 2, Tables 1 and 4–5, Appendix A.8 on inserted queries and Table 20 on run counts."
+      }
+    ],
+    "artifact": "Programs, session histories and rewritten notes that preserve procedures or domain knowledge from earlier queries.",
+    "feedback": "Answer checks, tool usage and cost measure subsequent utility. Relevant and unrelated queries from the same data space separate knowledge reuse from general exposure.",
+    "retention": "The agent carries source-query state into later sessions without changing model weights. After a rule change it must also answer one earlier query under the old conditions.",
+    "evaluation": "Table 5 reports that accuracy with rewritten notes falls from 0.74 to 0.59 after 30 intervening queries, while Mem0 goes from 0.74 to 0.76. In Table 4 the reference agent with structured memory answers 0.69 of new cases correctly versus 0.57 with old experience.",
+    "reproducibility": "not-run",
+    "safety": "Retaining logs can expose private records or propagate stale policies. These experiments do not establish safe retention of live enterprise data.",
+    "conflictOfInterest": "not-assessed",
+    "limitations": [
+      "The delayed-query test covers 28 Lite tests using a single seed. It changes the opportunities for interference and note rewriting together.",
+      "Rewriting notes under an 80-line cap is not capacity-matched to retaining full logs. Do not combine the Full change test and the Lite interference test into a single effect."
+    ],
+    "comparison": {
+      "backbone": "GPT-5.6-Sol in the cited experiments, with the Codex harness for the delay test.",
+      "tasksAndSplits": "15 data spaces, 84 workloads, 742 queries overall. The delay probe uses 21 understanding and seven change tests on Lite.",
+      "baseline": "No experience, unrelated versus relevant experience, and oracle knowledge. Change conditions compare unchanged experience, logs, structured updates and an oracle.",
+      "updateBudget": "Zero, five, 15 or 30 unrelated query sessions between source and target. Structured notes are rewritten after each query.",
+      "metrics": "Accuracy, recurrence of obsolete knowledge, correctness on the pre-change query, joint success, tool calls and cost.",
+      "uncertainty": "Appendix A.8 gives seed 1 for the delay probe. Table 20's discussion specifies three-seed averages for the B0–B3 change comparisons in Table 4.",
+      "transferAndForgetting": "Measures interference with stored information and old-rule retention after change, not weight-level catastrophic forgetting."
+    }
+  },
+  "https://arxiv.org/abs/2612.38409": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "When Useful Experience Fails Silently: Applicability Boundaries and Selective Adaptation of Agent Memory in Evolving Environments",
+      "authors": [
+        "Yunhao Liang",
+        "Li Meng",
+        "Shiwen Ni"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "version": "arXiv:2612.38409v1, submitted 23 December 2026. No archival publication confirmed."
+    },
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2612.38409",
+        "locator": "Author manuscript record, byline and submission history"
+      },
+      {
+        "url": "https://arxiv.org/html/2612.38409v1",
+        "locator": "Sections 3.1–3.2 and 5.1–5.2, Tables 1–3, Figure 3 and Appendix Table A2; distinguish clause adoption from task passes."
+      }
+    ],
+    "artifact": "Reusable memory cards containing policy clauses and tool conventions, with explicit applicability conditions in the scoped variant.",
+    "feedback": "Controlled changes expose stale answers, unnecessary lookups and incorrect final system states. Recovered diagnostic episodes supply evidence for automated rewrites.",
+    "retention": "Each revised card is retained for unseen cases. Changed, unaffected and multi-clause cases are scored separately to detect accidental deletion of still-useful rules.",
+    "evaluation": "Table 2 reports 0/48 changed Airline cases solved with a frozen card. Broad and scoped edits both solve 48/48, but the broad edit solves 0/36 unaffected cases versus 34/36 for the scoped edit. On Tax the scoped edit adopts the changed parameter in 48/48 cases yet solves only 25/48.",
+    "reproducibility": "not-run",
+    "safety": "Stateful simulations distinguish a plausible answer from a correct persisted state. They are not production incident rates.",
+    "conflictOfInterest": "not-assessed",
+    "limitations": [
+      "The Table 2 interventions are controls, not autonomous learning results. In Section 5.1 three of five automated Tax cards lose unchanged clauses; their totals range from 43 to 59 of 120.",
+      "A single controlled shift is not long-term deployment. Representation and action cost matter: in Table 3 the 140-token raw Tax excerpt scores 54/120 versus 52/120 for the scoped card."
+    ],
+    "comparison": {
+      "backbone": "gpt-6-luna and gpt-6-sol in the primary runs, with additional DeepSeek, Qwen and GLM tests (Table 4).",
+      "tasksAndSplits": "Five drift panels across RuleArena, CLBench and stateful APIs. Per RuleArena panel: disjoint extraction, diagnostic and evaluation sets; 48 changed, 36 unaffected and 36 multi-clause test cases.",
+      "baseline": "No card, frozen card, deletion, overbroad and scoped edits; separately, automated revisions and alternative representations.",
+      "updateBudget": "Five recovered diagnostic episodes per RuleArena panel, one card per episode, each tested on the same 120 held-out tasks. The representation experiment uses comparable, not always identical, lengths.",
+      "metrics": "Per-slice pass counts, parameter adoption, paired recoveries and harms, reference reads and persisted-state checks.",
+      "uncertainty": "Temperature zero and paired task counts, not independent replications across time. Five cards evaluated on the same cases do not yield 600 independent tasks.",
+      "transferAndForgetting": "Tests loss of valid neighboring rules after a targeted update. Correct adoption and end-to-end success are distinct."
+    }
+  },
+  "https://arxiv.org/abs/2612.33056": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "Choose Your Moment: Selective Evolution of LLM Agents via Latent Reasoning Dynamics",
+      "authors": [
+        "Wenhao Yuan",
+        "Chenchen Lin",
+        "Jian Chen",
+        "Jinfeng Xu",
+        "Shujie Li",
+        "Edith Cheuk-Han Ngai"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "version": "2612.33056v1, 20 December 2026. An author acceptance note is not a verified publication record."
+    },
+    "sources": [
+      {
+        "url": "https://arxiv.org/html/2612.33056v1",
+        "locator": "Experimental setup before §5.2, Table 2 (WebArena), paired rollout procedure and Appendix Table 7 (seed coverage)."
+      }
+    ],
+    "artifact": "Model parameters updated selectively from recent experience.",
+    "feedback": "Paired continuations with common future queries and seeds supervise an update-versus-wait predictor.",
+    "retention": "When triggered, distillation and replay update weights. Otherwise the agent keeps the previous parameters.",
+    "evaluation": "Authors report 26.7% WebArena success on Llama 3.1 8B versus 14.1% with periodic updates and 12.4% without adaptation (Table 2).",
+    "comparison": {
+      "backbone": "Llama 3.1 8B for the cited contrast.",
+      "tasksAndSplits": "Predictor development streams separate from online evaluation. Table 2 includes three interactive benchmarks.",
+      "baseline": "Vanilla, periodic and selective updates; separate random and early controls.",
+      "updateBudget": "Two-batch lookahead on development streams; eight optimizer steps per triggered update.",
+      "metrics": "WebArena success, not the reward used to train the gate.",
+      "uncertainty": "Table 7 covers three seeds for four other benchmarks, not this WebArena contrast.",
+      "transferAndForgetting": "A short-horizon update advantage is not evidence of indefinite retention."
+    },
+    "reproducibility": "not-run",
+    "safety": "No independent safety assessment.",
+    "conflictOfInterest": "Author disclosures not independently assessed.",
+    "limitations": [
+      "The total number of triggered updates can vary. Equal cost of predictor training and deployment is not established."
+    ]
+  },
+  "https://arxiv.org/abs/2605.09315": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-26",
+    "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+    "bibliography": {
+      "title": "Do Self-Evolving Agents Forget? Capability Degradation and Preservation in Lifelong LLM Agent Adaptation",
+      "authors": [
+        "Ye Yu",
+        "Xiaopeng Yuan",
+        "Haibo Jin",
+        "Heming Liu",
+        "Yaoning Yu",
+        "Haohan Wang"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "version": "2605.09315v1; workflow contrast only."
+    },
+    "sources": [
+      {
+        "url": "https://arxiv.org/html/2605.09315v1",
+        "locator": "Section 4.1, Table 1 and Figure 2 (workflow branches); Appendix I, limitations."
+      }
+    ],
+    "artifact": "Executable EvoAgentX workflow, including prompts and operator order. Other experiments use different carriers.",
+    "feedback": "Failed complex-task trajectories guide rewrites. The constrained branch receives behavioral anchors from the initial workflow.",
+    "retention": "Both branches start from a common simple-task workflow and carry rewrites through the harder tasks. Final evaluation revisits both difficulty levels.",
+    "evaluation": "With GPT-5.1 optimization, the authors report 52.8% vs 41.8% for constrained vs vanilla workflows on simple tasks after adaptation and 33.4% vs 23.9% on complex tasks. Complex Airline stays at 37.5% for both.",
+    "comparison": {
+      "backbone": "GPT-5.1 as optimizer in the selected rows, not necessarily the acting model.",
+      "tasksAndSplits": "τ²-Bench Airline, Retail and Telecom. Simple seed tasks followed by complex-task evolution and retesting.",
+      "baseline": "Vanilla EvoAgentX, same starting workflow without anchors.",
+      "updateBudget": "Authors describe a common mutation budget and feedback loop; prompt cost can still differ.",
+      "metrics": "Average performance by difficulty, not a per-instance regression probability.",
+      "uncertainty": "Table 1 provides point estimates; the domains differ in effect size.",
+      "transferAndForgetting": "Tests retention of a familiar task distribution after one shift."
+    },
+    "reproducibility": "not-run",
+    "safety": "No independent safety assessment.",
+    "conflictOfInterest": "Author disclosures not independently assessed.",
+    "limitations": [
+      "No proof of resilience to repeated shifts or arbitrary tasks. Do not pool across the four different interventions."
+    ]
+  },
   "https://aclanthology.org/2026.eacl-long.163/": {
     "status": "source-checked",
     "reviewedAt": "2026-12-26",
@@ -1222,7 +1554,7 @@
       },
       {
         "url": "https://proceedings.colm.cc/paper_files/paper/2026/file/87b321515dc33137ffcc5d1654b7d182-Paper-Conference.pdf",
-        "locator": "PDF pp. 1, 4–10, 14: Sections 3–5, Figures 3 and 5, Tables 1–2, ethics and Appendix A.1."
+        "locator": "PDF pp. 1, 4–10, 14, 24: Sections 3–5, Figures 3 and 5, Tables 1–2, ethics and Appendix A.1; Table 3 for tool edits and snippet_extract."
       }
     ],
     "artifact": "A population of coding-agent variants with revised workflows and tools; parents share experience across lineages.",
@@ -1454,7 +1786,7 @@
         "Xian Li",
         "Sainbayar Sukhbaatar",
         "Jing Xu",
-        "Jason Weston"
+        "Jason E Weston"
       ],
       "year": 2024,
       "venue": "ICML 2024",
@@ -2590,7 +2922,7 @@
     "sources": [
       {
         "url": "https://openreview.net/forum?id=ehfRiF0R3a",
-        "locator": "TMLR published PDF: indexed pp. 1 and 9, author line, forum ID, Figure 1 and Tables 1–2; direct OpenReview access challenged"
+        "locator": "TMLR forum record. Indexed published PDF 625b7da181479e7642abce270739da66290f0fa3, pp. 1 and 9, author line, forum ID, Figure 1 and Tables 1–2; direct PDF access restricted."
       },
       {
         "url": "https://arxiv.org/html/2305.16291v2",

@@ -20,6 +20,13 @@ All notable editorial updates are recorded here.
 - 4. Added nine evaluations and audits, including negative and model-dependent
   results. [Matched comparisons](docs/survey/ATTRIBUTION.md) separate evidence
   for use, benefit, transfer and regression after later updates.
+- 5. Compared [ten surveys](docs/survey/RELATED.md), checked the December
+  conference program and added selective-update and interference studies.
+  Corrected SkillHone and CORAL tags and exposed extraction gaps by primary
+  placement in the [generated inventory](docs/survey/catalog.md#method-coverage).
+  Across the five passes: 43 new entries, 36 existing entries with added
+  venue links, and 67 evidence records in total. No independent replication
+  or human review is implied.
 
 ## 2026-12-21
 

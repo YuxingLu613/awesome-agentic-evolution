@@ -7,6 +7,9 @@
 | [survey/README](survey/README.md) | Research questions, manuscript outline, and evidence coverage | Yes |
 | [survey/PROTOCOL](survey/PROTOCOL.md) | Search, screening, extraction, and comparison rules | Yes |
 | [survey/SEARCH](survey/SEARCH.md) | Dated searches, version checks and deferred records | Yes |
+| [survey/RELATED](survey/RELATED.md) | Prior surveys, inspected versions and overlap | Yes |
+| [survey/LINEAGES](survey/LINEAGES.md) | Cross-domain connections and transfer boundaries | Yes |
+| [survey/ATTRIBUTION](survey/ATTRIBUTION.md) | Within-study comparisons, budget controls and counterevidence | Yes |
 | [survey/reviews.json](survey/reviews.json) | Source-located evidence records and explicit limitations | Yes |
 | [survey/catalog.md](survey/catalog.md) / [catalog.json](survey/catalog.json) | Complete index and extraction-status export | No; regenerate |
 | [survey/EVIDENCE](survey/EVIDENCE.md) | Comparative view generated from recorded evidence | No; regenerate |

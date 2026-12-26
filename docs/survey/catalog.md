@@ -3,25 +3,48 @@
 Generated from [README](../../README.md) and [evidence records](reviews.json).
 Do not edit directly: run `node scripts/build-survey-catalog.mjs`.
 
-220 distinct entries. Source profiles describe linked artifacts, not
+232 distinct entries. Source profiles describe linked artifacts, not
 publication status or evidence quality. Not-extracted means no structured
 extraction is recorded here; earlier editorial checks may still exist in GitHub.
 
-| Section | Entries | Source-checked | Evidence-reviewed |
-| --- | ---: | ---: | ---: |
-| Start Here | 4 | 0 | 0 |
-| Resource Map | 163 | 43 | 0 |
-| Benchmarks and Evaluation | 46 | 14 | 0 |
-| Articles and Technical Posts | 3 | 0 | 0 |
-| Related Awesome Lists | 4 | 0 | 0 |
+The four status columns partition each row. Comparisons count cards with all seven comparison fields, including unresolved cases. They are not another status or a count of successful interventions.
+
+| Section | Entries | Not extracted | Needs review | Source-checked | Evidence-reviewed | Comparisons |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Start Here | 10 | 10 | 0 | 0 | 0 | 0 |
+| Resource Map | 165 | 116 | 4 | 45 | 0 | 39 |
+| Benchmarks and Evaluation | 50 | 32 | 0 | 18 | 0 | 13 |
+| Articles and Technical Posts | 3 | 3 | 0 | 0 | 0 | 0 |
+| Related Awesome Lists | 4 | 4 | 0 | 0 | 0 | 0 |
+| Total | 232 | 165 | 4 | 63 | 0 | 52 |
+
+## Method coverage
+
+By primary placement only, including background methods. Co-evolution is a relationship, not a seventh internal artifact.
+
+| Primary placement | Entries | Not extracted | Needs review | Source-checked | Evidence-reviewed | Comparisons |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Parameters | 15 | 9 | 1 | 5 | 0 | 5 |
+| Memory | 35 | 26 | 0 | 9 | 0 | 6 |
+| Knowledge | 12 | 4 | 0 | 8 | 0 | 6 |
+| Skills | 44 | 35 | 1 | 8 | 0 | 7 |
+| Tools | 9 | 2 | 1 | 6 | 0 | 7 |
+| Topology | 34 | 29 | 0 | 5 | 0 | 5 |
+| Co-evolution | 16 | 11 | 1 | 4 | 0 | 3 |
 
 ## Start Here
 
 | Resource | Primary category / role | Source profile | Evidence status |
 | --- | --- | --- | --- |
+| [A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve on the Path to Artificial Super Intelligence](https://arxiv.org/abs/2507.21046) | Start Here | paper-linked | not-extracted |
+| [Lifelong Learning of Large Language Model Based Agents: A Roadmap](https://ieeexplore.ieee.org/document/11328884/) | Start Here | paper-linked | not-extracted |
+| [Beyond Scaling: A Survey of Data-Efficient Learning for LLM Agents](https://ijcai.org/proceedings/2026/893) | Start Here | paper-linked | not-extracted |
+| [A Review on Test-Time Scaling for Agentic Large Language Models](https://ijcai.org/proceedings/2026/859) | Start Here | paper-linked | not-extracted |
+| [Endogenous Observations in Agent Self-Evolution: A Survey](https://aclanthology.org/2026.findings-emnlp.1196/) | Start Here | paper-linked | not-extracted |
+| [From Storage to Experience: A Survey on the Evolution of LLM Agent Memory Mechanisms](https://aclanthology.org/2026.findings-acl.2069/) | Start Here | paper-linked | not-extracted |
+| [Beyond Static Agents: A Six-Dimensional Taxonomy and Survey of Self-Evolving LLM Agents for Healthcare](https://ieeexplore.ieee.org/document/11641551/) | Start Here | paper-linked | not-extracted |
 | [Self-Improvements in Modern Agentic Systems: A Survey](https://arxiv.org/abs/2607.13104) | Start Here | paper-linked | not-extracted |
-| [A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve](https://arxiv.org/abs/2507.21046) | Start Here | paper-linked | not-extracted |
-| [A Comprehensive Survey of Self-Evolving AI Agents](https://arxiv.org/abs/2508.07407) | Start Here | paper-linked | not-extracted |
+| [A Comprehensive Survey of Self-Evolving AI Agents: A New Paradigm Bridging Foundation Models and Lifelong Agentic Systems](https://arxiv.org/abs/2508.07407) | Start Here | paper-linked | not-extracted |
 | [A Survey on Self-Evolution of Large Language Models](https://arxiv.org/abs/2404.14387) | Start Here | paper-linked | not-extracted |
 
 ## Resource Map
@@ -37,6 +60,7 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | [EvolveR](https://proceedings.mlr.press/v306/wu26bf.html) | Parameters | paper-linked | source-checked |
 | [FlowBalance](https://arxiv.org/abs/2609.03241) | Parameters | paper-linked | not-extracted |
 | [GenRubric](https://github.com/foggpoy/GenRubric) | Parameters | paper-linked | not-extracted |
+| [Latch](https://arxiv.org/abs/2612.33056) | Parameters | paper-linked | source-checked |
 | [PCPO: Population-Curated Policy Optimization](https://arxiv.org/abs/2609.38757) | Parameters | paper-linked | source-checked |
 | [RecurSE: Bounded Recursive Self-Evaluation for LLM Rubric Judges](https://arxiv.org/abs/2608.24231) | Parameters | paper-linked | not-extracted |
 | [Self-Rewarding Language Models](https://arxiv.org/abs/2401.10020) | Parameters | paper-linked | source-checked |
@@ -123,6 +147,7 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | [SkillHEX](https://arxiv.org/abs/2608.05628) | Skills | paper-linked | not-extracted |
 | [SkillHone](https://github.com/Tencent/SkillHone) | Skills | paper-linked | not-extracted |
 | [SkillOpt](https://github.com/microsoft/SkillOpt) | Skills | paper-linked | not-extracted |
+| [SkillOS](https://arxiv.org/abs/2605.06614) | Skills | paper-linked | source-checked |
 | [SkillProx](https://github.com/Steven011018/SkillProx) | Skills | paper-linked | not-extracted |
 | [SkillZip](https://arxiv.org/abs/2608.11079) | Skills | paper-linked | not-extracted |
 | [SkillZip Pro](https://arxiv.org/abs/2608.30785) | Skills | paper-linked | not-extracted |
@@ -201,10 +226,13 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | [Are Self-Evolving Agents Continual Learners?](https://arxiv.org/abs/2610.25858) | Longitudinal and adaptation evaluation | paper-linked | source-checked |
 | [ASPIRE](https://arxiv.org/abs/2608.31111) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
 | [Continual Skill Bench](https://github.com/gtynnn060110-hash/continual-skill-bench-final) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
+| [Do Self-Evolving Agents Forget?](https://arxiv.org/abs/2605.09315) | Longitudinal and adaptation evaluation | paper-linked | source-checked |
 | [EmbodiedCLBench](https://github.com/PKU-VaLuE-Lab/EmbodiedCLBench) | Longitudinal and adaptation evaluation | paper-linked | source-checked |
 | [Evo-Bench](https://github.com/RUCAIBox/Evo-Bench) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
 | [EvoHarnessBench](https://arxiv.org/abs/2609.04280) | Longitudinal and adaptation evaluation | paper-linked | source-checked |
+| [EvoMemBench](https://arxiv.org/abs/2605.18421) | Longitudinal and adaptation evaluation | paper-linked | source-checked |
 | [Experience-driven Lifelong Learning](https://arxiv.org/abs/2508.19005) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
+| [FDABench2](https://arxiv.org/abs/2612.16865) | Longitudinal and adaptation evaluation | paper-linked | source-checked |
 | [FinEvo-Bench](https://arxiv.org/abs/2608.06144) | Longitudinal and adaptation evaluation | paper-linked | not-extracted |
 | [MemoryArena](https://proceedings.mlr.press/v306/he26am.html) | Longitudinal and adaptation evaluation | paper-linked | source-checked |
 | [OAKS](https://aclanthology.org/2026.acl-long.1956/) | Longitudinal and adaptation evaluation | paper-linked | source-checked |
@@ -227,6 +255,7 @@ extraction is recorded here; earlier editorial checks may still exist in GitHub.
 | [On the Fragility of Self-Improving Agents](https://github.com/SalesforceAIResearch/self-improve-fragility) | Reliability and evaluation controls | paper-linked | not-extracted |
 | [Phantom Gains](https://arxiv.org/abs/2608.20290) | Reliability and evaluation controls | paper-linked | not-extracted |
 | [Sealed Exogenous Acceptance Loop (SEAL)](https://arxiv.org/abs/2607.24300) | Reliability and evaluation controls | paper-linked | not-extracted |
+| [When Useful Experience Fails Silently](https://arxiv.org/abs/2612.38409) | Reliability and evaluation controls | paper-linked | source-checked |
 | [Auditing Harness Tampering](https://arxiv.org/abs/2609.00069) | Safety, poisoning, and recoverability | paper-linked | not-extracted |
 | [Auditing Self-Evolution in Financial Agents](https://arxiv.org/abs/2608.17684) | Safety, poisoning, and recoverability | paper-linked | not-extracted |
 | [ECLIPSE](https://arxiv.org/abs/2608.30441) | Safety, poisoning, and recoverability | paper-linked | not-extracted |

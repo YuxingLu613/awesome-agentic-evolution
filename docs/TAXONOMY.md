@@ -68,6 +68,8 @@ the [evidence cards](survey/EVIDENCE.md) for controls and source locations.
 | Agent Workflow Memory | Skills: the reusable unit is a procedure distilled from trajectories, despite the name. | Offline demonstrations and online accumulation expose the learner to different information. |
 | DynaSaur | Tools: named functions enter a retrievable action library. | The accumulation comparison is on validation, not the test set. |
 | AFlow | Topology: the search retains executable control flow. | Search on validation tasks precedes evaluation; an execution trace is not itself a new tool. |
+| [SkillHone](https://aclanthology.org/2026.emnlp-industry.105/) | Skills plus Memory. A rejected change still alters the persistent decision history. | §2.3, Algorithm 1: the history and the accepted skill bundle have different write rules. |
+| [CORAL](https://proceedings.colm.cc/paper_files/paper/2026/hash/7d4d1ddc0a06af78f40e396f7d92d493-Abstract-Conference.html) | Co-evolution with shared Memory and Skills. | §3.3 distinguishes attempts and notes from distilled routines. Configurable scheduling alone is not evidence of learned topology. Do not infer a separate evolving API from scripts in a skill folder. |
 
 ## Decisions recorded on 2026-09-08
 

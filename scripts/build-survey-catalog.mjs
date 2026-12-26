@@ -8,7 +8,8 @@ const LINKS = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
 const PAPER_HOSTS = new Set([
   "arxiv.org", "aclanthology.org", "openreview.net", "mlanthology.org",
   "proceedings.iclr.cc", "proceedings.mlr.press", "proceedings.neurips.cc",
-  "proceedings.colm.cc", "ijcai.org", "www.ijcai.org", "www.roboticsproceedings.org"
+  "proceedings.colm.cc", "ijcai.org", "www.ijcai.org", "www.roboticsproceedings.org",
+  "ieeexplore.ieee.org"
 ]);
 const COMPARISON = {
   backbone: "Backbone", tasksAndSplits: "Tasks and exposure", baseline: "Control",
@@ -114,11 +115,19 @@ function renderInventory(catalog) {
   const { resources } = catalog;
   let result = "# Resource inventory\n\nGenerated from [README](../../README.md) and [evidence records](reviews.json).\nDo not edit directly: run `node scripts/build-survey-catalog.mjs`.\n\n";
   result += `${resources.length} distinct entries. Source profiles describe linked artifacts, not\npublication status or evidence quality. Not-extracted means no structured\nextraction is recorded here; earlier editorial checks may still exist in GitHub.\n\n`;
-  result += "| Section | Entries | Source-checked | Evidence-reviewed |\n| --- | ---: | ---: | ---: |\n";
-  for (const section of SECTIONS) {
-    const items = resources.filter(r => r.section === section);
-    result += `| ${section} | ${items.length} | ${items.filter(r => r.evidenceStatus === "source-checked").length} | ${items.filter(r => r.evidenceStatus === "evidence-reviewed").length} |\n`;
+  result += "The four status columns partition each row. Comparisons count cards with all seven comparison fields, including unresolved cases. They are not another status or a count of successful interventions.\n\n";
+  function coverage(label, groups) {
+    const statuses = ["not-extracted", "needs-review", "source-checked", "evidence-reviewed"];
+    let table = `| ${label} | Entries | Not extracted | Needs review | Source-checked | Evidence-reviewed | Comparisons |\n| --- | ---: | ---: | ---: | ---: | ---: | ---: |\n`;
+    for (const [name, items] of groups) {
+      const counts = statuses.map(status => items.filter(r => r.evidenceStatus === status).length);
+      table += `| ${name} | ${items.length} | ${counts.join(" | ")} | ${items.filter(r => r.review?.comparison).length} |\n`;
+    }
+    return table;
   }
+  result += coverage("Section", [...SECTIONS.map(s => [s, resources.filter(r => r.section === s)]), ["Total", resources]]);
+  result += "\n## Method coverage\n\nBy primary placement only, including background methods. Co-evolution is a relationship, not a seventh internal artifact.\n\n";
+  result += coverage("Primary placement", TARGETS.map(t => [t, resources.filter(r => r.primaryTarget === t)]));
   for (const section of SECTIONS) {
     result += `\n## ${section}\n\n| Resource | Primary category / role | Source profile | Evidence status |\n| --- | --- | --- | --- |\n`;
     for (const r of resources.filter(r => r.section === section)) {
@@ -129,6 +138,7 @@ function renderInventory(catalog) {
 }
 
 function renderEvidence(catalog) {
+  const sentence = text => /[.!?]$/.test(text) ? text : text + ".";
   const items = catalog.resources.filter(r => r.review);
   let result = "# Evidence matrix and source notes\n\nGenerated from [reviews.json](reviews.json). See the [protocol](PROTOCOL.md).\nSource-checked records establish only what the inspected passages say.\nThey are not full-paper audits, independent replications, or manuscript-ready comparisons.\nAll unextracted entries remain in the [complete inventory](catalog.md).\n\n";
   result += "| Work | Target | Persistent artifact | Feedback | Reported evaluation |\n| --- | --- | --- | --- | --- |\n";
@@ -145,7 +155,7 @@ function renderEvidence(catalog) {
       }
       result += "\n";
     }
-    result += `Retention: ${v.retention}\n\nReproduction: ${v.reproducibility}. Safety: ${v.safety}. COI: ${v.conflictOfInterest}.\n\nSources inspected:\n\n`;
+    result += `Retention: ${v.retention}\n\nReproduction: ${sentence(v.reproducibility)} Safety: ${sentence(v.safety)} COI: ${sentence(v.conflictOfInterest)}\n\nSources inspected:\n\n`;
     for (const s of v.sources) result += `- [${s.locator}](${s.url})\n`;
     result += "\nLimitations / next extraction:\n\n" + v.limitations.map(s => `- ${s}`).join("\n") + "\n";
   }
