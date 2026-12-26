@@ -52,7 +52,7 @@ distilled principles and learn a policy for applying them. Across seven QA
 benchmarks, keeping both produced 0.382 exact match, compared with 0.340
 without retrieval and 0.357 without reinforcement learning. The model learns
 **how to consult** a body of experience that remains separately editable.
-[Mem²Evolve](CORE.md#mem²evolve) takes this division further: an agent can call an existing tool
+[Mem²Evolve](CORE.md#memevolve) takes this division further: an agent can call an existing tool
 or use its experience to build the tool it lacks.
 
 ## A short memory for acting, a longer history for learning
