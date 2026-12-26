@@ -20,6 +20,12 @@ card. Claim a task in a focused PR and link the resulting evidence card/review.
 
 ## Priority 2 — Comparable evidence, not more links
 
+- Reconcile [WebRL](https://proceedings.iclr.cc/paper_files/paper/2025/hash/c66e1fcc9691aae706250638f36f681b-Abstract-Conference.html)
+  Table 1 and §3.3 (70B: 49.1% vs 47.3%) and
+  [DeepSearch-World](https://aclanthology.org/2026.emnlp-main.1117/)
+  §§4.1, 4.3.1 and Appendix B.3 (11 vs 15 rounds). Check the underlying
+  checkpoints; neither discrepancy is resolved by averaging.
+
 - Audit the seven expanded [seed cards](EVIDENCE.md) against the full papers.
   [AgentSquare and APEx](../TAXONOMY.md#decisions-recorded-on-2026-12-26)
   have source-based editorial decisions, not human sign-off.

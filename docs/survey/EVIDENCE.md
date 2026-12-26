@@ -7,6 +7,8 @@ All unextracted entries remain in the [complete inventory](catalog.md).
 
 | Work | Target | Persistent artifact | Feedback | Reported evaluation |
 | --- | --- | --- | --- | --- |
+| [DeepSearch-World](https://aclanthology.org/2026.emnlp-main.1117/) | Parameters | The updated Qwen search policy and a replay pool of verified trajectories persist across rounds. The offline Wikipedia corpus stays fixed. | The environment checks entity progress, supplies staged feedback on failures and filters completed trajectories before training. | The authors report 31.9% on DeepSearch-Val with staged reflection versus 24.7% without reflection. Omitting real-tool GRPO changes validation from 31.9% to 31.6% but Search-QA from 58.2% to 53.2% (Table 3). |
+| [EvolveR](https://proceedings.mlr.press/v306/wu26bf.html) | Parameters | A trained search policy and a separate bank of procedural principles. The external factual corpus is not the updated artifact. | Exact-match answer reward and formatting incentives for reasoning and search shape policy updates; past usage informs principle selection. | On Qwen2.5-3B the authors report mean exact match of 0.382 for the full agent, 0.325 with RL alone and 0.357 with principle distillation and retrieval but no RL (Table 4). On TriviaQA the full agent scores 0.584 versus 0.587 for Search-R1-base (Table 1). |
 | [PCPO: Population-Curated Policy Optimization](https://arxiv.org/abs/2609.38757) | Parameters | Model weights (Parameters) and a separately curated program-experience archive (Memory); generated programs alone do not establish an evolving skill library. | Execution validity, placement wirelength subject to overflow constraints, or kernel correctness and runtime. | Qwen3-8B; 4 placement training cases and 12 unseen cases. Four kernel tasks use online 64-rollout optimization, not held-out transfer. Comparisons include frozen models, OpenEvolve, ShinkaEvolve and GRPO; update/replay ablations are reported. |
 | [Self-Rewarding Language Models](https://arxiv.org/abs/2401.10020) | Parameters | A single language model carries both response generation and reward judgment in its weights. | The model scores its own candidate answers. A fixed Llama 2-Chat model supplies prompts; human preferences seed training and Claude 2 guides early stopping. | The authors report AlpacaEval 2.0 win rates of 9.94%, 15.38% and 20.44% for M1–M3 (Table 1). ARC-Challenge falls from 57.51 to 53.13 over the same checkpoints (Table 3). |
 | [STaR](https://arxiv.org/abs/2203.14465) | Parameters | GPT-J parameters trained on explanations generated for labeled problems. | The gold answer filters candidate rationales. For failed attempts, the model gets an answer hint and tries again. | In Table 1 the authors report 72.5% CommonsenseQA development accuracy with rationalization, 68.8% without it and 60.0% with direct-answer fine-tuning. |
@@ -14,21 +16,33 @@ All unextracted entries remain in the [complete inventory](catalog.md).
 | [APEx: Distillation of Agent Procedural Experience](https://arxiv.org/abs/2609.02253) | Memory | Instance-level trajectory memories, category-level procedures and trainable planner state. | Reward-guided distillation; skill alignment and a reward computed without ground-truth labels guide test-time learning. | The authors report 69.5 average accuracy on the four Table 3 tasks versus 67.7 without memories, 66.4 without skills, 59.4 without both and 65.3 without test-time reinforcement learning. |
 | [EvoRec](https://arxiv.org/abs/2611.01977) | Memory | Personalized repair records and a shared hierarchy of experience-derived error patterns (Memory). Fixed agent weights and execution pipeline; tree edits organize experience, not agent topology. | Clicks/conversions and execution traces; replay tests whether a feedback item enters the top 50. At most five feedback items per user daily. | Seven learning days precede next-day evaluation on 28,227 users. Table 1 reports Hit@50 of 24.48% versus 23.90% without reflection; Table 5 compares components on 5,216 memory recipients. Seven-day online results concern the complete additional recommendation channel. |
 | [ExpeL](https://github.com/LeapLabTHU/ExpeL) | Memory | A pool of experience trajectories and a mutable list of textual insights used at inference; the acting model weights stay fixed. | Success and failure on training tasks support paired trajectory comparisons and pattern extraction across successful attempts. | For HotpotQA-to-FEVER transfer, the authors report 70 ± 0.7% success with target demonstrations during adaptation, 65 ± 1.7% without them and 63 ± 0.4% for ReAct (Table 1). |
+| [In-Context Abstraction Learning (ICAL)](https://proceedings.neurips.cc/paper_files/paper/2024/hash/8ac50fd0a4eeeb1f077b17bb7c5353c3-Abstract-Conference.html) | Memory | A memory of annotated demonstrations. The stored programs remain tied to examples and are retrieved as context rather than installed as new APIs. | Human observers can reject proposed web actions and explain mistakes. For household tasks the implementation also translates simulator progress into feedback. | On previously unseen VisualWebArena episodes, the authors report 20.9% success for ICAL with GPT-4V versus 14.1% for GPT-4V with set-of-marks prompting (Table 2). The 22.7% ICAL average includes seen episodes. |
 | [MetaMem](https://github.com/OpenBMB/MetaMem) | Memory | Editable memory-use experience units. Memory is the editorial unit; no separately evolving factual corpus, callable skill library, or model weights are established. | Ground-truth-conditioned LLM judgments and reflections propose additions, modifications, and deletions; a filtering prompt reconciles edits. | LongMemEval five-fold evaluation: 350 training, 50 validation, 100 test examples per fold, seed 42. Qwen3-30B-A3B-Instruct and Llama3.1-70B-Instruct; accuracy against LightMem and other memory/retrieval baselines, plus no-evolution/reflection ablations. |
+| [MindForge](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f82cb74b5d40004cb96d1426fc12fccf-Abstract-Conference.html) | Memory | Partner histories, failed attempts and beliefs derived from communication, alongside a separate procedural store of successful code routines. | Action outcomes expose faulty plans. Peer dialogue provides corrections that can change beliefs about the world or another agent. | The authors report 58.33% wood collection success after prior collaboration versus 50% without collaboration for Mixtral-8x7B (Table 5). With Llama 3.1-70B, mixed-expertise teams reached iron tools in 2/3 runs versus 0/3 without collaboration (Table 3). |
 | [Reflexion](https://github.com/noahshinn/reflexion) | Memory | Verbal reflections in a bounded episodic buffer, with no model weight update. | Task-specific reward or feedback may come from the environment, a heuristic or a model. The ALFWorld heuristic flags loops and long trajectories. | With the heuristic, the authors report 130 of 134 ALFWorld tasks solved cumulatively over 12 trials (Section 4.1, Figure 3). Separate reasoning and programming experiments use different evaluators. |
 | [ReMe](https://aclanthology.org/2026.findings-acl.829/) | Memory | Scenario-indexed experience records; Memory is the editorial unit, not a separately evolving skill library. | Task success and LLM quality judgments; retrieval-associated success counts are not causal attribution. | Qwen3-8B/14B/32B; BFCL-V3 50/150 acquisition/evaluation tasks, AppWorld 90/168 train/test-normal. Compares no memory, A-Mem, LangMem, fixed/dynamic ReMe; Avg@4/Pass@4 with three-run mean and standard deviation. |
 | [Adaptive Reflective Interactive Agent (ARIA)](https://aclanthology.org/2025.emnlp-industry.115/) | Knowledge | A repository of timestamped knowledge items with status and provenance metadata. | Uncertainty and unresolved conflicts trigger targeted requests for case labels, explanations or clarification from human experts. CUAD instead uses an LLM oracle. | For name screening at 100 queries, the authors report GPT-4o ARIA sensitivity/specificity of 0.8333/0.7423 versus 0.8013/0.7051 for budget-matched static retrieval (Table 1). |
 | [ContDa](https://github.com/Bingo-W/ContDa) | Knowledge | A tool-description corpus with relational notes. Knowledge is an editorial classification of API documentation; callable implementations are not the updated artifact. | Tool-probe observations guide description revisions and disambiguation; optional virtual-server observations may be LLM-simulated. | The paper reports stability/adaptation comparisons on dynamic StableToolBench and RestBench across three toolset-change patterns, with residual forgetting. |
 | [EvoOntology](https://github.com/ruc-datalab/EvoOntology) | Knowledge | Versioned semantic content and schema (Knowledge), plus separately editable callable interfaces (Tools); no model-weight update established. | Interaction traces guide single-layer patches; parent and candidate share validation tasks, decoding and interaction budgets. | DDR-Bench 10-K, InsightBench and BIRD (Oracle Knowledge); reciprocal two-fold testing freezes the ontology before the opposite fold. The adaptation fold is split 70/30 for construction and validation. Baselines include no ontology, static semantic context and initial ontology. |
+| [InterPreT](https://www.roboticsproceedings.org/rss20/p034.html) | Knowledge | A reusable model of the world: grounded predicates and symbolic action operators. Predicate code implements the model rather than providing a separate action interface. | Explanations of failed actions and unmet goals supply labels for predicate correction. Observed transitions constrain preconditions and effects. | The authors report 73% average success on the simulated Combined tests versus 68% for IM + Object + Scene + Precond (Table II). Real StoreObjects Combined yielded 1/5 versus 0/5 for IM + Object (Figure 5a). |
+| [IntKB](https://aclanthology.org/2020.coling-main.490/) | Knowledge | Approved entity triples enter a working knowledge base. A relation extractor and answer reranker separately retain updates to their parameters. | The system presents a candidate with supporting text or abstains. In the experiment, gold labels simulate approval or rejection rather than real annotator decisions. | The authors report positive-example span Hits@1 rising from 29.7% to 46.2% on initially unseen relations (Figure 2), with a trade-off in detecting unanswerable queries. The separate zero-shot entity-linking test reaches only 25.3% P@1 with rank-based linking (Table 3). |
+| [KNOWBOT](https://aclanthology.org/N15-1086/) | Knowledge | A domain graph links user-explained concepts in science questions to concepts in supporting sentences. | A dialogue manager solicits explanations for answer choices, then checks whether new links improve the support for an answer. | The authors report 57% accuracy with all dialogue relations, 45% when withholding each question’s own dialogues and 41% with identity matching alone (Table 2). Keeping singleton links reduces leave-one-out accuracy to 32% (p. 858). |
+| [LEGO-Prover](https://proceedings.iclr.cc/paper_files/paper/2024/hash/85dca46374dc0f27b4bb5f265b3d17f0-Abstract-Conference.html) | Knowledge | An expanding store of formal lemmas and their proofs. Although the authors call them skills, these entries encode mathematical facts for later retrieval. | Proof-checker acceptance determines which lemmas enter the store. Missing lemmas generate requests for the parallel evolver. | With human informal proofs, the original authors report 55.3% validation success versus 50.4% without the library (Table 2). A later Llama 3.1 study found 30.9% without cross-problem sharing versus 29.0% with it (EACL 2026, text adjoining Figure 7). |
+| [RA-CRF](https://aclanthology.org/2026.findings-emnlp.1819/) | Knowledge | An error taxonomy and its linked repair strategies and templates. The tested language models remain frozen. | Failures supply execution reports. Passing regression tests gates the admission of new knowledge graph nodes. | The authors report DeepSeek-V3 BigCodeBench Pass@1 of 50.17% initially, 59.91% after one round and 65.52% after up to three (Table 1). The no-update condition also scores 59.91% at round one, before graph writes take effect (Table 3). |
 | [Agent Workflow Memory (AWM)](https://proceedings.mlr.press/v267/wang25bx.html) | Skills | Parameterized action routines. The retained object is a procedure rather than a raw episode; its storage in memory does not count as a second target. | An LM judges the success of each online trajectory. This admission signal differs from the functional WebArena evaluation. Offline induction uses training examples. | On WebArena, the authors report 35.5% task success for online AWM versus 15.0% for the accessibility-tree BrowserGym baseline and 23.5% for standard BrowserGym (Table 1). |
+| [CASCADE](https://www.nature.com/articles/s42256-026-01350-5) | Skills | Reusable executable procedures stored in a shared memory. The store is not counted as a second evolving capability. | An evaluator confirms solutions before they enter the skill store. | Authors report GPT-4.1-mini overall success of 72.8% without memory and 96.6% with read-only access to skills built by GPT-5. The self-memory trajectory is a separate comparison. |
 | [ERSkill](https://arxiv.org/abs/2608.12720) | Skills | Retrieval programs (Skills), router weights (Parameters), and a retained search-experience trie (Memory); fixed primitives and compiled memory are not separately evolving tools or knowledge. | GPT-4o-mini answer judgments guide candidate filtering, router learning, and validation-based selection. | LoCoMo and PerLTQA use train/validation/test partitions; LongMemEval is described as transfer. Table 1 compares memory/optimization baselines using F1, BLEU-1, and judge scores with two backbones. |
 | [GRASP](https://aclanthology.org/2026.emnlp-main.452/) | Skills | A bounded set of versioned instructions, each specifying when to apply a behavioral rule. The agent injects the selected library into its prompt. | A classifier groups failed trajectories by error mechanism. The current and proposed libraries are rerun on earlier passing and failing development examples to measure fixes and regressions. | On MedAgentBench with gpt-oss-120b, the authors report 88.8 ± 5.8% test accuracy versus 67.8 ± 14.1% for Evo-MedAgent. On MedAgentBench-v2 held-out task types, GRASP did not lead: 86.0% versus 87.1% for SkillX (Table 1). |
 | [Meta Context Engineering (MCE)](https://github.com/metaevo-ai/meta-context-engineering) | Skills | A reusable context-engineering skill and the context it produces, including task-specific files and retrieval code. | Training rollouts inform context construction. Validation performance selects the retained context and guides the next skill proposal. | On the FiNER test subset, the authors report 75% accuracy for offline evolving skills, 73% without skills and 71% with a fixed skill (Table 3). Online results compare fixed versus absent skills, not skill evolution. |
 | [SkillAdam](https://github.com/ruc-datalab/SkillAdam) | Skills | Skill documents plus a separately updated issue/outcome tracker; editorial targets Skills and Memory. Adam is an analogy, not model-weight training. | Paired case scores and diagnostics control acceptance and subsequent edit magnitude. | Seven benchmarks with frozen GPT-5.5 or Claude Sonnet 4.5, separate final test partitions, and skill-optimization baselines; results are author-reported. |
 | [Voyager](https://github.com/MineDojo/Voyager) | Skills | An expanding library of executable Minecraft skills and a curriculum that changes with exploration progress. | Execution errors, environment state and self-verification guide code revision. The next objective depends on agent progress and world state. | In Table 2 the authors report 3/3 successes for each of four unseen tasks. Removing the library still yields 3/3 on three tasks and 2/3 for the diamond pickaxe, where the full system averages 19 prompting iterations. |
+| [XSkill (multimodal agents)](https://proceedings.mlr.press/v306/jiang26aq.html) | Skills | Action-level experience records and task-level procedures in a multimodal agent. | Cross-rollout critique, visual context and the usage history of retrieved guidance. | In the inspected version, Gemini-2.5-Pro on VisualToolBench has Average@4 of 30.49% with XSkill, 25.93% with AWM and 25.35% with tools alone (Table 2). |
 | [AgentFactory](https://github.com/zzatpku/AgentFactory) | Tools | Callable Python subagents saved with usage documentation. | The orchestrator executes retrieved code, evaluates its fit to new requirements and modifies subagents after failures. | On the second batch with Opus 4.6, authors report 2,971 mean orchestrator output tokens per task versus 7,022 for ReAct and 6,210 for textual experience (Table 1). |
+| [CRAFT](https://proceedings.iclr.cc/paper_files/paper/2024/hash/af31604708f3e44b4de9fdfa6dcaa9d1-Abstract-Conference.html) | Tools | A domain library of reusable Python functions with names and docstrings, constructed before evaluation. | The original answer checks the specific solution and its generalized version. GPT-4 selects among functions with matching names and argument counts. | On TabMWP the authors report 88.4% exact match for CRAFT versus 80.6% for vanilla program generation but 89.2% for BM25 retrieval from the same library (Table 2). |
 | [DynaSaur](https://proceedings.colm.cc/paper_files/paper/2025/hash/ffe44976d273c8e5bb4b9ae2ebe746e2-Abstract-Conference.html) | Tools | A growing set of callable Python actions, indexed by embeddings of their docstrings. | Execution observations guide the next action. The accumulation rule adds newly defined functions, not only functions validated by task success. | The authors report 38.21% GAIA test exact match for GPT-4o (Table 1). In the separate validation ablation, adding accumulation changes 38.79% to 41.82% with initial actions and code generation enabled (Table 3, rows 4–5). |
 | [GATE](https://aclanthology.org/2026.acl-long.87/) | Tools | Callable tools and a graph of calls between those tools. Dependencies index the library; the graph is not itself evidence for new agent roles. | An agent checks candidate quality. Correct task solutions identify tools to keep; usage counts inform pruning. | For Qwen2.5-7B-Instruct on TabMWP, the authors report 89.78% accuracy versus 88.51% without tool demonstrations and 80.91% for REGAL (Table 2). With GPT-4o, the no-demonstration variant scores slightly higher than full GATE. |
+| [LATM](https://proceedings.iclr.cc/paper_files/paper/2024/hash/ed91353f700d113e5d848c7e04a858b0-Abstract-Conference.html) | Tools | A cache of Python functions wrapped with input-to-call demonstrations for particular task types. | Execution errors trigger another proposal. Verification runs tests derived from validation cases; retries at this stage change the calls, not the function. | On Word Sorting the authors report 98.3% for the GPT-3.5 Turbo tool user versus 59.2% for chain of thought. On five-object Logical Deduction GPT-4 scored 86.6% with the tool versus 88.8% without it (Table 2). |
+| [LearnAct](https://proceedings.colm.cc/paper_files/paper/2024/hash/86d1ab582afb247ccaa84bec4a7e24f7-Abstract-Conference.html) | Tools | Python functions that wrap primitive actions, paired with documentation for invoking the learned interface. | Training failures trigger proposals. The selection score adds the fraction of tasks solved to the fraction of actions executed successfully (Equation 3). | With GPT-4 acting, the authors report 82.8% versus 72.1% average success on Robotic Planning (Table 2) and 72.2% versus 58.0% on ALFWorld (Table 3), both against adapted Voyager. |
 | [Tool-Making and Self-Evolving LLM Agents in Low-Latency Systems](https://aclanthology.org/2026.emnlp-industry.154/) | Tools | Versioned callable implementations of recurring decision steps for a fulfillment-center alarm-triage agent, distinct from the runtime model. | Execution traces ground synthesis. A reflector diagnoses disagreement with labeled training cases. Monitoring later checks logged versions, inputs and outputs for drift. | The authors report Qwen3 32B sub-agent accuracy of 98.2% with tools versus 97.2% without on 1,500 historical alarms (Table 4). Separately, normalized production median latency fell from 100 to 58 (Table 3). |
 | [ADAS](https://github.com/ShengranHu/ADAS) | Topology | Code-defined agent designs and a running archive of evaluated candidates. | Meta Agent Search uses validation performance and execution errors. The meta-agent reflects on novelty and can repair evaluation errors up to five times. | Table 1 reports 53.4 ± 3.5% MGSM accuracy for Meta Agent Search versus 39.0 ± 3.4% for LLM Debate. The authors also test ARC, reading, multitask and science domains and transfer designs across tasks and models. |
 | [AFlow](https://proceedings.iclr.cc/paper_files/paper/2025/hash/5492ecbce4439401798dcd2c90be94cd-Abstract-Conference.html) | Topology | Executable workflows specifying how model calls connect. | Repeated validation executions and logs; store changes and scores relative to each parent. | Table 1: the authors report HumanEval pass@1 of 94.7 versus 87.0 for direct input/output and 91.6 for CoT self-consistency on their split. |
@@ -39,11 +53,76 @@ All unextracted entries remain in the [complete inventory](catalog.md).
 | [Group-Evolving Agents (GEA)](https://github.com/UCSB-AI/GEA) | Co-evolution | A population of coding-agent variants with revised workflows and tools; parents share experience across lineages. | Task success and novelty of the solved-task pattern rank parents. Their pooled edits, execution histories and failed-task outcomes guide new patches. | The authors report best scores of 71.0% versus 56.7% on SWE-bench Verified and 88.3% versus 68.3% on Polyglot against their DGM-style baseline (Figure 3, Section 5.1). These are not the original DGM paper’s runs. |
 | [SPLICE](https://arxiv.org/abs/2610.30790) | Co-evolution | Reusable procedural guidance about how to solve tasks and trained policy weights persist across rounds. The demonstrated guidance is categorized as Skills; the paper uses the broader term knowledge. | Task rewards on replays measure gains relative to current guidance; common gain favors improvements supported across alternative analyses of the same experience. A separate validation comparison decides whether to retain the consolidated revision. | Author-reported tests use Qwen3.5-4B and 9B on LiveMath, LiveCode, SpreadSheet and WebShop with separate train, validation and test tasks. Table 1 reports the best four-task average among the tested training methods; the 4B spreadsheet result is below ReSkill. |
 | [VERSE](https://github.com/wzekai/VERSE) | Co-evolution | Coupled executor/optimizer harnesses (Co-evolution): workflows/hooks (Topology), skill instructions (Skills), callable utilities (Tools), and accumulated notes (Memory). Model weights remain fixed. | Execution probes, failure replays, perturbations and cross-round audits guide proposals; validation summaries inform optimizer updates without exposing validation task content. | 110 training and 50 validation SWE-rebench tasks; 108 gradable March test tasks and 107 July multilingual test tasks. Four reimplemented host optimizers, fixed-weight baselines and verification/self-evolution ablations; final tests follow validation selection. |
+| [WebRL](https://proceedings.iclr.cc/paper_files/paper/2025/hash/c66e1fcc9691aae706250638f36f681b-Abstract-Conference.html) | Co-evolution | The web agent retains actor and critic weights, successful rollouts and failed instructions that seed an adaptive curriculum. | A learned outcome model judges rollouts. Failures guide GPT-4o task generation, and a critic screens proposed tasks for difficulty. | On WebArena-Lite the authors report 42.4% success with WebRL on Llama 3.1 8B, versus 30.3% with DigiRL and 20.6% with supervised fine-tuning (Table 1). Map performance declines after early gains (Appendix C, Figure 10). |
 | [Are Self-Evolving Agents Continual Learners?](https://arxiv.org/abs/2610.25858) | Benchmarks and Evaluation | Evaluation study of persistent memory, prompts and controller workspaces; weights stay frozen. Indexed as longitudinal evaluation, not another evolution method. | Binary task success; Meta-Harness accepts edits that improve active-sub-block validation accuracy. | ReasoningBank, GEPA and Meta-Harness on Gemini 3.6 Flash; four BIRD/BFCL/ScienceWorld streams. Disjoint hold-outs evaluate frozen checkpoints with eight rollouts per instance. Table 1 reports gains alongside interference and forgetting. |
 | [EmbodiedCLBench](https://github.com/PKU-VaLuE-Lab/EmbodiedCLBench) | Benchmarks and Evaluation | Evaluation benchmark. The agent carries either basic-task interaction histories or a Markdown skill summary into a related advanced task. | Agents choose actions on a task graph and observe the next state. They must reach the goal within six steps beyond the shortest path during learning, or three beyond it during testing. | 168 basic and 100 advanced tasks; four harnesses and two models. For Hermes with Qwen3.8-Flash, Table 1 reports advanced-task success of 8% without experience, 44% with trajectories and 33% with summaries. The ordering of the two experience conditions varies by configuration. |
 | [EvoHarnessBench](https://arxiv.org/abs/2609.04280) | Benchmarks and Evaluation | Evaluation resource, not an evolving method: the benchmark supplies cumulative capabilities; evaluated systems may retain their own adaptive state. | Verifier-scored tasks; cumulative adaptation examples are available before separate held-out measurement. | EnterpriseOps-Gym and Agentic Last Exam comparisons include task-specific capability references, memory/prompt/code adaptation, performance, cost, and forward/backward transfer. |
 | [Are Online Skill and Memory Modules Always Worth Their Tokens?](https://aclanthology.org/2026.emnlp-main.1657/) | Benchmarks and Evaluation | Evaluation of online AWM workflows, ASI callable skills, and ReasoningBank strategy memory. These are the compared systems' retained artifacts, not a new evolution method. | AWM and ASI induce candidates from successful trajectories; ASI also verifies generated skills. ReasoningBank distills strategies from successes and failures. | Vanilla-IB allows 15 actor steps and prunes redundant observations; augmented actors get 10 steps plus modules. Across four WebArena domains, three models and three runs per domain/model, Vanilla-IB leads aggregate success for each model (Table 1); it ties ReasoningBank on WorkArena-L1 with Qwen 3.6-27B (Table 2). |
 | [Does Failure Feedback Direct Agent Self-Modification?](https://arxiv.org/abs/2610.14662) | Benchmarks and Evaluation | Evaluation of retained coding-agent variants, revised instruction modules and executable helper libraries; not a new method entry. | Compares edits informed by selected failures against repair of other parent failures, and experimentally varies which failure the editor sees. | Across 145 eligible DGM modifications, target repair was 8.3% versus 11.6% for other failures (difference -3.3 percentage points, 95% CI -8.2 to +2.0). Target feedback versus another same-category failure raised target repair by 20.0 points for Qwen3-4B; Phi-4-mini (+6.7) and the tool agent (-0.8) showed no significant advantage (Table 6). |
+
+## DeepSearch-World
+
+Status: needs-review; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: DeepSearch-World: Self-Distillation for Deep Search Agents in a Verifiable Environment (2026).
+
+Venue / version: EMNLP 2026. ACL Anthology 2026.emnlp-main.1117, pp. 25576–25601.
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Qwen3.5-9B; the paper compares DeepSearch-World-9B to Qwen3.5-9B-Instruct. |
+| Tasks and exposure | 420K QA pool; 377 DeepSearch-Val cases reserved from trajectory generation and training. Search-QA uses external tools. |
+| Control | No reflection, generic-only reflection and no real-tool GRPO (Table 3); conversion variants (Table 4). |
+| Update budget | Main text: 11 rounds, 10,000 questions per generation batch, 4,000 verified trajectories per update, one epoch per round, then 1,600 real-tool instances. Appendix B.3 differs on round count. |
+| Outcome | DeepSearch-Val and Search-QA scores reported as percentages. |
+| Uncertainty | Table 3 averages three runs without reporting dispersion or establishing that each run retrained from scratch. |
+| Transfer and forgetting | Table 3b separates closed-environment scores from live-tool adaptation. Replay addresses forgetting by design, not by a direct retention measurement. |
+
+Retention: DeepSearch-Evolve converts verified rollouts into ReAct examples, mixes earlier rounds with recency weighting and fine-tunes the next policy. A separate GRPO stage uses real tools.
+
+Reproduction: not-run. Safety: The offline environment limits uncontrolled browsing during distillation, not during real-tool adaptation. The authors flag Wikipedia bias and CC BY-SA attribution obligations (p. 25584).. COI: Partial funding from the HKUST–Tsinghua Joint Research Initiative Fund is acknowledged (p. 25584); other interests not assessed..
+
+Sources inspected:
+
+- [Published record and version identity](https://aclanthology.org/2026.emnlp-main.1117/)
+- [Sections 3–4, pp. 25578–25584; Tables 3–4, Limitations and Ethical Considerations, p. 25584; Appendix B.3, p. 25590.](https://aclanthology.org/2026.emnlp-main.1117.pdf)
+
+Limitations / next extraction:
+
+- Sections 4.1 and 4.3.1 specify 11 main rounds; Appendix B.3 lists 15. Confirm the checkpoint before reproducing the training budget.
+- DeepSearch-Val informs round selection and uses a closed Wikipedia environment. It is not an independent test of live web generalization.
+
+## EvolveR
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: From Interactions to Principles: Experience-Driven Self-Distillation for Evolving LLM Agents (2026).
+
+Venue / version: ICML 2026. PMLR 306:137024–137044, wu26bf.
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Qwen2.5-3B and 7B; BGE-M3 embeddings. Component comparisons use 3B. |
+| Tasks and exposure | Natural Questions and HotpotQA training splits supply experience. Evaluation adds TriviaQA, PopQA, 2WikiMultiHopQA, MuSiQue and Bamboogle as out-of-domain tasks. |
+| Control | RL alone and principle distillation plus retrieval without RL (Table 4); Search-R1 and static RAG (Table 1). |
+| Update budget | About 700 cold-start examples, three SFT epochs; 128 prompts with eight trajectories each per RL step. Retrieval returns up to three principles per experience search. |
+| Outcome | Exact match by dataset and mean over seven QA tasks. |
+| Uncertainty | Tables 1 and 4 give point estimates, not intervals across independent training runs. |
+| Transfer and forgetting | Five held-out QA domains test transfer. Removing access to principles does not undo weight updates or measure forgetting. |
+
+Retention: The agent distills its own trajectories, merges equivalent principles and prunes low-scoring ones. GRPO updates weights from subsequent rollouts that can retrieve those principles.
+
+Reproduction: not-run. Safety: Errors can enter both the principle bank and the trained policy. Deduplication is not a check on correctness.. COI: The authors acknowledge support from Shanghai Artificial Intelligence Laboratory (PDF p. 9); other interests not assessed..
+
+Sources inspected:
+
+- [Published record and version identity](https://proceedings.mlr.press/v306/wu26bf.html)
+- [PDF pp. 3–7, 9 and 12: Sections 3–4, Tables 1 and 4, Appendix A.1.](https://raw.githubusercontent.com/mlresearch/v306/main/assets/wu26bf/wu26bf.pdf)
+
+Limitations / next extraction:
+
+- The reward also favors particular search patterns. Changes in strategy use cannot be attributed solely to answer correctness.
+- The seven benchmarks all involve QA. The average gain does not imply every domain improved or that long-term retention was tested.
 
 ## PCPO: Population-Curated Policy Optimization
 
@@ -254,6 +333,37 @@ Limitations / next extraction:
 - Both tasks use a similar evidence lookup interface. The stronger condition adapts insights using target demonstrations; it is not zero-shot transfer.
 - Training retries and GPT-4 insight extraction add cost. Historical API versions and textual environments constrain reproducibility and scope.
 
+## In-Context Abstraction Learning (ICAL)
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: VLM Agents Generate Their Own Memories: Distilling Experience into Embodied Programs of Thought (2024).
+
+Venue / version: NeurIPS 2024. Advances in Neural Information Processing Systems 37, main conference
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | GPT-4V for the cited web comparison, with text and image embeddings for example retrieval. |
+| Tasks and exposure | VisualWebArena has 910 episodes. The authors stratify by exposure during learning. A separate 257-episode subset is used for ablations. |
+| Control | GPT-4V with set-of-marks and hand-designed examples. The compared systems do not have the same feedback history. |
+| Update budget | Thirty human and 62 model trajectories provide 92 web examples. The reported deployment retrieves five examples. Guidance during correction is additional supervision. |
+| Outcome | Task success for seen, unseen and pooled episodes. These figures are distinct from TEACh goal-condition success. |
+| Uncertainty | Table 2 does not provide confidence intervals over independently collected example memories. |
+| Transfer and forgetting | The unseen partition assesses reuse beyond observed episodes. It does not establish that no near-duplicate tasks exist or that old capabilities persist indefinitely. |
+
+Retention: The model edits trajectories and annotations, retries within a feedback limit and stores successful examples. It retrieves examples using instruction, textual state and visual similarity.
+
+Reproduction: not-run. Safety: Use isolated benchmark sites, remove personal data from stored screenshots and review generated actions before execution.. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review..
+
+Sources inspected:
+
+- [Conference proceedings: title, author list and publication record. Published paper (indexed OpenReview copy; direct access may be restricted): References [76] Voyager and [70] Reflexion; Sections 3.2–3.4, Section 4, Table 2 (VisualWebArena), Appendix S5.1.3 (feedback)](https://proceedings.neurips.cc/paper_files/paper/2024/hash/8ac50fd0a4eeeb1f077b17bb7c5353c3-Abstract-Conference.html)
+
+Limitations / next extraction:
+
+- The pooled web score includes learning episodes and must not be cited as fully held out.
+- Feedback protocols differ across domains. The passive Ego4D experiment omits the interactive verification step.
+
 ## MetaMem
 
 Status: source-checked; checked 2026-09-20 by Codex (AI-assisted extraction; no independent human review).
@@ -283,6 +393,37 @@ Limitations / next extraction:
 - The benchmark is repartitioned: held-out per fold, not an untouched official test. Scripts score validation checkpoints and require a manually selected step for test; actual selection and total-compute matching are unaudited.
 - Later optimization can regress; Table 5 includes a worse Llama fold. Judge reliability and out-of-domain transfer remain limited, not universal improvement.
 - Release scripts require paths, model services and a selected step_x checkpoint. Frozen data/checkpoints and raw runs are absent from the inspected tree; exact reproduction is unverified. Apache-2.0 code terms do not establish external data rights.
+
+## MindForge
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: MindForge: Empowering Embodied Agents with Theory of Mind for Lifelong Cultural Learning (2025).
+
+Venue / version: NeurIPS 2025. Advances in Neural Information Processing Systems 38, main conference
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Mixtral-8x7B for the quoted transfer result and Llama 3.1-70B for the separate progression result. |
+| Tasks and exposure | Minecraft dirt and wood collection, including solo performance after collaboration on an adjacent task. The separate tech-tree runs track wooden, stone and iron tools. |
+| Control | MindForge without collaboration for each cited comparison. Voyager provides another baseline, not an isolated intervention on memory. |
+| Update budget | Table 2 allows four attempts on isolated tasks with dialogue where applicable. Table 3 counts prompting iterations to milestones; dialogue costs are not equalized. |
+| Outcome | Success fraction after collaboration, milestone attainment and iterations to milestones. These are different protocols. |
+| Uncertainty | Table 5 reports 24 trials; Table 3 has only three trials per variant. The latter counts should not be treated as stable effect estimates. |
+| Transfer and forgetting | Table 5 tests whether previously learned information helps without a partner. Transfer between two related tasks is not a test of long-term forgetting. |
+
+Retention: The agent recalls similar failures, summarizes prior interactions and reuses routines. In the post-collaboration protocol it acts alone with beliefs retained from earlier exchanges.
+
+Reproduction: not-run. Safety: Keep Minecraft code in a restricted game environment and treat remembered peer messages as untrusted data.. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review..
+
+Sources inspected:
+
+- [Conference proceedings: title, author list and publication record. Published paper (indexed OpenReview copy; direct access may be restricted): Section 4.4 builds on Voyager [11]; Section 5.4 and Table 3 (tech tree); Appendix A.2, Table 5 (solo transfer after collaboration)](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f82cb74b5d40004cb96d1426fc12fccf-Abstract-Conference.html)
+
+Limitations / next extraction:
+
+- An advising partner changes the information available and can require additional inference. These results do not isolate the memory store from that extra supervision.
+- Collaboration alone does not demonstrate reciprocal evolution of a population.
 
 ## Reflexion
 
@@ -427,6 +568,167 @@ Limitations / next extraction:
 - Abstract says four backbones; setup and main tables list six, while analyses use four. Avoid a single unqualified coverage count or universal improvement claim.
 - Current decide_gt uses strict mean improvement; Eq. 2 uses a margin. The release also supports judge-based rolling evaluation, which must not be conflated with paper reproduction. Exact split files, checkpoints and end-to-end result parity were not verified. MIT code terms do not establish external data rights.
 
+## InterPreT
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: INTERPRET: Interactive Predicate Learning from Language Feedback for Generalizable Task Planning (2024).
+
+Venue / version: RSS 2024. Robotics: Science and Systems XX, paper 034
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | GPT-4 for predicate induction with symbolic planning and domain-specific perception. |
+| Tasks and exposure | Three simulated domains with ten tasks per test condition. Hardware tests cover StoreObjects and SetTable with five tasks per condition. |
+| Control | The stronger simulation comparator receives learned information; hardware uses the object-only comparator. Neither comparison isolates predicate learning alone. |
+| Update budget | Ten simple training tasks per domain with language feedback. The hardware SetTable run starts with StoreObjects predicates. |
+| Outcome | Task success by domain and condition, including new goals combined with more objects. |
+| Uncertainty | Three training and test seeds in simulation; one training run on hardware. The five hardware cases are not five independent training runs. |
+| Transfer and forgetting | Table III tests transferring predicates between domains sharing a perception API. It does not measure long-term forgetting. |
+
+Retention: InterPreT revises predicate functions, relearns operators from accumulated transitions and compiles the resulting domain into PDDL for later planning.
+
+Reproduction: not-run. Safety: Inspect generated predicate code in a sandbox and separately validate sensing, planning and motion constraints before any hardware use.. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review..
+
+Sources inspected:
+
+- [Conference proceedings: title, author list and publication record](https://www.roboticsproceedings.org/rss20/p034.html)
+- [Section II.B cites Voyager [64]; Sections IV–V, Figure 2, Tables I–III (learning, simulation and transfer), Figure 5 (hardware)](https://www.roboticsproceedings.org/rss20/p034.pdf)
+
+Limitations / next extraction:
+
+- The simulator and physical setup use different feedback and sample sizes. A combined simulation average is not a hardware success rate.
+- The transfer experiment retains the perception interface; robustness to a new sensor interface is untested here.
+
+## IntKB
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: IntKB: A Verifiable Interactive Framework for Knowledge Base Completion (2020).
+
+Venue / version: COLING 2020. ACL Anthology 2020.coling-main.490, pp. 5591–5603.
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Pre-LLM QA pipeline with sentence selection, BERT span extraction, answer reranking and optional abstention. |
+| Tasks and exposure | Wikidata subset paired with English Wikipedia. Known relations initialize training. The initially unseen relation subset has separate interaction and held-out evaluation splits. |
+| Control | Same model before versus after simulated feedback on initially unseen relations. |
+| Update budget | Over 9,000 simulated interactions. Per iteration, up to 30 queries per relation are screened and at most ten shown to the simulated annotator. |
+| Outcome | Span Hits@1 on answerable queries, negative recall and combined accuracy (Figure 2); entity precision measured separately (Table 3). |
+| Uncertainty | Figure 2 tracks updates on a reused test split, not independent replications of the interaction stream. |
+| Transfer and forgetting | Tests later queries for relations exposed during adaptation. No matched longitudinal test of retention on the original relation set. |
+
+Retention: Approved triples are linked to entities and added immediately. Batches of approvals produce new positive and negative examples for continued training.
+
+Reproduction: not-run. Safety: Approvals can propagate incorrect entities into both the KB and later training. A text match need not identify the right entity.. COI: Guo Kunpeng and Dennis Diefenbach list The QA Company SAS among their affiliations (p. 5591); other interests not assessed..
+
+Sources inspected:
+
+- [Published record and version identity](https://aclanthology.org/2020.coling-main.490/)
+- [Sections 4–6, pp. 5594–5597; Sections 7.3–7.4, Figure 2 and Table 3, pp. 5599–5600.](https://aclanthology.org/2020.coling-main.490.pdf)
+
+Limitations / next extraction:
+
+- Gold-label simulation does not measure actual human verification error or effort.
+- The longitudinal outcome is text-span accuracy, not a verified rate of correct additions to a live public KB.
+
+## KNOWBOT
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: Learning Knowledge Graphs for Question Answering through Conversational Dialog (2015).
+
+Venue / version: NAACL-HLT 2015. ACL Anthology N15-1086, pp. 851–861.
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Pre-LLM dialogue manager and graph-based QA over the SCITEXT corpus. |
+| Tasks and exposure | 107 fourth-grade New York Regents science questions; Section 4 selects 53 for dialogue. Section 5 pools 431 dialogues and evaluates on 107 questions. |
+| Control | Identity matching, WordNet and PPDB relations; leave-one-out retrieval with versus without singleton removal. |
+| Update budget | 431 dialogues in aggregate; utterance-level pruning and cross-dialogue pooling, not a fixed number of model training steps. |
+| Outcome | Four-choice QA accuracy (Table 2), distinct from dialogue completion (Table 1). |
+| Uncertainty | Table 2 reports point estimates on 107 shared questions without intervals. The four-point leave-one-out gap is descriptive. |
+| Transfer and forgetting | Leave-one-out tests reuse across questions in one domain. No sequential forgetting test. |
+
+Retention: Each elicitation dialogue starts empty. After alignment and adjacency pruning, the evaluation pools learned relations across dialogues and removes singleton utterance links for reuse in QA.
+
+Reproduction: not-run. Safety: Repeated suggestions from users need not be true. Recurrence is a noise filter, not independent fact verification.. COI: not-assessed.
+
+Sources inspected:
+
+- [Published record and version identity](https://aclanthology.org/N15-1086/)
+- [Sections 2–4, pp. 852–855; Section 5, Table 2 and singleton analysis, pp. 856–858.](https://aclanthology.org/N15-1086.pdf)
+
+Limitations / next extraction:
+
+- The 57% condition reuses dialogues about test questions. Only the leave-one-question-out condition tests reuse on questions without their own dialogue.
+- This pre-LLM system measures human-assisted knowledge acquisition on a small domain, not autonomous learning across domains.
+
+## LEGO-Prover
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: LEGO-Prover: Neural Theorem Proving with Growing Libraries (2024).
+
+Venue / version: ICLR 2024. Twelfth International Conference on Learning Representations, conference paper
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Original: ChatGPT (GPT-3.5) and Isabelle with human informal proofs for the cited comparison. Follow-up: Llama 3.1-8B, not an identical replication. |
+| Tasks and exposure | Updated miniF2F, 244 validation and 244 test problems. The original paper treats both partitions alike for proving and ablates only on validation. The follow-up comparison uses the full test split. |
+| Control | Original removal also disables the evolver. The later ablation keeps within-problem refinement but prevents sharing between problems. |
+| Update budget | The original Table 2 allows 100 proof attempts per problem. That does not equalize total token use. The follow-up controls compute when restricting sharing. |
+| Outcome | Fraction of problems proved under a search budget, not single-attempt accuracy, number of lemmas or fraction reused. |
+| Uncertainty | Original Table 2 gives point estimates. The separate follow-up reports 30.9 ± 1.3% without sharing versus 29.0 ± 2.1% with sharing over three runs. |
+| Transfer and forgetting | The follow-up challenges the attribution of performance gains to cross-problem reuse. Neither study establishes durable retention under task drift. |
+
+Retention: The prover and evolver populate a shared library with verified statements and variants. Later attempts can retrieve them; retrieval itself is not evidence of cross-problem use.
+
+Reproduction: not-run. Safety: Isolate generated proof scripts, pin the proof environment and restrict file access and resource usage.. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review..
+
+Sources inspected:
+
+- [Conference proceedings: title, author list and publication record](https://proceedings.iclr.cc/paper_files/paper/2024/hash/85dca46374dc0f27b4bb5f265b3d17f0-Abstract-Conference.html)
+- [Section 2 cites Voyager and LATM; Section 3 and Algorithm 1 (library updates), Section 4.1 footnote 3 (splits), Table 2 and Section 4.3.2](https://proceedings.iclr.cc/paper_files/paper/2024/file/85dca46374dc0f27b4bb5f265b3d17f0-Paper-Conference.pdf)
+- [Independent follow-up by Berlot-Attwell et al., EACL 2026: Section 3, Figure 4, Llama 3.1 full-test ablation immediately before Figure 7, Appendix C.1.2. This is published counterevidence, not a rerun by the curator.](https://aclanthology.org/2026.eacl-long.163.pdf)
+
+Limitations / next extraction:
+
+- A persistent update mechanism is documented; a causal benefit of cross-problem reuse is disputed. Do not treat library growth as sufficient evidence.
+- The reported validation rate with human informal proofs is not a test result or the union of runs. The later test rates use a different model and should not be pooled.
+
+## RA-CRF
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: From Bugs to Fixes: Self-Evolving Hierarchical Knowledge Graphs for LLM-Based Code Repair (2026).
+
+Venue / version: Findings of EMNLP 2026. ACL Anthology 2026.findings-emnlp.1819, pp. 38859–38873.
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Eight frozen models including DeepSeek-V3, Qwen, Llama and GPT variants; temperature zero (Section 4.2). |
+| Tasks and exposure | BigCodeBench Full and HumanEvalPack Python; initial and repaired programs scored on the same task set. |
+| Control | Initial generation and the one-round no-graph-update ablation; compare at the same attempt budget. |
+| Update budget | At most three repair rounds per problem, early exit on passing tests. Accepted updates can affect subsequent rounds. |
+| Outcome | Cumulative Pass@1 with one final program per problem, not independent Pass@k samples. |
+| Uncertainty | Tables 1 and 3 report point estimates without replication intervals; the successive rounds reuse tasks. |
+| Transfer and forgetting | Two benchmarks probe coverage, but these comparisons do not isolate transfer of newly added nodes or forgetting of old ones. |
+
+Retention: The system indexes new error types and associated strategies after verification. Writes occur between repair rounds, so later retrieval can use the revised graph.
+
+Reproduction: not-run. Safety: Generated programs require isolated execution. Passing a benchmark test suite does not establish that a retained repair is safe or generally correct.. COI: not-assessed.
+
+Sources inspected:
+
+- [Published record and version identity](https://aclanthology.org/2026.findings-emnlp.1819/)
+- [Algorithm 1 and Section 3.5, p. 38864; Sections 4–6, Tables 1 and 3, pp. 38865–38866; Limitations, p. 38867.](https://aclanthology.org/2026.findings-emnlp.1819.pdf)
+
+Limitations / next extraction:
+
+- Table 3 compares a one-round no-update variant to a three-round full system. There is no matched three-round graph-freeze control in that table.
+- Cumulative repair success on Python functions with unit tests is not a clean estimate of transfer to untouched tasks or multi-file repositories.
+
 ## Agent Workflow Memory (AWM)
 
 Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
@@ -458,6 +760,37 @@ Limitations / next extraction:
 
 - The online task stream supplies update material. Do not describe this as a frozen held-out evaluation or isolate retention from additional inference cost.
 - The proceedings link software; release parity and the reliability of the LM admission signal were not independently verified.
+
+## CASCADE
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: Cumulative agentic skill creation through autonomous development and evolution (2026).
+
+Venue / version: Nature Machine Intelligence 8, 1912–1926. Published paper; selected sections and tables checked
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | GPT-4.1-mini reader, GPT-5 donor. |
+| Tasks and exposure | SciSkillBench, 116 tasks; repetition or related-task exposure. |
+| Control | Memory disabled versus read-only donor memory. |
+| Update budget | Three repetitions per question and configuration. Donor skill acquisition adds cost. |
+| Outcome | Overall success, not cumulative pass@3. |
+| Uncertainty | Repeated access is not independent resampling of a fresh library. |
+| Transfer and forgetting | Reader-model transfer; not evidence of transfer to unseen task families. |
+
+Retention: Self-Mem writes successful solutions across repetitions. Trans-Mem lets a different model use the existing store read-only.
+
+Reproduction: not-run. Safety: Read-only bibliographic assessment. Stored code is not trusted for execution.. COI: Author disclosures not independently assessed..
+
+Sources inspected:
+
+- [Results, memory-on comparison (Self-Mem and Trans-Mem, following Table 1); Methods, benchmark evaluation and repetitions.](https://www.nature.com/articles/s42256-026-01350-5)
+
+Limitations / next extraction:
+
+- Prior exposure to the same benchmark limits conclusions about generalization.
+- The memory-off comparison in Table 1 alone tests real-time problem solving, not accumulation.
 
 ## ERSkill
 
@@ -610,6 +943,38 @@ Limitations / next extraction:
 - Three trials per task and a high-level action interface limit generalization. An advantage over other agents does not isolate library effects; the within-system ablation is more informative.
 - Publication identity and tables were checked via indexed journal pages; methods were inspected in the preprint. Direct access to the OpenReview forum required browser verification.
 
+## XSkill (multimodal agents)
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: XSkill: Continual Learning from Experience and Skills in Multimodal Agents (2026).
+
+Venue / version: ICML 2026. PMLR 306:53078–53104 for publication identity; arXiv 2603.12056v1 for experimental details.
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Gemini-2.5-Pro subset. |
+| Tasks and exposure | 100 accumulation tasks sampled per benchmark; remaining examples for evaluation. |
+| Control | Tools only and AWM under common tool availability. |
+| Update budget | Four evaluation rollouts; identical total cost of creating experience is not established. |
+| Outcome | Average@4, not Pass@4. |
+| Uncertainty | Four rollouts are not four independent accumulation splits. |
+| Transfer and forgetting | In-benchmark transfer, not open-ended retention. |
+
+Retention: The agent consolidates traces and reusable skills. Context-specific pruning of a retrieved copy is separate from writing the persistent pool.
+
+Reproduction: not-run. Safety: No independent safety assessment.. COI: Author disclosures not independently assessed..
+
+Sources inspected:
+
+- [Official PMLR author list, publication, abstract and page range.](https://proceedings.mlr.press/v306/jiang26aq.html)
+- [Sections 2–3.1 (usage history, sampling and AWM baseline), Tables 1–2, Gemini-2.5-Pro block.](https://arxiv.org/html/2603.12056v1)
+
+Limitations / next extraction:
+
+- Version-specific extraction; verify final table before quoting.
+- The joint comparison does not separate upstream skill learning from retrieval. This is not the SkillNerds software entry.
+
 ## AgentFactory
 
 Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
@@ -641,6 +1006,39 @@ Limitations / next extraction:
 
 - The metric excludes LLM calls inside subagents; it cannot demonstrate lower total cost. No runtime error is not proof of task correctness.
 - The demo tests structurally similar tasks without a same-system empty-library control on batch two. Portability is author-reported.
+
+## CRAFT
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: CRAFT: Customizing LLMs by Creating and Retrieving from Specialized Toolsets (2024).
+
+Venue / version: ICLR 2024. Twelfth International Conference on Learning Representations, conference paper
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | GPT-4 generates and abstracts programs; GPT-3.5 Turbo is the reported downstream backbone. |
+| Tasks and exposure | TabMWP and MATH algebra libraries use the corresponding training splits. A separate visual question answering study uses different source data and metrics. |
+| Control | Vanilla program generation lacks the custom library. BM25 with that library is the more direct comparison for the retrieval rule. |
+| Update budget | Appendix B describes 500 construction problems for a tabular or algebra toolset: 200 initially, then three batches of 100. |
+| Outcome | TabMWP exact-match accuracy; do not pool it with visual question answering scores. |
+| Uncertainty | Table 2 gives point estimates, not uncertainty across independently built libraries. |
+| Transfer and forgetting | Evaluation probes downstream reuse of an offline library, not continual updates to it during deployment or delayed forgetting. |
+
+Retention: The constructor turns constants into arguments and keeps validated functions. A separate retriever uses problem text, function names and documentation to select tools for later queries.
+
+Reproduction: not-run. Safety: Review dependencies and sandbox both tool construction and invocation; correct answers do not exclude file access or other side effects.. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review..
+
+Sources inspected:
+
+- [Conference proceedings: title, author list and publication record](https://proceedings.iclr.cc/paper_files/paper/2024/hash/af31604708f3e44b4de9fdfa6dcaa9d1-Abstract-Conference.html)
+- [Sections 2.1–2.2 (tool selection and retrieval), Sections 3.1–3.2, Tables 2–3 and Appendix B (construction samples)](https://proceedings.iclr.cc/paper_files/paper/2024/file/af31604708f3e44b4de9fdfa6dcaa9d1-Paper-Conference.pdf)
+- [Citation trail only: DynaSaur (COLM 2025), Section 5.3 and references, cites Yuan et al. (2023), arXiv:2309.17428. Numerical results here come from the final ICLR paper.](https://proceedings.colm.cc/paper_files/paper/2025/hash/ffe44976d273c8e5bb4b9ae2ebe746e2-Abstract-Conference.html)
+
+Limitations / next extraction:
+
+- The validation input for an abstracted function is its own source problem. This does not establish correctness on other inputs.
+- Table 2 does not demonstrate a consistent advantage over alternative retrievers or equate construction costs across systems.
 
 ## DynaSaur
 
@@ -705,6 +1103,70 @@ Limitations / next extraction:
 
 - Section 4 and Appendix A.2 disagree on split counts for TextCraft and DABench. Appendix A.2.2 describes drawing MATH tool-building examples from test data; verify disjointness before relying on MATH results.
 - Removing demonstrations does not remove tools. The paper links code and data; split files and implementation were not independently verified.
+
+## LATM
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: Large Language Models as Tool Makers (2024).
+
+Venue / version: ICLR 2024. Twelfth International Conference on Learning Representations, conference paper
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | GPT-4 makes the Table 2 tools; either GPT-3.5 Turbo or GPT-4 uses them. |
+| Tasks and exposure | Five BIG-bench tasks and one scheduling task, each with three construction, three validation and 240 test instances. |
+| Control | Chain-of-thought prompting with the same user model. It lacks the separate maker calls. |
+| Update budget | Up to three retries each for proposal and verification, then one model call per test instance at use time. |
+| Outcome | Per-task accuracy in Table 2; Table 3 separately measures tool-making success. |
+| Uncertainty | The Table 2 accuracy estimates lack repeated-construction intervals; successful tool use and reliable construction are different outcomes. |
+| Transfer and forgetting | The cache transfers to additional instances of the same task type. The dispatcher study does not establish long-term retention under distribution shift. |
+
+Retention: The maker wraps accepted code and usage examples for later queries. The dispatcher can request another tool when the cache lacks one.
+
+Reproduction: not-run. Safety: Run generated functions and tests without network access or ambient credentials, with resource limits.. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review..
+
+Sources inspected:
+
+- [Conference proceedings: title, author list and publication record](https://proceedings.iclr.cc/paper_files/paper/2024/hash/ed91353f700d113e5d848c7e04a858b0-Abstract-Conference.html)
+- [Sections 3–4 (proposal, verification, wrapping and dispatcher); Sections 5.1–5.3 and Tables 2–3 (use accuracy versus construction success)](https://proceedings.iclr.cc/paper_files/paper/2024/file/ed91353f700d113e5d848c7e04a858b0-Paper-Conference.pdf)
+- [Citation trail only: DynaSaur (COLM 2025), Section 5.3 and references, cites Cai et al. (2023), arXiv:2305.17126. Numerical results here come from the final ICLR paper.](https://proceedings.colm.cc/paper_files/paper/2025/hash/ffe44976d273c8e5bb4b9ae2ebe746e2-Abstract-Conference.html)
+
+Limitations / next extraction:
+
+- Three validation examples cannot establish general correctness. Verification also edits test calls, so independent checks remain necessary.
+- Savings depend on sufficient repeated demand to amortize construction, and accuracy need not improve on every task.
+
+## LearnAct
+
+Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: Empowering Large Language Model Agents through Action Learning (2024).
+
+Venue / version: COLM 2024. First Conference on Language Modeling; published conference version on OpenReview
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | GPT-4 learns actions. GPT-4 or GPT-3.5 Turbo acts at test time; cited results use GPT-4. |
+| Tasks and exposure | Four simulated planning tasks and six ALFWorld types. Three instances randomly selected per task for training; remaining instances for testing. |
+| Control | Voyager adapted to this train/test protocol, not its original Minecraft evaluation. Separate Reflexion variants also learn across instances. |
+| Update budget | Four samples per update. Training stops at error-free completion of all training instances or an optimization cap. |
+| Outcome | Average task success; action validity also enters selection but is not the test success metric. |
+| Uncertainty | Section 5 reports three runs per task; Tables 2–3 give averages without intervals. |
+| Transfer and forgetting | Transfer is to other instances of the same task type. No delayed retention test is established by these comparisons. |
+
+Retention: The highest-scoring candidate replaces the action set and instructions for later trials. The agent keeps them when moving to test instances of the same type.
+
+Reproduction: not-run. Safety: Restrict generated functions to a sandbox and approved simulation primitives; successful execution alone does not certify a safe physical action.. COI: No affiliation with the cited work identified in this extraction; no independent human conflict review..
+
+Sources inspected:
+
+- [Conference proceedings: title, author list and publication record. Published paper (indexed OpenReview copy; direct access may be restricted): Sections 4.1–4.2, Algorithm 1 and Equation 3; Section 5 adapts Voyager for comparison; Tables 2–3 report test results](https://proceedings.colm.cc/paper_files/paper/2024/hash/86d1ab582afb247ccaa84bec4a7e24f7-Abstract-Conference.html)
+
+Limitations / next extraction:
+
+- Selection on three examples can favor task-specific functions. Neither benchmark establishes physical robot performance.
+- The test model and learning model can differ; the smaller actor still relies on GPT-4 during learning.
 
 ## Tool-Making and Self-Evolving LLM Agents in Low-Latency Systems
 
@@ -1019,6 +1481,38 @@ Limitations / next extraction:
 - Selected passages and release paths only; no independent human review. Validation is adaptively reused. Shared turn caps do not equalize total compute.
 - Three test evaluations reuse one evolved run per row, not three independent evolution seeds. Self-evolution is not uniformly better than verification without self-evolution.
 - Release includes selected harnesses, split IDs and per-task results, but task data must be reconstructed. Full trajectories, artifact checksums, aggregate-result parity and end-to-end reproducibility were not independently verified. MIT code terms do not establish external data rights.
+
+## WebRL
+
+Status: needs-review; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+
+Citation identity: WebRL: Training LLM Web Agents via Self-Evolving Online Curriculum Reinforcement Learning (2025).
+
+Venue / version: ICLR 2025. ICLR conference proceedings, c66e1fcc9691aae706250638f36f681b.
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Llama 3.1 8B actor initialized with supervised demonstrations; Llama 3.1 8B critic; GPT-4o generates new instructions. |
+| Tasks and exposure | WebArena-Lite demonstrations and generated training tasks; evaluation uses 165 test cases across five websites, not all 812 WebArena instructions. |
+| Control | Llama 3.1 8B supervised behavior cloning and online DigiRL in the same environment. |
+| Update budget | 500 filtered new instructions per phase; replay capped at twice the new interaction data (Appendix B.1). |
+| Outcome | Task success rate from the website evaluator, distinct from the outcome model’s agreement with labels. |
+| Uncertainty | Appendix C and Figure 11 report four seeds for the phase curves. Table 1 gives point estimates. |
+| Transfer and forgetting | Per-site trajectories reveal regressions. The five-site test is not a transfer study on previously unseen websites. |
+
+Retention: Each phase mixes new interactions with successful replay selected by perplexity. Updated policies change the failures used to generate later tasks.
+
+Reproduction: not-run. Safety: The reward model is imperfect (Table 3). Website-task success does not authorize live transactions or establish safe browsing.. COI: not-assessed.
+
+Sources inspected:
+
+- [Published record and version identity](https://proceedings.iclr.cc/paper_files/paper/2025/hash/c66e1fcc9691aae706250638f36f681b-Abstract-Conference.html)
+- [PDF pp. 3–7 and 10: Sections 2–3, Tables 1 and 3; Appendices B–C, pp. 19–23, Figures 10–11.](https://proceedings.iclr.cc/paper_files/paper/2025/file/c66e1fcc9691aae706250638f36f681b-Paper-Conference.pdf)
+
+Limitations / next extraction:
+
+- For the 70B model Table 1 reports 49.1%, whereas Section 3.3 reports 47.3%. Do not pool or silently choose between them.
+- Most RL comparators use first-phase data; DigiRL stays with the first set of instructions. Differences in data and optimization prevent sole attribution to curriculum adaptation.
 
 ## Are Self-Evolving Agents Continual Learners?
 

@@ -117,6 +117,7 @@ They are background sources, not additional method entries.
 | Find and classify a resource | [Taxonomy and boundary rules](docs/TAXONOMY.md) |
 | Inspect all entries and missing extraction | [Inventory](docs/survey/catalog.md) · [machine-readable JSON](docs/survey/catalog.json) |
 | Trace publication versions and screening decisions | [Search record](docs/survey/SEARCH.md) |
+| Follow a retained artifact across domains | [Study lineages and transfer](docs/survey/LINEAGES.md) |
 | Compare update loops and evidence | [Extraction protocol](docs/survey/PROTOCOL.md) · [evidence matrix](docs/survey/EVIDENCE.md) |
 | Plan chapters and resolve gaps | [Research questions](docs/survey/README.md) · [review queue](docs/survey/REVIEW_QUEUE.md) |
 | Understand the repository layout | [Documentation map](docs/README.md) |
@@ -160,6 +161,10 @@ unless an evidence record explicitly documents independent reproduction.
   updates with gains across seven search benchmarks and six out-of-domain
   sets.
   **Targets:** Parameters, Co-evolution.
+- [DeepSearch-World](https://aclanthology.org/2026.emnlp-main.1117/) — Updates a search policy with verified multi-step trajectories and tests how much transfer to live search depends on additional training with real tools.
+  **Targets:** Parameters.
+- [EvolveR](https://proceedings.mlr.press/v306/wu26bf.html) — Distills search trajectories into reusable principles, prunes weak principles and updates the policy by reinforcement learning on subsequent interactions.
+  **Targets:** Parameters, Skills.
 - [FlowBalance](https://arxiv.org/abs/2609.03241) — Reweights policy updates
   from verifier-derived group advantage and calibrated self-guidance,
   retaining or reversing on-policy signals to improve reasoning reward and
@@ -257,6 +262,8 @@ unless an evidence record explicitly documents independent reproduction.
   safety-gated distillation reuses them for tool planning across geospatial
   benchmarks.
   **Targets:** Memory, Skills, Topology.
+- [In-Context Abstraction Learning (ICAL)](https://proceedings.neurips.cc/paper_files/paper/2024/hash/8ac50fd0a4eeeb1f077b17bb7c5353c3-Abstract-Conference.html) — Revises noisy demonstrations with execution feedback, saves annotated multimodal examples and retrieves them to guide agents on new web and household tasks. Run in isolation.
+  **Targets:** Memory.
 - [KOPE: Experience-Driven Workflow and Experience Graph Memory](https://arxiv.org/abs/2608.25570) — Records hardware-kernel
   optimization decisions and correctness/performance feedback in an experience
   graph, then retrieves it under a fixed budget for continual optimization.
@@ -288,6 +295,8 @@ unless an evidence record explicitly documents independent reproduction.
   Edits retained memory-use experiences from judged answers and reflections,
   then evaluates selected checkpoints on held-out folds of long-term memory QA.
   **Targets:** Memory.
+- [MindForge](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f82cb74b5d40004cb96d1426fc12fccf-Abstract-Conference.html) — Remembers failed actions and partner advice from Minecraft interactions, then retrieves past experience and code routines during later solo tasks. Run in isolation.
+  **Targets:** Memory, Skills.
 - [OpenViking](https://github.com/volcengine/OpenViking) — Stores memories,
   resources, and skills in a browsable context filesystem; commits session
   experience to long-term memory and reports LoCoMo/tau2-bench gains with
@@ -370,16 +379,26 @@ unless an evidence record explicitly documents independent reproduction.
   updates through paired evaluation before frozen cross-fold testing. Use isolated
   environments.
   **Targets:** Knowledge, Tools.
+- [InterPreT](https://www.roboticsproceedings.org/rss20/p034.html) — Uses language feedback to repair robot predicates and learn action preconditions and effects, then plans new tasks with the retained domain model. Run in isolation.
+  **Targets:** Knowledge.
+- [IntKB](https://aclanthology.org/2020.coling-main.490/) — Historical precursor. Asks users to verify text-grounded facts, adds approved triples to a knowledge base and uses them to retrain extraction and ranking models.
+  **Targets:** Knowledge, Parameters.
+- [KNOWBOT](https://aclanthology.org/N15-1086/) — Historical precursor. Pools concept relations from user explanations, filters unsupported singletons and tests whether the resulting graph helps answer other science questions.
+  **Targets:** Knowledge.
 - [Knowledge-Centric Self-Improvement](https://github.com/recursive-knowledge/KSI) —
   [Paper](https://arxiv.org/abs/2607.19592). Runs disposable agents that
   distill evidence-grounded forums into shared knowledge, then seeds later
   attempts; gains transfer across held-out tasks and model families.
+  **Targets:** Knowledge.
+- [LEGO-Prover](https://proceedings.iclr.cc/paper_files/paper/2024/hash/85dca46374dc0f27b4bb5f265b3d17f0-Abstract-Conference.html) — Adds verified lemmas to a searchable library for subsequent proof attempts. A later compute-controlled study questions whether sharing them across problems helps. Run in isolation.
   **Targets:** Knowledge.
 - [ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving](https://arxiv.org/abs/2608.26334) — Evolves Lean-verified proof
   DAGs with neural variation operators, retaining checked schemas across
   problems and exposing residual subgoals for typed recombination across three
   benchmarks.
   **Targets:** Knowledge, Topology.
+- [RA-CRF](https://aclanthology.org/2026.findings-emnlp.1819/) — Adds test-validated repair strategies to an error taxonomy between rounds. Reported gains also include additional repair attempts.
+  **Targets:** Knowledge, Skills.
 - [VISA: Agentic Self-Evolving Data Synthesis for Multimodal Instruction Following](https://arxiv.org/abs/2608.26013) — Synthesizes multimodal
   instructions from persistent constraint memory, writes verifier and
   target-model failures back into later rounds, and improves MM-IFEval while
@@ -401,6 +420,8 @@ unless an evidence record explicitly documents independent reproduction.
   reward-hacking candidates, and reports held-out transfer from a reproducible
   27-task demo.
   **Targets:** Skills, Tools, Topology.
+- [CASCADE](https://www.nature.com/articles/s42256-026-01350-5) — Saves verified scientific workflows for later runs and tests whether a different model can use them on repeated or related tasks. Run in isolation.
+  **Targets:** Skills.
 - [Coalition-Aware Skill Reliability](https://arxiv.org/abs/2608.22610) —
   Audits coalition-level skill contributions and masks transfer-harmful
   entries, improving LoCoMo, LongMemEval, HotpotQA, and ALFWorld while
@@ -576,6 +597,8 @@ unless an evidence record explicitly documents independent reproduction.
   canary-tests revisions on real traffic, and reports benchmark gains with
   rollback-ready lineage.
   **Targets:** Skills, Memory.
+- [XSkill (multimodal agents)](https://proceedings.mlr.press/v306/jiang26aq.html) — Consolidates multimodal tool-use experiences and procedures, then retrieves them using visual context. Distinct from the team-skill project xskill.
+  **Targets:** Skills, Memory.
 
 ### Tools
 
@@ -585,9 +608,15 @@ unless an evidence record explicitly documents independent reproduction.
   feedback, and evaluates reusable capability growth across later tasks. Run
   only in an isolated sandbox.
   **Targets:** Tools.
+- [CRAFT](https://proceedings.iclr.cc/paper_files/paper/2024/hash/af31604708f3e44b4de9fdfa6dcaa9d1-Abstract-Conference.html) — Turns correct example programs into parameterized functions, checks and deduplicates them, then retrieves selected functions for new problems. Run in isolation.
+  **Targets:** Tools.
 - [DynaSaur](https://proceedings.colm.cc/paper_files/paper/2025/hash/ffe44976d273c8e5bb4b9ae2ebe746e2-Abstract-Conference.html) — Builds a retrievable library of generated Python functions across episodes, freezing accumulation for the main GAIA test. Run in isolation.
   **Targets:** Tools.
 - [GATE](https://aclanthology.org/2026.acl-long.87/) — Retains tools used in correct solutions, records their calls, merges overlapping functions and prunes the library by usage. Run in isolation.
+  **Targets:** Tools.
+- [LATM](https://proceedings.iclr.cc/paper_files/paper/2024/hash/ed91353f700d113e5d848c7e04a858b0-Abstract-Conference.html) — Caches a task-specific Python function and examples of how to call it after execution checks, allowing later instances to skip tool construction. Run in isolation.
+  **Targets:** Tools.
+- [LearnAct](https://proceedings.colm.cc/paper_files/paper/2024/hash/86d1ab582afb247ccaa84bec4a7e24f7-Abstract-Conference.html) — Revises callable actions and usage notes after failures, selects updates by training success and step validity, and reuses them on new instances. Run in isolation.
   **Targets:** Tools.
 - [Mem²Evolve](https://buaa-irip-llm.github.io/Mem2Evolve/) —
   [Paper](https://aclanthology.org/2026.acl-long.952/),
@@ -849,6 +878,8 @@ unless an evidence record explicitly documents independent reproduction.
 
 Co-evolution denotes coupled change, not simply multi-agent execution. See
 [boundary decisions](docs/TAXONOMY.md) before assigning secondary targets.
+- [WebRL](https://proceedings.iclr.cc/paper_files/paper/2025/hash/c66e1fcc9691aae706250638f36f681b-Abstract-Conference.html) — Turns failed web tasks into a filtered curriculum, then trains an actor and critic whose new failures guide the next round.
+  **Targets:** Co-evolution, Parameters.
 
 ## Benchmarks and Evaluation
 

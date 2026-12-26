@@ -188,6 +188,153 @@
       "review": null
     },
     {
+      "id": "https://aclanthology.org/2026.emnlp-main.1117/",
+      "title": "DeepSearch-World",
+      "section": "Resource Map",
+      "category": "Parameters",
+      "primaryTarget": "Parameters",
+      "targets": [
+        "Parameters"
+      ],
+      "description": "Updates a search policy with verified multi-step trajectories and tests how much transfer to live search depends on additional training with real tools.",
+      "sources": [
+        {
+          "label": "DeepSearch-World",
+          "url": "https://aclanthology.org/2026.emnlp-main.1117/"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "needs-review",
+      "review": {
+        "status": "needs-review",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "DeepSearch-World: Self-Distillation for Deep Search Agents in a Verifiable Environment",
+          "authors": [
+            "Xinyu Geng",
+            "Xuanhua He",
+            "Sixiang Chen",
+            "Yanjing Xiao",
+            "Fan Zhang",
+            "Shijue Huang",
+            "Haitao Mi",
+            "Zhenwen Liang",
+            "Tianqing Fang",
+            "Yi R. Fung"
+          ],
+          "year": 2026,
+          "venue": "EMNLP 2026",
+          "doi": "10.18653/2026.emnlp-main.1117",
+          "version": "ACL Anthology 2026.emnlp-main.1117, pp. 25576–25601."
+        },
+        "sources": [
+          {
+            "url": "https://aclanthology.org/2026.emnlp-main.1117/",
+            "locator": "Published record and version identity"
+          },
+          {
+            "url": "https://aclanthology.org/2026.emnlp-main.1117.pdf",
+            "locator": "Sections 3–4, pp. 25578–25584; Tables 3–4, Limitations and Ethical Considerations, p. 25584; Appendix B.3, p. 25590."
+          }
+        ],
+        "artifact": "The updated Qwen search policy and a replay pool of verified trajectories persist across rounds. The offline Wikipedia corpus stays fixed.",
+        "feedback": "The environment checks entity progress, supplies staged feedback on failures and filters completed trajectories before training.",
+        "retention": "DeepSearch-Evolve converts verified rollouts into ReAct examples, mixes earlier rounds with recency weighting and fine-tunes the next policy. A separate GRPO stage uses real tools.",
+        "evaluation": "The authors report 31.9% on DeepSearch-Val with staged reflection versus 24.7% without reflection. Omitting real-tool GRPO changes validation from 31.9% to 31.6% but Search-QA from 58.2% to 53.2% (Table 3).",
+        "safety": "The offline environment limits uncontrolled browsing during distillation, not during real-tool adaptation. The authors flag Wikipedia bias and CC BY-SA attribution obligations (p. 25584).",
+        "conflictOfInterest": "Partial funding from the HKUST–Tsinghua Joint Research Initiative Fund is acknowledged (p. 25584); other interests not assessed.",
+        "limitations": [
+          "Sections 4.1 and 4.3.1 specify 11 main rounds; Appendix B.3 lists 15. Confirm the checkpoint before reproducing the training budget.",
+          "DeepSearch-Val informs round selection and uses a closed Wikipedia environment. It is not an independent test of live web generalization."
+        ],
+        "reproducibility": "not-run",
+        "comparison": {
+          "backbone": "Qwen3.5-9B; the paper compares DeepSearch-World-9B to Qwen3.5-9B-Instruct.",
+          "tasksAndSplits": "420K QA pool; 377 DeepSearch-Val cases reserved from trajectory generation and training. Search-QA uses external tools.",
+          "baseline": "No reflection, generic-only reflection and no real-tool GRPO (Table 3); conversion variants (Table 4).",
+          "updateBudget": "Main text: 11 rounds, 10,000 questions per generation batch, 4,000 verified trajectories per update, one epoch per round, then 1,600 real-tool instances. Appendix B.3 differs on round count.",
+          "metrics": "DeepSearch-Val and Search-QA scores reported as percentages.",
+          "uncertainty": "Table 3 averages three runs without reporting dispersion or establishing that each run retrained from scratch.",
+          "transferAndForgetting": "Table 3b separates closed-environment scores from live-tool adaptation. Replay addresses forgetting by design, not by a direct retention measurement."
+        }
+      }
+    },
+    {
+      "id": "https://proceedings.mlr.press/v306/wu26bf.html",
+      "title": "EvolveR",
+      "section": "Resource Map",
+      "category": "Parameters",
+      "primaryTarget": "Parameters",
+      "targets": [
+        "Parameters",
+        "Skills"
+      ],
+      "description": "Distills search trajectories into reusable principles, prunes weak principles and updates the policy by reinforcement learning on subsequent interactions.",
+      "sources": [
+        {
+          "label": "EvolveR",
+          "url": "https://proceedings.mlr.press/v306/wu26bf.html"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "From Interactions to Principles: Experience-Driven Self-Distillation for Evolving LLM Agents",
+          "authors": [
+            "Rong Wu",
+            "Xiaoman Wang",
+            "Jianbiao Mei",
+            "Pinlong Cai",
+            "Daocheng Fu",
+            "Cheng Yang",
+            "Licheng Wen",
+            "Xuemeng Yang",
+            "Yufan Shen",
+            "Yuxin Wang",
+            "Botian Shi"
+          ],
+          "year": 2026,
+          "venue": "ICML 2026",
+          "version": "PMLR 306:137024–137044, wu26bf."
+        },
+        "sources": [
+          {
+            "url": "https://proceedings.mlr.press/v306/wu26bf.html",
+            "locator": "Published record and version identity"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/wu26bf/wu26bf.pdf",
+            "locator": "PDF pp. 3–7, 9 and 12: Sections 3–4, Tables 1 and 4, Appendix A.1."
+          }
+        ],
+        "artifact": "A trained search policy and a separate bank of procedural principles. The external factual corpus is not the updated artifact.",
+        "feedback": "Exact-match answer reward and formatting incentives for reasoning and search shape policy updates; past usage informs principle selection.",
+        "retention": "The agent distills its own trajectories, merges equivalent principles and prunes low-scoring ones. GRPO updates weights from subsequent rollouts that can retrieve those principles.",
+        "evaluation": "On Qwen2.5-3B the authors report mean exact match of 0.382 for the full agent, 0.325 with RL alone and 0.357 with principle distillation and retrieval but no RL (Table 4). On TriviaQA the full agent scores 0.584 versus 0.587 for Search-R1-base (Table 1).",
+        "safety": "Errors can enter both the principle bank and the trained policy. Deduplication is not a check on correctness.",
+        "conflictOfInterest": "The authors acknowledge support from Shanghai Artificial Intelligence Laboratory (PDF p. 9); other interests not assessed.",
+        "limitations": [
+          "The reward also favors particular search patterns. Changes in strategy use cannot be attributed solely to answer correctness.",
+          "The seven benchmarks all involve QA. The average gain does not imply every domain improved or that long-term retention was tested."
+        ],
+        "reproducibility": "not-run",
+        "comparison": {
+          "backbone": "Qwen2.5-3B and 7B; BGE-M3 embeddings. Component comparisons use 3B.",
+          "tasksAndSplits": "Natural Questions and HotpotQA training splits supply experience. Evaluation adds TriviaQA, PopQA, 2WikiMultiHopQA, MuSiQue and Bamboogle as out-of-domain tasks.",
+          "baseline": "RL alone and principle distillation plus retrieval without RL (Table 4); Search-R1 and static RAG (Table 1).",
+          "updateBudget": "About 700 cold-start examples, three SFT epochs; 128 prompts with eight trajectories each per RL step. Retrieval returns up to three principles per experience search.",
+          "metrics": "Exact match by dataset and mean over seven QA tasks.",
+          "uncertainty": "Tables 1 and 4 give point estimates, not intervals across independent training runs.",
+          "transferAndForgetting": "Five held-out QA domains test transfer. Removing access to principles does not undo weight updates or measure forgetting."
+        }
+      }
+    },
+    {
       "id": "https://arxiv.org/abs/2609.03241",
       "title": "FlowBalance",
       "section": "Resource Map",
@@ -981,6 +1128,71 @@
       "review": null
     },
     {
+      "id": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/8ac50fd0a4eeeb1f077b17bb7c5353c3-Abstract-Conference.html",
+      "title": "In-Context Abstraction Learning (ICAL)",
+      "section": "Resource Map",
+      "category": "Memory",
+      "primaryTarget": "Memory",
+      "targets": [
+        "Memory"
+      ],
+      "description": "Revises noisy demonstrations with execution feedback, saves annotated multimodal examples and retrieves them to guide agents on new web and household tasks. Run in isolation.",
+      "sources": [
+        {
+          "label": "In-Context Abstraction Learning (ICAL)",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/8ac50fd0a4eeeb1f077b17bb7c5353c3-Abstract-Conference.html"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "VLM Agents Generate Their Own Memories: Distilling Experience into Embodied Programs of Thought",
+          "authors": [
+            "Gabriel Sarch",
+            "Lawrence Jang",
+            "Michael J. Tarr",
+            "William W. Cohen",
+            "Kenneth Marino",
+            "Katerina Fragkiadaki"
+          ],
+          "year": 2024,
+          "venue": "NeurIPS 2024",
+          "version": "Advances in Neural Information Processing Systems 37, main conference",
+          "doi": "10.52202/079017-2418"
+        },
+        "sources": [
+          {
+            "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/8ac50fd0a4eeeb1f077b17bb7c5353c3-Abstract-Conference.html",
+            "locator": "Conference proceedings: title, author list and publication record. Published paper (indexed OpenReview copy; direct access may be restricted): References [76] Voyager and [70] Reflexion; Sections 3.2–3.4, Section 4, Table 2 (VisualWebArena), Appendix S5.1.3 (feedback)"
+          }
+        ],
+        "artifact": "A memory of annotated demonstrations. The stored programs remain tied to examples and are retrieved as context rather than installed as new APIs.",
+        "feedback": "Human observers can reject proposed web actions and explain mistakes. For household tasks the implementation also translates simulator progress into feedback.",
+        "retention": "The model edits trajectories and annotations, retries within a feedback limit and stores successful examples. It retrieves examples using instruction, textual state and visual similarity.",
+        "evaluation": "On previously unseen VisualWebArena episodes, the authors report 20.9% success for ICAL with GPT-4V versus 14.1% for GPT-4V with set-of-marks prompting (Table 2). The 22.7% ICAL average includes seen episodes.",
+        "comparison": {
+          "backbone": "GPT-4V for the cited web comparison, with text and image embeddings for example retrieval.",
+          "tasksAndSplits": "VisualWebArena has 910 episodes. The authors stratify by exposure during learning. A separate 257-episode subset is used for ablations.",
+          "baseline": "GPT-4V with set-of-marks and hand-designed examples. The compared systems do not have the same feedback history.",
+          "updateBudget": "Thirty human and 62 model trajectories provide 92 web examples. The reported deployment retrieves five examples. Guidance during correction is additional supervision.",
+          "metrics": "Task success for seen, unseen and pooled episodes. These figures are distinct from TEACh goal-condition success.",
+          "uncertainty": "Table 2 does not provide confidence intervals over independently collected example memories.",
+          "transferAndForgetting": "The unseen partition assesses reuse beyond observed episodes. It does not establish that no near-duplicate tasks exist or that old capabilities persist indefinitely."
+        },
+        "safety": "Use isolated benchmark sites, remove personal data from stored screenshots and review generated actions before execution.",
+        "limitations": [
+          "The pooled web score includes learning episodes and must not be cited as fully held out.",
+          "Feedback protocols differ across domains. The passive Ego4D experiment omits the interactive verification step."
+        ],
+        "reproducibility": "not-run",
+        "conflictOfInterest": "No affiliation with the cited work identified in this extraction; no independent human conflict review."
+      }
+    },
+    {
       "id": "https://arxiv.org/abs/2608.25570",
       "title": "KOPE: Experience-Driven Workflow and Experience Graph Memory",
       "section": "Resource Map",
@@ -1208,6 +1420,70 @@
           "Later optimization can regress; Table 5 includes a worse Llama fold. Judge reliability and out-of-domain transfer remain limited, not universal improvement.",
           "Release scripts require paths, model services and a selected step_x checkpoint. Frozen data/checkpoints and raw runs are absent from the inspected tree; exact reproduction is unverified. Apache-2.0 code terms do not establish external data rights."
         ]
+      }
+    },
+    {
+      "id": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f82cb74b5d40004cb96d1426fc12fccf-Abstract-Conference.html",
+      "title": "MindForge",
+      "section": "Resource Map",
+      "category": "Memory",
+      "primaryTarget": "Memory",
+      "targets": [
+        "Memory",
+        "Skills"
+      ],
+      "description": "Remembers failed actions and partner advice from Minecraft interactions, then retrieves past experience and code routines during later solo tasks. Run in isolation.",
+      "sources": [
+        {
+          "label": "MindForge",
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f82cb74b5d40004cb96d1426fc12fccf-Abstract-Conference.html"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "MindForge: Empowering Embodied Agents with Theory of Mind for Lifelong Cultural Learning",
+          "authors": [
+            "Mircea Lică",
+            "Ojas Shirekar",
+            "Baptiste Colle",
+            "Chirag Raman"
+          ],
+          "year": 2025,
+          "venue": "NeurIPS 2025",
+          "version": "Advances in Neural Information Processing Systems 38, main conference",
+          "doi": "10.52202/085713-5659"
+        },
+        "sources": [
+          {
+            "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/f82cb74b5d40004cb96d1426fc12fccf-Abstract-Conference.html",
+            "locator": "Conference proceedings: title, author list and publication record. Published paper (indexed OpenReview copy; direct access may be restricted): Section 4.4 builds on Voyager [11]; Section 5.4 and Table 3 (tech tree); Appendix A.2, Table 5 (solo transfer after collaboration)"
+          }
+        ],
+        "artifact": "Partner histories, failed attempts and beliefs derived from communication, alongside a separate procedural store of successful code routines.",
+        "feedback": "Action outcomes expose faulty plans. Peer dialogue provides corrections that can change beliefs about the world or another agent.",
+        "retention": "The agent recalls similar failures, summarizes prior interactions and reuses routines. In the post-collaboration protocol it acts alone with beliefs retained from earlier exchanges.",
+        "evaluation": "The authors report 58.33% wood collection success after prior collaboration versus 50% without collaboration for Mixtral-8x7B (Table 5). With Llama 3.1-70B, mixed-expertise teams reached iron tools in 2/3 runs versus 0/3 without collaboration (Table 3).",
+        "comparison": {
+          "backbone": "Mixtral-8x7B for the quoted transfer result and Llama 3.1-70B for the separate progression result.",
+          "tasksAndSplits": "Minecraft dirt and wood collection, including solo performance after collaboration on an adjacent task. The separate tech-tree runs track wooden, stone and iron tools.",
+          "baseline": "MindForge without collaboration for each cited comparison. Voyager provides another baseline, not an isolated intervention on memory.",
+          "updateBudget": "Table 2 allows four attempts on isolated tasks with dialogue where applicable. Table 3 counts prompting iterations to milestones; dialogue costs are not equalized.",
+          "metrics": "Success fraction after collaboration, milestone attainment and iterations to milestones. These are different protocols.",
+          "uncertainty": "Table 5 reports 24 trials; Table 3 has only three trials per variant. The latter counts should not be treated as stable effect estimates.",
+          "transferAndForgetting": "Table 5 tests whether previously learned information helps without a partner. Transfer between two related tasks is not a test of long-term forgetting."
+        },
+        "safety": "Keep Minecraft code in a restricted game environment and treat remembered peer messages as untrusted data.",
+        "limitations": [
+          "An advising partner changes the information available and can require additional inference. These results do not isolate the memory store from that extra supervision.",
+          "Collaboration alone does not demonstrate reciprocal evolution of a population."
+        ],
+        "reproducibility": "not-run",
+        "conflictOfInterest": "No affiliation with the cited work identified in this extraction; no independent human conflict review."
       }
     },
     {
@@ -1854,6 +2130,208 @@
       }
     },
     {
+      "id": "https://www.roboticsproceedings.org/rss20/p034.html",
+      "title": "InterPreT",
+      "section": "Resource Map",
+      "category": "Knowledge",
+      "primaryTarget": "Knowledge",
+      "targets": [
+        "Knowledge"
+      ],
+      "description": "Uses language feedback to repair robot predicates and learn action preconditions and effects, then plans new tasks with the retained domain model. Run in isolation.",
+      "sources": [
+        {
+          "label": "InterPreT",
+          "url": "https://www.roboticsproceedings.org/rss20/p034.html"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "INTERPRET: Interactive Predicate Learning from Language Feedback for Generalizable Task Planning",
+          "authors": [
+            "Muzhi Han",
+            "Yifeng Zhu",
+            "Song-Chun Zhu",
+            "Ying Nian Wu",
+            "Yuke Zhu"
+          ],
+          "year": 2024,
+          "venue": "RSS 2024",
+          "version": "Robotics: Science and Systems XX, paper 034",
+          "doi": "10.15607/RSS.2024.XX.034"
+        },
+        "sources": [
+          {
+            "url": "https://www.roboticsproceedings.org/rss20/p034.html",
+            "locator": "Conference proceedings: title, author list and publication record"
+          },
+          {
+            "url": "https://www.roboticsproceedings.org/rss20/p034.pdf",
+            "locator": "Section II.B cites Voyager [64]; Sections IV–V, Figure 2, Tables I–III (learning, simulation and transfer), Figure 5 (hardware)"
+          }
+        ],
+        "artifact": "A reusable model of the world: grounded predicates and symbolic action operators. Predicate code implements the model rather than providing a separate action interface.",
+        "feedback": "Explanations of failed actions and unmet goals supply labels for predicate correction. Observed transitions constrain preconditions and effects.",
+        "retention": "InterPreT revises predicate functions, relearns operators from accumulated transitions and compiles the resulting domain into PDDL for later planning.",
+        "evaluation": "The authors report 73% average success on the simulated Combined tests versus 68% for IM + Object + Scene + Precond (Table II). Real StoreObjects Combined yielded 1/5 versus 0/5 for IM + Object (Figure 5a).",
+        "comparison": {
+          "backbone": "GPT-4 for predicate induction with symbolic planning and domain-specific perception.",
+          "tasksAndSplits": "Three simulated domains with ten tasks per test condition. Hardware tests cover StoreObjects and SetTable with five tasks per condition.",
+          "baseline": "The stronger simulation comparator receives learned information; hardware uses the object-only comparator. Neither comparison isolates predicate learning alone.",
+          "updateBudget": "Ten simple training tasks per domain with language feedback. The hardware SetTable run starts with StoreObjects predicates.",
+          "metrics": "Task success by domain and condition, including new goals combined with more objects.",
+          "uncertainty": "Three training and test seeds in simulation; one training run on hardware. The five hardware cases are not five independent training runs.",
+          "transferAndForgetting": "Table III tests transferring predicates between domains sharing a perception API. It does not measure long-term forgetting."
+        },
+        "safety": "Inspect generated predicate code in a sandbox and separately validate sensing, planning and motion constraints before any hardware use.",
+        "limitations": [
+          "The simulator and physical setup use different feedback and sample sizes. A combined simulation average is not a hardware success rate.",
+          "The transfer experiment retains the perception interface; robustness to a new sensor interface is untested here."
+        ],
+        "reproducibility": "not-run",
+        "conflictOfInterest": "No affiliation with the cited work identified in this extraction; no independent human conflict review."
+      }
+    },
+    {
+      "id": "https://aclanthology.org/2020.coling-main.490/",
+      "title": "IntKB",
+      "section": "Resource Map",
+      "category": "Knowledge",
+      "primaryTarget": "Knowledge",
+      "targets": [
+        "Knowledge",
+        "Parameters"
+      ],
+      "description": "Historical precursor. Asks users to verify text-grounded facts, adds approved triples to a knowledge base and uses them to retrain extraction and ranking models.",
+      "sources": [
+        {
+          "label": "IntKB",
+          "url": "https://aclanthology.org/2020.coling-main.490/"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "IntKB: A Verifiable Interactive Framework for Knowledge Base Completion",
+          "authors": [
+            "Bernhard Kratzwald",
+            "Guo Kunpeng",
+            "Stefan Feuerriegel",
+            "Dennis Diefenbach"
+          ],
+          "year": 2020,
+          "venue": "COLING 2020",
+          "doi": "10.18653/v1/2020.coling-main.490",
+          "version": "ACL Anthology 2020.coling-main.490, pp. 5591–5603."
+        },
+        "sources": [
+          {
+            "url": "https://aclanthology.org/2020.coling-main.490/",
+            "locator": "Published record and version identity"
+          },
+          {
+            "url": "https://aclanthology.org/2020.coling-main.490.pdf",
+            "locator": "Sections 4–6, pp. 5594–5597; Sections 7.3–7.4, Figure 2 and Table 3, pp. 5599–5600."
+          }
+        ],
+        "artifact": "Approved entity triples enter a working knowledge base. A relation extractor and answer reranker separately retain updates to their parameters.",
+        "feedback": "The system presents a candidate with supporting text or abstains. In the experiment, gold labels simulate approval or rejection rather than real annotator decisions.",
+        "retention": "Approved triples are linked to entities and added immediately. Batches of approvals produce new positive and negative examples for continued training.",
+        "evaluation": "The authors report positive-example span Hits@1 rising from 29.7% to 46.2% on initially unseen relations (Figure 2), with a trade-off in detecting unanswerable queries. The separate zero-shot entity-linking test reaches only 25.3% P@1 with rank-based linking (Table 3).",
+        "safety": "Approvals can propagate incorrect entities into both the KB and later training. A text match need not identify the right entity.",
+        "conflictOfInterest": "Guo Kunpeng and Dennis Diefenbach list The QA Company SAS among their affiliations (p. 5591); other interests not assessed.",
+        "limitations": [
+          "Gold-label simulation does not measure actual human verification error or effort.",
+          "The longitudinal outcome is text-span accuracy, not a verified rate of correct additions to a live public KB."
+        ],
+        "reproducibility": "not-run",
+        "comparison": {
+          "backbone": "Pre-LLM QA pipeline with sentence selection, BERT span extraction, answer reranking and optional abstention.",
+          "tasksAndSplits": "Wikidata subset paired with English Wikipedia. Known relations initialize training. The initially unseen relation subset has separate interaction and held-out evaluation splits.",
+          "baseline": "Same model before versus after simulated feedback on initially unseen relations.",
+          "updateBudget": "Over 9,000 simulated interactions. Per iteration, up to 30 queries per relation are screened and at most ten shown to the simulated annotator.",
+          "metrics": "Span Hits@1 on answerable queries, negative recall and combined accuracy (Figure 2); entity precision measured separately (Table 3).",
+          "uncertainty": "Figure 2 tracks updates on a reused test split, not independent replications of the interaction stream.",
+          "transferAndForgetting": "Tests later queries for relations exposed during adaptation. No matched longitudinal test of retention on the original relation set."
+        }
+      }
+    },
+    {
+      "id": "https://aclanthology.org/N15-1086/",
+      "title": "KNOWBOT",
+      "section": "Resource Map",
+      "category": "Knowledge",
+      "primaryTarget": "Knowledge",
+      "targets": [
+        "Knowledge"
+      ],
+      "description": "Historical precursor. Pools concept relations from user explanations, filters unsupported singletons and tests whether the resulting graph helps answer other science questions.",
+      "sources": [
+        {
+          "label": "KNOWBOT",
+          "url": "https://aclanthology.org/N15-1086/"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "Learning Knowledge Graphs for Question Answering through Conversational Dialog",
+          "authors": [
+            "Ben Hixon",
+            "Peter Clark",
+            "Hannaneh Hajishirzi"
+          ],
+          "year": 2015,
+          "venue": "NAACL-HLT 2015",
+          "doi": "10.3115/v1/N15-1086",
+          "version": "ACL Anthology N15-1086, pp. 851–861."
+        },
+        "sources": [
+          {
+            "url": "https://aclanthology.org/N15-1086/",
+            "locator": "Published record and version identity"
+          },
+          {
+            "url": "https://aclanthology.org/N15-1086.pdf",
+            "locator": "Sections 2–4, pp. 852–855; Section 5, Table 2 and singleton analysis, pp. 856–858."
+          }
+        ],
+        "artifact": "A domain graph links user-explained concepts in science questions to concepts in supporting sentences.",
+        "feedback": "A dialogue manager solicits explanations for answer choices, then checks whether new links improve the support for an answer.",
+        "retention": "Each elicitation dialogue starts empty. After alignment and adjacency pruning, the evaluation pools learned relations across dialogues and removes singleton utterance links for reuse in QA.",
+        "evaluation": "The authors report 57% accuracy with all dialogue relations, 45% when withholding each question’s own dialogues and 41% with identity matching alone (Table 2). Keeping singleton links reduces leave-one-out accuracy to 32% (p. 858).",
+        "safety": "Repeated suggestions from users need not be true. Recurrence is a noise filter, not independent fact verification.",
+        "conflictOfInterest": "not-assessed",
+        "limitations": [
+          "The 57% condition reuses dialogues about test questions. Only the leave-one-question-out condition tests reuse on questions without their own dialogue.",
+          "This pre-LLM system measures human-assisted knowledge acquisition on a small domain, not autonomous learning across domains."
+        ],
+        "reproducibility": "not-run",
+        "comparison": {
+          "backbone": "Pre-LLM dialogue manager and graph-based QA over the SCITEXT corpus.",
+          "tasksAndSplits": "107 fourth-grade New York Regents science questions; Section 4 selects 53 for dialogue. Section 5 pools 431 dialogues and evaluates on 107 questions.",
+          "baseline": "Identity matching, WordNet and PPDB relations; leave-one-out retrieval with versus without singleton removal.",
+          "updateBudget": "431 dialogues in aggregate; utterance-level pruning and cross-dialogue pooling, not a fixed number of model training steps.",
+          "metrics": "Four-choice QA accuracy (Table 2), distinct from dialogue completion (Table 1).",
+          "uncertainty": "Table 2 reports point estimates on 107 shared questions without intervals. The four-point leave-one-out gap is descriptive.",
+          "transferAndForgetting": "Leave-one-out tests reuse across questions in one domain. No sequential forgetting test."
+        }
+      }
+    },
+    {
       "id": "https://github.com/recursive-knowledge/KSI",
       "title": "Knowledge-Centric Self-Improvement",
       "section": "Resource Map",
@@ -1878,6 +2356,84 @@
       "review": null
     },
     {
+      "id": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/85dca46374dc0f27b4bb5f265b3d17f0-Abstract-Conference.html",
+      "title": "LEGO-Prover",
+      "section": "Resource Map",
+      "category": "Knowledge",
+      "primaryTarget": "Knowledge",
+      "targets": [
+        "Knowledge"
+      ],
+      "description": "Adds verified lemmas to a searchable library for subsequent proof attempts. A later compute-controlled study questions whether sharing them across problems helps. Run in isolation.",
+      "sources": [
+        {
+          "label": "LEGO-Prover",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/85dca46374dc0f27b4bb5f265b3d17f0-Abstract-Conference.html"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "LEGO-Prover: Neural Theorem Proving with Growing Libraries",
+          "authors": [
+            "Haiming Wang",
+            "Huajian Xin",
+            "Chuanyang Zheng",
+            "Zhengying Liu",
+            "Qingxing Cao",
+            "Yinya Huang",
+            "Jing Xiong",
+            "Han Shi",
+            "Enze Xie",
+            "Jian Yin",
+            "Zhenguo Li",
+            "Xiaodan Liang"
+          ],
+          "year": 2024,
+          "venue": "ICLR 2024",
+          "version": "Twelfth International Conference on Learning Representations, conference paper"
+        },
+        "sources": [
+          {
+            "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/85dca46374dc0f27b4bb5f265b3d17f0-Abstract-Conference.html",
+            "locator": "Conference proceedings: title, author list and publication record"
+          },
+          {
+            "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/85dca46374dc0f27b4bb5f265b3d17f0-Paper-Conference.pdf",
+            "locator": "Section 2 cites Voyager and LATM; Section 3 and Algorithm 1 (library updates), Section 4.1 footnote 3 (splits), Table 2 and Section 4.3.2"
+          },
+          {
+            "url": "https://aclanthology.org/2026.eacl-long.163.pdf",
+            "locator": "Independent follow-up by Berlot-Attwell et al., EACL 2026: Section 3, Figure 4, Llama 3.1 full-test ablation immediately before Figure 7, Appendix C.1.2. This is published counterevidence, not a rerun by the curator."
+          }
+        ],
+        "artifact": "An expanding store of formal lemmas and their proofs. Although the authors call them skills, these entries encode mathematical facts for later retrieval.",
+        "feedback": "Proof-checker acceptance determines which lemmas enter the store. Missing lemmas generate requests for the parallel evolver.",
+        "retention": "The prover and evolver populate a shared library with verified statements and variants. Later attempts can retrieve them; retrieval itself is not evidence of cross-problem use.",
+        "evaluation": "With human informal proofs, the original authors report 55.3% validation success versus 50.4% without the library (Table 2). A later Llama 3.1 study found 30.9% without cross-problem sharing versus 29.0% with it (EACL 2026, text adjoining Figure 7).",
+        "comparison": {
+          "backbone": "Original: ChatGPT (GPT-3.5) and Isabelle with human informal proofs for the cited comparison. Follow-up: Llama 3.1-8B, not an identical replication.",
+          "tasksAndSplits": "Updated miniF2F, 244 validation and 244 test problems. The original paper treats both partitions alike for proving and ablates only on validation. The follow-up comparison uses the full test split.",
+          "baseline": "Original removal also disables the evolver. The later ablation keeps within-problem refinement but prevents sharing between problems.",
+          "updateBudget": "The original Table 2 allows 100 proof attempts per problem. That does not equalize total token use. The follow-up controls compute when restricting sharing.",
+          "metrics": "Fraction of problems proved under a search budget, not single-attempt accuracy, number of lemmas or fraction reused.",
+          "uncertainty": "Original Table 2 gives point estimates. The separate follow-up reports 30.9 ± 1.3% without sharing versus 29.0 ± 2.1% with sharing over three runs.",
+          "transferAndForgetting": "The follow-up challenges the attribution of performance gains to cross-problem reuse. Neither study establishes durable retention under task drift."
+        },
+        "safety": "Isolate generated proof scripts, pin the proof environment and restrict file access and resource usage.",
+        "limitations": [
+          "A persistent update mechanism is documented; a causal benefit of cross-problem reuse is disputed. Do not treat library growth as sufficient evidence.",
+          "The reported validation rate with human informal proofs is not a test result or the union of runs. The later test rates use a different model and should not be pooled."
+        ],
+        "reproducibility": "not-run",
+        "conflictOfInterest": "No affiliation with the cited work identified in this extraction; no independent human conflict review."
+      }
+    },
+    {
       "id": "https://arxiv.org/abs/2608.26334",
       "title": "ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving",
       "section": "Resource Map",
@@ -1897,6 +2453,73 @@
       "sourceProfile": "paper-linked",
       "evidenceStatus": "not-extracted",
       "review": null
+    },
+    {
+      "id": "https://aclanthology.org/2026.findings-emnlp.1819/",
+      "title": "RA-CRF",
+      "section": "Resource Map",
+      "category": "Knowledge",
+      "primaryTarget": "Knowledge",
+      "targets": [
+        "Knowledge",
+        "Skills"
+      ],
+      "description": "Adds test-validated repair strategies to an error taxonomy between rounds. Reported gains also include additional repair attempts.",
+      "sources": [
+        {
+          "label": "RA-CRF",
+          "url": "https://aclanthology.org/2026.findings-emnlp.1819/"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "From Bugs to Fixes: Self-Evolving Hierarchical Knowledge Graphs for LLM-Based Code Repair",
+          "authors": [
+            "Haoyue Ran",
+            "Junguo Zhu",
+            "Hongyu Ge"
+          ],
+          "year": 2026,
+          "venue": "Findings of EMNLP 2026",
+          "doi": "10.18653/2026.findings-emnlp.1819",
+          "version": "ACL Anthology 2026.findings-emnlp.1819, pp. 38859–38873."
+        },
+        "sources": [
+          {
+            "url": "https://aclanthology.org/2026.findings-emnlp.1819/",
+            "locator": "Published record and version identity"
+          },
+          {
+            "url": "https://aclanthology.org/2026.findings-emnlp.1819.pdf",
+            "locator": "Algorithm 1 and Section 3.5, p. 38864; Sections 4–6, Tables 1 and 3, pp. 38865–38866; Limitations, p. 38867."
+          }
+        ],
+        "artifact": "An error taxonomy and its linked repair strategies and templates. The tested language models remain frozen.",
+        "feedback": "Failures supply execution reports. Passing regression tests gates the admission of new knowledge graph nodes.",
+        "retention": "The system indexes new error types and associated strategies after verification. Writes occur between repair rounds, so later retrieval can use the revised graph.",
+        "evaluation": "The authors report DeepSeek-V3 BigCodeBench Pass@1 of 50.17% initially, 59.91% after one round and 65.52% after up to three (Table 1). The no-update condition also scores 59.91% at round one, before graph writes take effect (Table 3).",
+        "safety": "Generated programs require isolated execution. Passing a benchmark test suite does not establish that a retained repair is safe or generally correct.",
+        "conflictOfInterest": "not-assessed",
+        "limitations": [
+          "Table 3 compares a one-round no-update variant to a three-round full system. There is no matched three-round graph-freeze control in that table.",
+          "Cumulative repair success on Python functions with unit tests is not a clean estimate of transfer to untouched tasks or multi-file repositories."
+        ],
+        "reproducibility": "not-run",
+        "comparison": {
+          "backbone": "Eight frozen models including DeepSeek-V3, Qwen, Llama and GPT variants; temperature zero (Section 4.2).",
+          "tasksAndSplits": "BigCodeBench Full and HumanEvalPack Python; initial and repaired programs scored on the same task set.",
+          "baseline": "Initial generation and the one-round no-graph-update ablation; compare at the same attempt budget.",
+          "updateBudget": "At most three repair rounds per problem, early exit on passing tests. Accepted updates can affect subsequent rounds.",
+          "metrics": "Cumulative Pass@1 with one final program per problem, not independent Pass@k samples.",
+          "uncertainty": "Tables 1 and 3 report point estimates without replication intervals; the successive rounds reuse tasks.",
+          "transferAndForgetting": "Two benchmarks probe coverage, but these comparisons do not isolate transfer of newly added nodes or forgetting of old ones."
+        }
+      }
     },
     {
       "id": "https://arxiv.org/abs/2608.26013",
@@ -2032,6 +2655,71 @@
       "sourceProfile": "repository-only",
       "evidenceStatus": "not-extracted",
       "review": null
+    },
+    {
+      "id": "https://www.nature.com/articles/s42256-026-01350-5",
+      "title": "CASCADE",
+      "section": "Resource Map",
+      "category": "Skills",
+      "primaryTarget": "Skills",
+      "targets": [
+        "Skills"
+      ],
+      "description": "Saves verified scientific workflows for later runs and tests whether a different model can use them on repeated or related tasks. Run in isolation.",
+      "sources": [
+        {
+          "label": "CASCADE",
+          "url": "https://www.nature.com/articles/s42256-026-01350-5"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "Cumulative agentic skill creation through autonomous development and evolution",
+          "authors": [
+            "Xu Huang",
+            "Junwu Chen",
+            "Yuxing Fei",
+            "Zhuohan Li",
+            "Philippe Schwaller",
+            "Gerbrand Ceder"
+          ],
+          "year": 2026,
+          "venue": "Nature Machine Intelligence 8, 1912–1926",
+          "doi": "10.1038/s42256-026-01350-5",
+          "version": "Published paper; selected sections and tables checked"
+        },
+        "sources": [
+          {
+            "url": "https://www.nature.com/articles/s42256-026-01350-5",
+            "locator": "Results, memory-on comparison (Self-Mem and Trans-Mem, following Table 1); Methods, benchmark evaluation and repetitions."
+          }
+        ],
+        "artifact": "Reusable executable procedures stored in a shared memory. The store is not counted as a second evolving capability.",
+        "feedback": "An evaluator confirms solutions before they enter the skill store.",
+        "retention": "Self-Mem writes successful solutions across repetitions. Trans-Mem lets a different model use the existing store read-only.",
+        "evaluation": "Authors report GPT-4.1-mini overall success of 72.8% without memory and 96.6% with read-only access to skills built by GPT-5. The self-memory trajectory is a separate comparison.",
+        "comparison": {
+          "backbone": "GPT-4.1-mini reader, GPT-5 donor.",
+          "tasksAndSplits": "SciSkillBench, 116 tasks; repetition or related-task exposure.",
+          "baseline": "Memory disabled versus read-only donor memory.",
+          "updateBudget": "Three repetitions per question and configuration. Donor skill acquisition adds cost.",
+          "metrics": "Overall success, not cumulative pass@3.",
+          "uncertainty": "Repeated access is not independent resampling of a fresh library.",
+          "transferAndForgetting": "Reader-model transfer; not evidence of transfer to unseen task families."
+        },
+        "reproducibility": "not-run",
+        "safety": "Read-only bibliographic assessment. Stored code is not trusted for execution.",
+        "conflictOfInterest": "Author disclosures not independently assessed.",
+        "limitations": [
+          "Prior exposure to the same benchmark limits conclusions about generalization.",
+          "The memory-off comparison in Table 1 alone tests real-time problem solving, not accumulation."
+        ]
+      }
     },
     {
       "id": "https://arxiv.org/abs/2608.22610",
@@ -3170,6 +3858,73 @@
       "review": null
     },
     {
+      "id": "https://proceedings.mlr.press/v306/jiang26aq.html",
+      "title": "XSkill (multimodal agents)",
+      "section": "Resource Map",
+      "category": "Skills",
+      "primaryTarget": "Skills",
+      "targets": [
+        "Skills",
+        "Memory"
+      ],
+      "description": "Consolidates multimodal tool-use experiences and procedures, then retrieves them using visual context. Distinct from the team-skill project xskill.",
+      "sources": [
+        {
+          "label": "XSkill (multimodal agents)",
+          "url": "https://proceedings.mlr.press/v306/jiang26aq.html"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "XSkill: Continual Learning from Experience and Skills in Multimodal Agents",
+          "authors": [
+            "Guanyu Jiang",
+            "Zhaochen Su",
+            "Xiaoye Qu",
+            "Yi R. Fung"
+          ],
+          "year": 2026,
+          "venue": "ICML 2026",
+          "version": "PMLR 306:53078–53104 for publication identity; arXiv 2603.12056v1 for experimental details."
+        },
+        "sources": [
+          {
+            "url": "https://proceedings.mlr.press/v306/jiang26aq.html",
+            "locator": "Official PMLR author list, publication, abstract and page range."
+          },
+          {
+            "url": "https://arxiv.org/html/2603.12056v1",
+            "locator": "Sections 2–3.1 (usage history, sampling and AWM baseline), Tables 1–2, Gemini-2.5-Pro block."
+          }
+        ],
+        "artifact": "Action-level experience records and task-level procedures in a multimodal agent.",
+        "feedback": "Cross-rollout critique, visual context and the usage history of retrieved guidance.",
+        "retention": "The agent consolidates traces and reusable skills. Context-specific pruning of a retrieved copy is separate from writing the persistent pool.",
+        "evaluation": "In the inspected version, Gemini-2.5-Pro on VisualToolBench has Average@4 of 30.49% with XSkill, 25.93% with AWM and 25.35% with tools alone (Table 2).",
+        "comparison": {
+          "backbone": "Gemini-2.5-Pro subset.",
+          "tasksAndSplits": "100 accumulation tasks sampled per benchmark; remaining examples for evaluation.",
+          "baseline": "Tools only and AWM under common tool availability.",
+          "updateBudget": "Four evaluation rollouts; identical total cost of creating experience is not established.",
+          "metrics": "Average@4, not Pass@4.",
+          "uncertainty": "Four rollouts are not four independent accumulation splits.",
+          "transferAndForgetting": "In-benchmark transfer, not open-ended retention."
+        },
+        "reproducibility": "not-run",
+        "safety": "No independent safety assessment.",
+        "conflictOfInterest": "Author disclosures not independently assessed.",
+        "limitations": [
+          "Version-specific extraction; verify final table before quoting.",
+          "The joint comparison does not separate upstream skill learning from retrieval. This is not the SkillNerds software entry."
+        ]
+      }
+    },
+    {
       "id": "https://github.com/zzatpku/AgentFactory",
       "title": "AgentFactory",
       "section": "Resource Map",
@@ -3239,6 +3994,78 @@
           "uncertainty": "Table 1 reports averages without confidence intervals or seed dispersion.",
           "transferAndForgetting": "Near-transfer to similar tasks; no direct test of forgetting on earlier cases or far-domain generalization."
         }
+      }
+    },
+    {
+      "id": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/af31604708f3e44b4de9fdfa6dcaa9d1-Abstract-Conference.html",
+      "title": "CRAFT",
+      "section": "Resource Map",
+      "category": "Tools",
+      "primaryTarget": "Tools",
+      "targets": [
+        "Tools"
+      ],
+      "description": "Turns correct example programs into parameterized functions, checks and deduplicates them, then retrieves selected functions for new problems. Run in isolation.",
+      "sources": [
+        {
+          "label": "CRAFT",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/af31604708f3e44b4de9fdfa6dcaa9d1-Abstract-Conference.html"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "CRAFT: Customizing LLMs by Creating and Retrieving from Specialized Toolsets",
+          "authors": [
+            "Lifan Yuan",
+            "Yangyi Chen",
+            "Xingyao Wang",
+            "Yi Fung",
+            "Hao Peng",
+            "Heng Ji"
+          ],
+          "year": 2024,
+          "venue": "ICLR 2024",
+          "version": "Twelfth International Conference on Learning Representations, conference paper"
+        },
+        "sources": [
+          {
+            "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/af31604708f3e44b4de9fdfa6dcaa9d1-Abstract-Conference.html",
+            "locator": "Conference proceedings: title, author list and publication record"
+          },
+          {
+            "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/af31604708f3e44b4de9fdfa6dcaa9d1-Paper-Conference.pdf",
+            "locator": "Sections 2.1–2.2 (tool selection and retrieval), Sections 3.1–3.2, Tables 2–3 and Appendix B (construction samples)"
+          },
+          {
+            "url": "https://proceedings.colm.cc/paper_files/paper/2025/hash/ffe44976d273c8e5bb4b9ae2ebe746e2-Abstract-Conference.html",
+            "locator": "Citation trail only: DynaSaur (COLM 2025), Section 5.3 and references, cites Yuan et al. (2023), arXiv:2309.17428. Numerical results here come from the final ICLR paper."
+          }
+        ],
+        "artifact": "A domain library of reusable Python functions with names and docstrings, constructed before evaluation.",
+        "feedback": "The original answer checks the specific solution and its generalized version. GPT-4 selects among functions with matching names and argument counts.",
+        "retention": "The constructor turns constants into arguments and keeps validated functions. A separate retriever uses problem text, function names and documentation to select tools for later queries.",
+        "evaluation": "On TabMWP the authors report 88.4% exact match for CRAFT versus 80.6% for vanilla program generation but 89.2% for BM25 retrieval from the same library (Table 2).",
+        "comparison": {
+          "backbone": "GPT-4 generates and abstracts programs; GPT-3.5 Turbo is the reported downstream backbone.",
+          "tasksAndSplits": "TabMWP and MATH algebra libraries use the corresponding training splits. A separate visual question answering study uses different source data and metrics.",
+          "baseline": "Vanilla program generation lacks the custom library. BM25 with that library is the more direct comparison for the retrieval rule.",
+          "updateBudget": "Appendix B describes 500 construction problems for a tabular or algebra toolset: 200 initially, then three batches of 100.",
+          "metrics": "TabMWP exact-match accuracy; do not pool it with visual question answering scores.",
+          "uncertainty": "Table 2 gives point estimates, not uncertainty across independently built libraries.",
+          "transferAndForgetting": "Evaluation probes downstream reuse of an offline library, not continual updates to it during deployment or delayed forgetting."
+        },
+        "safety": "Review dependencies and sandbox both tool construction and invocation; correct answers do not exclude file access or other side effects.",
+        "limitations": [
+          "The validation input for an abstracted function is its own source problem. This does not establish correctness on other inputs.",
+          "Table 2 does not demonstrate a consistent advantage over alternative retrievers or equate construction costs across systems."
+        ],
+        "reproducibility": "not-run",
+        "conflictOfInterest": "No affiliation with the cited work identified in this extraction; no independent human conflict review."
       }
     },
     {
@@ -3386,6 +4213,143 @@
           "Removing demonstrations does not remove tools. The paper links code and data; split files and implementation were not independently verified."
         ],
         "reproducibility": "not-run"
+      }
+    },
+    {
+      "id": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/ed91353f700d113e5d848c7e04a858b0-Abstract-Conference.html",
+      "title": "LATM",
+      "section": "Resource Map",
+      "category": "Tools",
+      "primaryTarget": "Tools",
+      "targets": [
+        "Tools"
+      ],
+      "description": "Caches a task-specific Python function and examples of how to call it after execution checks, allowing later instances to skip tool construction. Run in isolation.",
+      "sources": [
+        {
+          "label": "LATM",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/ed91353f700d113e5d848c7e04a858b0-Abstract-Conference.html"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "Large Language Models as Tool Makers",
+          "authors": [
+            "Tianle Cai",
+            "Xuezhi Wang",
+            "Tengyu Ma",
+            "Xinyun Chen",
+            "Denny Zhou"
+          ],
+          "year": 2024,
+          "venue": "ICLR 2024",
+          "version": "Twelfth International Conference on Learning Representations, conference paper"
+        },
+        "sources": [
+          {
+            "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/ed91353f700d113e5d848c7e04a858b0-Abstract-Conference.html",
+            "locator": "Conference proceedings: title, author list and publication record"
+          },
+          {
+            "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/ed91353f700d113e5d848c7e04a858b0-Paper-Conference.pdf",
+            "locator": "Sections 3–4 (proposal, verification, wrapping and dispatcher); Sections 5.1–5.3 and Tables 2–3 (use accuracy versus construction success)"
+          },
+          {
+            "url": "https://proceedings.colm.cc/paper_files/paper/2025/hash/ffe44976d273c8e5bb4b9ae2ebe746e2-Abstract-Conference.html",
+            "locator": "Citation trail only: DynaSaur (COLM 2025), Section 5.3 and references, cites Cai et al. (2023), arXiv:2305.17126. Numerical results here come from the final ICLR paper."
+          }
+        ],
+        "artifact": "A cache of Python functions wrapped with input-to-call demonstrations for particular task types.",
+        "feedback": "Execution errors trigger another proposal. Verification runs tests derived from validation cases; retries at this stage change the calls, not the function.",
+        "retention": "The maker wraps accepted code and usage examples for later queries. The dispatcher can request another tool when the cache lacks one.",
+        "evaluation": "On Word Sorting the authors report 98.3% for the GPT-3.5 Turbo tool user versus 59.2% for chain of thought. On five-object Logical Deduction GPT-4 scored 86.6% with the tool versus 88.8% without it (Table 2).",
+        "comparison": {
+          "backbone": "GPT-4 makes the Table 2 tools; either GPT-3.5 Turbo or GPT-4 uses them.",
+          "tasksAndSplits": "Five BIG-bench tasks and one scheduling task, each with three construction, three validation and 240 test instances.",
+          "baseline": "Chain-of-thought prompting with the same user model. It lacks the separate maker calls.",
+          "updateBudget": "Up to three retries each for proposal and verification, then one model call per test instance at use time.",
+          "metrics": "Per-task accuracy in Table 2; Table 3 separately measures tool-making success.",
+          "uncertainty": "The Table 2 accuracy estimates lack repeated-construction intervals; successful tool use and reliable construction are different outcomes.",
+          "transferAndForgetting": "The cache transfers to additional instances of the same task type. The dispatcher study does not establish long-term retention under distribution shift."
+        },
+        "safety": "Run generated functions and tests without network access or ambient credentials, with resource limits.",
+        "limitations": [
+          "Three validation examples cannot establish general correctness. Verification also edits test calls, so independent checks remain necessary.",
+          "Savings depend on sufficient repeated demand to amortize construction, and accuracy need not improve on every task."
+        ],
+        "reproducibility": "not-run",
+        "conflictOfInterest": "No affiliation with the cited work identified in this extraction; no independent human conflict review."
+      }
+    },
+    {
+      "id": "https://proceedings.colm.cc/paper_files/paper/2024/hash/86d1ab582afb247ccaa84bec4a7e24f7-Abstract-Conference.html",
+      "title": "LearnAct",
+      "section": "Resource Map",
+      "category": "Tools",
+      "primaryTarget": "Tools",
+      "targets": [
+        "Tools"
+      ],
+      "description": "Revises callable actions and usage notes after failures, selects updates by training success and step validity, and reuses them on new instances. Run in isolation.",
+      "sources": [
+        {
+          "label": "LearnAct",
+          "url": "https://proceedings.colm.cc/paper_files/paper/2024/hash/86d1ab582afb247ccaa84bec4a7e24f7-Abstract-Conference.html"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "source-checked",
+      "review": {
+        "status": "source-checked",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "Empowering Large Language Model Agents through Action Learning",
+          "authors": [
+            "Haiteng Zhao",
+            "Chang Ma",
+            "Guoyin Wang",
+            "Jing Su",
+            "Lingpeng Kong",
+            "Jingjing Xu",
+            "Zhi-Hong Deng",
+            "Hongxia Yang"
+          ],
+          "year": 2024,
+          "venue": "COLM 2024",
+          "version": "First Conference on Language Modeling; published conference version on OpenReview"
+        },
+        "sources": [
+          {
+            "url": "https://proceedings.colm.cc/paper_files/paper/2024/hash/86d1ab582afb247ccaa84bec4a7e24f7-Abstract-Conference.html",
+            "locator": "Conference proceedings: title, author list and publication record. Published paper (indexed OpenReview copy; direct access may be restricted): Sections 4.1–4.2, Algorithm 1 and Equation 3; Section 5 adapts Voyager for comparison; Tables 2–3 report test results"
+          }
+        ],
+        "artifact": "Python functions that wrap primitive actions, paired with documentation for invoking the learned interface.",
+        "feedback": "Training failures trigger proposals. The selection score adds the fraction of tasks solved to the fraction of actions executed successfully (Equation 3).",
+        "retention": "The highest-scoring candidate replaces the action set and instructions for later trials. The agent keeps them when moving to test instances of the same type.",
+        "evaluation": "With GPT-4 acting, the authors report 82.8% versus 72.1% average success on Robotic Planning (Table 2) and 72.2% versus 58.0% on ALFWorld (Table 3), both against adapted Voyager.",
+        "comparison": {
+          "backbone": "GPT-4 learns actions. GPT-4 or GPT-3.5 Turbo acts at test time; cited results use GPT-4.",
+          "tasksAndSplits": "Four simulated planning tasks and six ALFWorld types. Three instances randomly selected per task for training; remaining instances for testing.",
+          "baseline": "Voyager adapted to this train/test protocol, not its original Minecraft evaluation. Separate Reflexion variants also learn across instances.",
+          "updateBudget": "Four samples per update. Training stops at error-free completion of all training instances or an optimization cap.",
+          "metrics": "Average task success; action validity also enters selection but is not the test success metric.",
+          "uncertainty": "Section 5 reports three runs per task; Tables 2–3 give averages without intervals.",
+          "transferAndForgetting": "Transfer is to other instances of the same task type. No delayed retention test is established by these comparisons."
+        },
+        "safety": "Restrict generated functions to a sandbox and approved simulation primitives; successful execution alone does not certify a safe physical action.",
+        "limitations": [
+          "Selection on three examples can favor task-specific functions. Neither benchmark establishes physical robot performance.",
+          "The test model and learning model can differ; the smaller actor still relies on GPT-4 during learning."
+        ],
+        "reproducibility": "not-run",
+        "conflictOfInterest": "No affiliation with the cited work identified in this extraction; no independent human conflict review."
       }
     },
     {
@@ -5123,6 +6087,81 @@
       "sourceProfile": "paper-linked",
       "evidenceStatus": "not-extracted",
       "review": null
+    },
+    {
+      "id": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/c66e1fcc9691aae706250638f36f681b-Abstract-Conference.html",
+      "title": "WebRL",
+      "section": "Resource Map",
+      "category": "Co-evolution",
+      "primaryTarget": "Co-evolution",
+      "targets": [
+        "Co-evolution",
+        "Parameters"
+      ],
+      "description": "Turns failed web tasks into a filtered curriculum, then trains an actor and critic whose new failures guide the next round.",
+      "sources": [
+        {
+          "label": "WebRL",
+          "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/c66e1fcc9691aae706250638f36f681b-Abstract-Conference.html"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "needs-review",
+      "review": {
+        "status": "needs-review",
+        "reviewedAt": "2026-12-26",
+        "reviewer": "Codex (AI-assisted extraction; no independent human review)",
+        "bibliography": {
+          "title": "WebRL: Training LLM Web Agents via Self-Evolving Online Curriculum Reinforcement Learning",
+          "authors": [
+            "Zehan Qi",
+            "Xiao Liu",
+            "Iat Long Iong",
+            "Hanyu Lai",
+            "Xueqiao Sun",
+            "Jiadai Sun",
+            "Xinyue Yang",
+            "Yu Yang",
+            "Shuntian Yao",
+            "Wei Xu",
+            "Jie Tang",
+            "Yuxiao Dong"
+          ],
+          "year": 2025,
+          "venue": "ICLR 2025",
+          "version": "ICLR conference proceedings, c66e1fcc9691aae706250638f36f681b."
+        },
+        "sources": [
+          {
+            "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/c66e1fcc9691aae706250638f36f681b-Abstract-Conference.html",
+            "locator": "Published record and version identity"
+          },
+          {
+            "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/c66e1fcc9691aae706250638f36f681b-Paper-Conference.pdf",
+            "locator": "PDF pp. 3–7 and 10: Sections 2–3, Tables 1 and 3; Appendices B–C, pp. 19–23, Figures 10–11."
+          }
+        ],
+        "artifact": "The web agent retains actor and critic weights, successful rollouts and failed instructions that seed an adaptive curriculum.",
+        "feedback": "A learned outcome model judges rollouts. Failures guide GPT-4o task generation, and a critic screens proposed tasks for difficulty.",
+        "retention": "Each phase mixes new interactions with successful replay selected by perplexity. Updated policies change the failures used to generate later tasks.",
+        "evaluation": "On WebArena-Lite the authors report 42.4% success with WebRL on Llama 3.1 8B, versus 30.3% with DigiRL and 20.6% with supervised fine-tuning (Table 1). Map performance declines after early gains (Appendix C, Figure 10).",
+        "safety": "The reward model is imperfect (Table 3). Website-task success does not authorize live transactions or establish safe browsing.",
+        "conflictOfInterest": "not-assessed",
+        "limitations": [
+          "For the 70B model Table 1 reports 49.1%, whereas Section 3.3 reports 47.3%. Do not pool or silently choose between them.",
+          "Most RL comparators use first-phase data; DigiRL stays with the first set of instructions. Differences in data and optimization prevent sole attribution to curriculum adaptation."
+        ],
+        "reproducibility": "not-run",
+        "comparison": {
+          "backbone": "Llama 3.1 8B actor initialized with supervised demonstrations; Llama 3.1 8B critic; GPT-4o generates new instructions.",
+          "tasksAndSplits": "WebArena-Lite demonstrations and generated training tasks; evaluation uses 165 test cases across five websites, not all 812 WebArena instructions.",
+          "baseline": "Llama 3.1 8B supervised behavior cloning and online DigiRL in the same environment.",
+          "updateBudget": "500 filtered new instructions per phase; replay capped at twice the new interaction data (Appendix B.1).",
+          "metrics": "Task success rate from the website evaluator, distinct from the outcome model’s agreement with labels.",
+          "uncertainty": "Appendix C and Figure 11 report four seeds for the phase curves. Table 1 gives point estimates.",
+          "transferAndForgetting": "Per-site trajectories reveal regressions. The five-site test is not a transfer study on previously unseen websites."
+        }
+      }
     },
     {
       "id": "https://github.com/Jasper-Yan/AgentStream",

@@ -13,6 +13,10 @@ All notable editorial updates are recorded here.
   Clarified APEx and AgentSquare, separated offline and online MCE, and
   qualified the GEA evaluation. Show comparison fields directly in evidence
   cards and recognize formal proceedings links in the catalog.
+- 3. Traced citations across embodied agents, tool creation, formal reasoning,
+  web tasks and scientific workflows. Added [study lineages](docs/survey/LINEAGES.md)
+  to distinguish transferring a procedure from transferring a knowledge base,
+  a policy or access to another agent's experience.
 
 ## 2026-12-21
 

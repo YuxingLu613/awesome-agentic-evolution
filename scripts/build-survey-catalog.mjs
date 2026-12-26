@@ -8,7 +8,7 @@ const LINKS = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
 const PAPER_HOSTS = new Set([
   "arxiv.org", "aclanthology.org", "openreview.net", "mlanthology.org",
   "proceedings.iclr.cc", "proceedings.mlr.press", "proceedings.neurips.cc",
-  "proceedings.colm.cc", "ijcai.org", "www.ijcai.org"
+  "proceedings.colm.cc", "ijcai.org", "www.ijcai.org", "www.roboticsproceedings.org"
 ]);
 const COMPARISON = {
   backbone: "Backbone", tasksAndSplits: "Tasks and exposure", baseline: "Control",

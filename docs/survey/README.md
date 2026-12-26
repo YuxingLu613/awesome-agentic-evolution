@@ -13,6 +13,13 @@ supports a claim: camera-ready and preprint tables can differ. A main track,
 Findings, an industry paper and a demo are different publication contexts;
 none tells us whether a retained update caused an improvement.
 
+## Trace the artifact across domains
+
+Use [study lineages](LINEAGES.md) to follow a research idea across domains.
+Classify the object the next agent receives, then check whether the receiving
+agent, the task, or both changed. A citation establishes intellectual context,
+not a shared evaluation protocol.
+
 ## Read and work in this order
 
 1. Use the [taxonomy](../TAXONOMY.md) to identify the retained update and its

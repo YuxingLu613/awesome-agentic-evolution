@@ -53,3 +53,33 @@ title: a workflow can be a reusable procedure or a routing graph.
 - Flag GATE for split review; keep the low-latency study in Industry.
   A-Mem tests recall, not success on an autonomous task. Do not infer
   persistent improvement from static tool selection or a single repair.
+
+## 3. Follow citations across domains
+
+Use the [lineages](LINEAGES.md) for the paper-to-paper links and section
+locators. Query proceedings by title and follow references in both directions:
+`site:roboticsproceedings.org Voyager skill library lifelong robots 2025`,
+`site:aclanthology.org "DynaSaur" reusable tools agent synthesis 2026`,
+`"LearnAct" learning actions tool agent ICML ACL WWW 2024 2025 DOI`,
+`site:proceedings.iclr.cc LEGO Prover 2024 Isabelle library lemmas`.
+Inspect journal results as well: CASCADE tests cross-model transfer, not a
+new task distribution. Include a cited predecessor on mechanism grounds,
+not because the later paper reports a large gain.
+
+The searchable title pool also included 39,006 records parsed from 13 annual
+tables of contents (ICML 2022–26, ICLR 2024–26, NeurIPS 2022–24, COLM 2025–26).
+This is an index size, **not** a full-text screening count or a count of unique
+studies. NeurIPS 2025–26 annual index requests failed; selected individual
+records were accessible. Do not infer an absence from those gaps.
+
+Separate COLM LearnAct from its mobile-GUI namesake and XSkill from the
+team-skill software entry. Defer SkillWeaver and OS-Copilot pending venue
+confirmation in this pass; revisit TroVE and AgentOptimizer with their cost
+controls. A borderline precursor without an LLM is historical context, not
+another positive LLM result.
+
+Follow-up: `site:aclanthology.org agent "knowledge graph" interactive agent "knowledge acquisition" lifelong dialogue continual KB learns from users unknown facts interactive`
+extended the window to pre-LLM work. KNOWBOT and IntKB are historical
+comparators only. Defer [KG-Agent](https://aclanthology.org/2025.acl-long.468/)
+as a knowledge-write example until a cross-query graph update is located.
+Static retrieval alone does not pass this gate.
