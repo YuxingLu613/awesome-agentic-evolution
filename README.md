@@ -6,10 +6,10 @@
 
 > From self-improving agents to co-evolving, open-ended agent ecosystems.
 
-When an LLM agent does better on the next task, what did it keep from
-the last one? And would the same budget spent on another attempt have
-worked just as well? This community index connects methods to the
-[experiments that test those questions](docs/survey/ATTRIBUTION.md).
+An LLM agent can turn a difficult task into a memory, a new skill, a tool
+or a better way to learn. As agents shape one another’s practice, a whole
+team can evolve. Explore [how agents improve themselves](docs/survey/SYNTHESIS.md)
+and [compare the experiments](docs/survey/CORE.md) behind these ideas.
 
 [Explore the living research dashboard →](https://yuxinglu613.github.io/awesome-agentic-evolution/)
 
@@ -23,12 +23,10 @@ worked just as well? This community index connects methods to the
   </a>
 </p>
 
-**Last editorial review:** 2026-12-26 (selected sources and classification; not a full evidence audit)
-
-**Which changes last, and how can we tell?** Begin with the [survey workspace](docs/survey/README.md),
-the [complete inventory and extraction status](docs/survey/catalog.md), and the
-[classification rules](docs/TAXONOMY.md). The repository is an evolving evidence
-base, not yet a completed systematic review or a verified living survey.
+**Survey focus · 2026-12-26:** [Self-evolution and co-evolution](docs/survey/SYNTHESIS.md)
+· [132 full-text comparisons](docs/survey/CORE.md)
+· [Which improvements last?](docs/survey/ATTRIBUTION.md)
+· [Complete inventory](docs/survey/catalog.md)
 
 ## Contents
 
@@ -123,6 +121,8 @@ These are background readings, not additional method studies.
 
 | Need | Start here |
 | --- | --- |
+| Trace an idea from one agent to a learning community | [Self-evolution, co-evolution and technical outlook](docs/survey/SYNTHESIS.md) |
+| Find a method, its comparison and the original table | [Full-text study index](docs/survey/CORE.md) |
 | Check if gains survive a reset or cost adjustment | [Attribution and counterevidence](docs/survey/ATTRIBUTION.md) |
 | Identify what other reviews already cover | [Related surveys](docs/survey/RELATED.md) |
 | Find and classify a resource | [Taxonomy and boundary rules](docs/TAXONOMY.md) |
@@ -133,9 +133,9 @@ These are background readings, not additional method studies.
 | Plan chapters and resolve gaps | [Research questions](docs/survey/README.md) · [review queue](docs/survey/REVIEW_QUEUE.md) |
 | Understand the repository layout | [Documentation map](docs/README.md) |
 
-The inventory is generated from this README. Detailed reviews live separately;
-missing reviews remain explicitly unextracted. Link checks, source reading,
-full evidence review, and experimental reproduction are different activities.
+The [survey workspace](docs/survey/README.md) connects three views: this
+inventory, focused comparisons drawn from full texts, and detailed evidence
+cards that track review and reproduction separately.
 
 ## Resource Map
 
