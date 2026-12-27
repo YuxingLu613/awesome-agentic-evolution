@@ -832,9 +832,9 @@ The same interaction pattern travels more easily between arithmetic tasks than f
 
 AFlow expands a tree of executable workflows. Repeated validation runs feed scores and edit histories back into selection, and the best workflow survives for deployment.
 
-**Comparison.** On HumanEval with DeepSeek-V2.5 executing, a workflow searched with GPT-4o-mini achieved 93.9% pass@1 versus 90.0% for Self Refine and 94.7% for a workflow searched with DeepSeek-V2.5.
+**Comparison.** On HumanEval, both DeepSeek-V2.5 and GPT-4o-mini reached 94.7% pass@1 with the workflow optimized using each as executor. Swapping workflows gave 93.9% for DeepSeek-V2.5 and 90.8% for GPT-4o-mini.
 
-Changing the executor while freezing the workflow separates portable coordination choices from adaptations to a particular model.
+The cost of transferring a workflow differed by direction. Comparing each recipient with its own tailored workflow reveals a gap that the two matched scores hide.
 
 *PDF: Figure 3 p. 5; search algorithm pp. 6–7; Table 2 and Figure 4 p. 9*
 

@@ -10,6 +10,7 @@ import {
   buildRepositorySnapshot,
   normalizeGitHubActivity
 } from "../scripts/build-dashboard-data.mjs";
+import { INNER_TARGETS, OUTER_TARGETS } from "../site/evolution-loop.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -347,6 +348,51 @@ test("normalizes GitHub repository activity without counting pull requests as is
   });
 });
 
+test("joins comparisons by catalog ID, keeping source links and card status independent", () => {
+  const id = "https://example.org/code";
+  const paper = "https://example.org/paper";
+  const sources = [{ label: "Code", url: id }, { label: "Paper", url: paper }];
+  const item = {
+    id, title: "Test system", section: "Resource Map", category: "Tools", primaryTarget: "Tools",
+    targets: ["Tools", "Co-evolution"], description: ", . Retains tools.", sources, evidenceStatus: "needs-review"
+  };
+  const study = {
+    id, method: "Build tools.", test: "Reuse versus reset.", insight: "Tools transfer.",
+    where: "Table 1, p. 3", paper, pdf: "https://example.org/paper.pdf"
+  };
+  const snapshotFor = (studies, resources = [item]) => buildRepositorySnapshot({
+    catalog: { resources },
+    core: { batches: [
+      { checkedAt: "2026-12-21", studies },
+      { checkedAt: "2026-11-30", studies: [] }
+    ] },
+    readme: README_FIXTURE,
+    changelog: `### Self-evolution across studies
+- Read the [study](docs/survey/CORE.md).
+  More details.
+### Evidence survey
+- 1. Added **tools**.
+${CHANGELOG_FIXTURE}`,
+    roadmap: ""
+  });
+  const snapshot = snapshotFor([study]);
+  assert.equal(snapshot.survey.checkedAt, "2026-12-21");
+  const { id: studyId, ...contrast } = study;
+  assert.deepEqual(snapshot.survey.entries, [{
+    ...item, description: "Retains tools.", contrast: { ...contrast, version: null }
+  }]);
+  assert.equal(snapshot.summary.coveredTargets, 1);
+  assert.equal(snapshot.landscape.find(t => t.id === "tools").highlights[0].url, studyId);
+  assert.deepEqual(snapshot.recent.map(r => r.text), [
+    "Read the study.", "Added tools.", "Added Memory Lab and its feedback-driven memory strategy."
+  ]);
+  assert.throws(() => snapshotFor([], [item, item]), /Duplicate catalog/);
+  assert.throws(() => snapshotFor([study, study]), /Duplicate core/);
+  assert.throws(() => snapshotFor([{ ...study, id: paper }]), /Unknown core/);
+  assert.throws(() => snapshotFor([{ ...study, paper: study.pdf }]), /Unknown core/);
+  assert.throws(() => snapshotFor([{ ...study, where: "" }]), /Incomplete core/);
+});
+
 test("builds a self-contained GitHub Pages artifact without invoking Jekyll", async (context) => {
   const output = await mkdtemp(path.join(tmpdir(), "agentic-evolution-pages-"));
   context.after(() => rm(output, { recursive: true, force: true }));
@@ -363,8 +409,44 @@ test("builds a self-contained GitHub Pages artifact without invoking Jekyll", as
   ]);
 
   assert.match(index, /Awesome Agentic Evolution/);
-  assert.equal(JSON.parse(data).summary.totalResources, snapshot.summary.totalResources);
+  assert.deepEqual(JSON.parse(data), snapshot);
   assert.equal(noJekyll, "");
+
+  const { resources } = JSON.parse(await readFile(path.join(ROOT, "docs/survey/catalog.json"), "utf8"));
+  const { batches } = JSON.parse(await readFile(path.join(ROOT, "docs/survey/core.json"), "utf8"));
+  const studies = batches.flatMap(b => b.studies);
+  assert.deepEqual(snapshot.summary, {
+    totalResources: resources.length,
+    methodCount: resources.filter(r => r.section === "Resource Map").length,
+    coreCount: studies.length,
+    evaluationCount: resources.filter(r => r.section === "Benchmarks and Evaluation").length,
+    coveredTargets: INNER_TARGETS.length
+  });
+  assert.equal(snapshot.survey.checkedAt, batches.map(b => b.checkedAt).sort().at(-1));
+  const entries = snapshot.survey.entries;
+  assert.deepEqual(entries.map(r => r.id), resources.map(r => r.id));
+  for (const entry of entries) {
+    const study = studies.find(s => s.id === entry.id);
+    if (!study) assert.equal(entry.contrast, null);
+    else {
+      assert.equal(entry.contrast.paper, study.paper);
+      assert.equal(entry.contrast.version, study.version ?? null);
+      assert.equal(entry.contrast.where, study.where);
+    }
+  }
+  for (const { label, count } of snapshot.landscape) {
+    assert.equal(count, resources.filter(r => r.targets.includes(label)).length);
+  }
+});
+
+test("the evolution simulator uses systems from each current catalog group", async () => {
+  const { resources } = JSON.parse(await readFile(path.join(ROOT, "docs/survey/catalog.json"), "utf8"));
+  for (const group of [...INNER_TARGETS, ...OUTER_TARGETS]) {
+    const tag = OUTER_TARGETS.includes(group) ? "Co-evolution" : group.label;
+    for (const title of group.systems) {
+      assert.ok(resources.some(r => r.title === title && r.targets.includes(tag)), title + " / " + tag);
+    }
+  }
 });
 
 test("separates manuscript gates from work items and keeps coverage-gap notes", () => {

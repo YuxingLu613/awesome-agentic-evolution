@@ -142,13 +142,51 @@ function extractResourceEntries(markdown) {
   return { entries, notes };
 }
 
+function buildSurvey(catalog, core) {
+  if (!Array.isArray(catalog?.resources) || !Array.isArray(core?.batches)) {
+    throw new Error("The survey requires both catalog resources and core batches");
+  }
+  const byId = new Map();
+  for (const resource of catalog.resources) {
+    const { id, title, section, category, primaryTarget, targets, description, sources, evidenceStatus } = resource;
+    if (byId.has(id)) throw new Error("Duplicate catalog ID: " + id);
+    if (!sources.some(({ url }) => url === id) || sources.some(({ url }) => !/^https?:\/\//.test(url))) {
+      throw new Error("Invalid catalog source: " + id);
+    }
+    if (section === "Resource Map" && (!targets.includes(primaryTarget) || targets.some(t => !resolveTargetId(t)))) {
+      throw new Error("Invalid catalog targets: " + id);
+    }
+    byId.set(id, {
+      id, title, section, category, primaryTarget, targets,
+      description: description.replace(/^[\s,.;·]+/, "").trim(),
+      sources, evidenceStatus, contrast: null
+    });
+  }
+
+  let checkedAt = null;
+  for (const batch of core.batches) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(batch.checkedAt)) throw new Error("Invalid comparison date");
+    if (!checkedAt || batch.checkedAt > checkedAt) checkedAt = batch.checkedAt;
+    for (const { id, method, test, insight, where, paper, pdf, version = null } of batch.studies) {
+      const entry = byId.get(id);
+      if (!entry?.sources.some(({ url }) => url === paper)) throw new Error("Unknown core study or source: " + id);
+      if (entry.contrast) throw new Error("Duplicate core study: " + id);
+      if (!/^https:\/\//.test(pdf) || [method, test, insight, where].some(field => !field?.trim())) {
+        throw new Error("Incomplete core contrast: " + id);
+      }
+      entry.contrast = { method, test, insight, where, paper, pdf, version };
+    }
+  }
+  return { entries: [...byId.values()], checkedAt };
+}
+
 function extractFieldUpdates(markdown) {
   const items = [];
   let active = false;
   let current = null;
 
   for (const line of markdown.split("\n")) {
-    if (/^### Field updates\s*$/.test(line)) {
+    if (/^### (?:Field updates|Evidence survey|Self-evolution across studies)\s*$/.test(line)) {
       active = true;
       current = null;
       continue;
@@ -168,7 +206,12 @@ function extractFieldUpdates(markdown) {
     }
   }
 
-  return items;
+  return items.map(({ text }) => ({
+    text: text.replace(/^\d+\.\s+/, "")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/`|\*\*/g, "")
+      .split(/(?<=\.)\s+(?=[A-Z])/, 1)[0]
+  }));
 }
 
 function extractRoadmap(markdown) {
@@ -328,12 +371,21 @@ export async function fetchGitHubActivity(repositoryName, token) {
 
 export function buildRepositorySnapshot({
   readme,
+  catalog,
+  core,
   changelog,
   roadmap,
   github,
   generatedAt = new Date().toISOString()
 }) {
-  const { entries: resources, notes } = extractResourceEntries(readme);
+  const survey = catalog || core ? buildSurvey(catalog, core) : null;
+  const { entries: resources, notes } = survey ? {
+    entries: survey.entries.filter(r => r.section === "Resource Map").map(r => ({
+      title: r.title, url: r.id, description: r.description,
+      primaryTarget: resolveTargetId(r.primaryTarget), targets: r.targets.map(resolveTargetId)
+    })),
+    notes: new Map()
+  } : extractResourceEntries(readme);
   const highlights = allocateHighlights(resources, TARGETS);
   const landscape = TARGETS.map((target) => {
     const matches = resources.filter((resource) => resource.targets.includes(target.id));
@@ -350,9 +402,13 @@ export function buildRepositorySnapshot({
   return {
     generatedAt,
     summary: {
-      totalResources: resources.length,
-      coveredTargets: landscape.filter(({ count }) => count > 0).length
+      totalResources: survey?.entries.length ?? resources.length,
+      methodCount: resources.length,
+      coreCount: survey?.entries.filter(r => r.contrast).length ?? 0,
+      evaluationCount: survey?.entries.filter(r => r.section === "Benchmarks and Evaluation").length ?? 0,
+      coveredTargets: landscape.filter(({ id, count }) => id !== "co-evolution" && count > 0).length
     },
+    survey,
     activity: github ?? { status: "unavailable" },
     landscape,
     recent: extractFieldUpdates(changelog).slice(0, 6),
@@ -368,8 +424,9 @@ export async function buildDashboardSite({
   skipGitHub = process.env.DASHBOARD_SKIP_GITHUB === "1"
 } = {}) {
   const output = path.resolve(root, outputDirectory);
-  const [readme, changelog, roadmap] = await Promise.all([
-    readFile(path.join(root, "README.md"), "utf8"),
+  const [catalog, core, changelog, roadmap] = await Promise.all([
+    readFile(path.join(root, "docs/survey/catalog.json"), "utf8").then(JSON.parse),
+    readFile(path.join(root, "docs/survey/core.json"), "utf8").then(JSON.parse),
     readFile(path.join(root, "CHANGELOG.md"), "utf8"),
     readFile(path.join(root, "ROADMAP.md"), "utf8")
   ]);
@@ -389,7 +446,8 @@ export async function buildDashboardSite({
   await writeFile(path.join(output, ".nojekyll"), "", "utf8");
 
   const snapshot = buildRepositorySnapshot({
-    readme,
+    catalog,
+    core,
     changelog,
     roadmap,
     github
