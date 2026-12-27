@@ -4,6 +4,21 @@ All notable editorial updates are recorded here.
 
 ## 2026-12-27
 
+### Evidence curation and review-queue resolutions
+
+- Added eight full-text `source-checked` evidence cards with seven-field
+  comparisons in `docs/survey/reviews.json`: **Mem²Evolve**,
+  **SciToolAgent-Evo**, **MemSkill**, **From Memory to Skills (MSCE)**,
+  **CoEvoKG**, **Knowledge-Centric Self-Improvement (KSI)**, **ProofEvolve**,
+  and **VISA**, bringing Tools (9/9; GATE remains `needs-review`) and Knowledge
+  (12/12) to complete extraction coverage. Reproduction remains `not-run`.
+- Resolved two Priority 1 [review-queue](docs/survey/REVIEW_QUEUE.md) items
+  (Memory vs. Skills boundaries for MemSkill and MSCE; artifact boundaries for
+  Mem²Evolve and SciToolAgent-Evo) and recorded dated classification decisions
+  for six studies in [TAXONOMY](docs/TAXONOMY.md#decisions-recorded-on-2026-12-27).
+- Updated target tags in `README.md` to match primary-source ablations and
+  regenerated survey catalog and evidence exports.
+
 ### Research dashboard
 
 - Connected the [field guide](https://yuxinglu613.github.io/awesome-agentic-evolution/)

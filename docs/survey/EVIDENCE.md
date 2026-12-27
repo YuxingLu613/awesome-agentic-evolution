@@ -18,21 +18,27 @@ All unextracted entries remain in the [complete inventory](catalog.md).
 | [EvoRec](https://arxiv.org/abs/2611.01977) | Memory | Personalized repair records and a shared hierarchy of experience-derived error patterns (Memory). Fixed agent weights and execution pipeline; tree edits organize experience, not agent topology. | Clicks/conversions and execution traces; replay tests whether a feedback item enters the top 50. At most five feedback items per user daily. | Seven learning days precede next-day evaluation on 28,227 users. Table 1 reports Hit@50 of 24.48% versus 23.90% without reflection; Table 5 compares components on 5,216 memory recipients. Seven-day online results concern the complete additional recommendation channel. |
 | [ExpeL](https://github.com/LeapLabTHU/ExpeL) | Memory | A pool of experience trajectories and a mutable list of textual insights used at inference; the acting model weights stay fixed. | Success and failure on training tasks support paired trajectory comparisons and pattern extraction across successful attempts. | For HotpotQA-to-FEVER transfer, the authors report 70 ± 0.7% success with target demonstrations during adaptation, 65 ± 1.7% without them and 63 ± 0.4% for ReAct (Table 1). |
 | [In-Context Abstraction Learning (ICAL)](https://proceedings.neurips.cc/paper_files/paper/2024/hash/8ac50fd0a4eeeb1f077b17bb7c5353c3-Abstract-Conference.html) | Memory | A memory of annotated demonstrations. The stored programs remain tied to examples and are retrieved as context rather than installed as new APIs. | Human observers can reject proposed web actions and explain mistakes. For household tasks the implementation also translates simulator progress into feedback. | On previously unseen VisualWebArena episodes, the authors report 20.9% success for ICAL with GPT-4V versus 14.1% for GPT-4V with set-of-marks prompting (Table 2). The 22.7% ICAL average includes seen episodes. |
+| [MemSkill](https://github.com/ViktorAxelsen/MemSkill) | Memory | Separates trace-local episodic memory (reset every trace) from two cross-trace persistent artifacts: a shared natural-language memory-skill bank (Skills) refined and expanded from four CRUD primitives, and three PPO-trained MLP controller networks selecting Top-K skills per span (Parameters). Base LLM executor, designer LLM, and embedding encoder remain frozen. | Downstream task rewards (F1 or embodied success rate) optimize the MLP controller via PPO over ordered Gumbel-Top-K selections; a sliding hard-case buffer clusters recurring query failures for periodic LLM-designer skill refinement and expansion. | Table 1 reports 53.82 L-J on LoCoMo and 60.89 on zero-shot LongMemEval transfer with LLaMA-3.3-70B-Instruct (vs 49.71 / 38.04 for A-MEM and 48.64 / 39.83 for MemoryOS), and 80.36% mean ALFWorld success. Transferred without retraining to Qwen3-Next-80B-A3B-Instruct, it reaches 54.14 LoCoMo, 60.40 LongMemEval, and 81.29% ALFWorld. Table 2 ablates both persistent artifacts on LoCoMo: removing the controller drops to 48.43 (LLaMA) / 42.84 (Qwen); disabling the designer drops to 46.50 / 36.15; refine-only reaches 47.45 / 48.88. |
 | [MetaMem](https://github.com/OpenBMB/MetaMem) | Memory | Editable memory-use experience units. Memory is the editorial unit; no separately evolving factual corpus, callable skill library, or model weights are established. | Ground-truth-conditioned LLM judgments and reflections propose additions, modifications, and deletions; a filtering prompt reconciles edits. | LongMemEval five-fold evaluation: 350 training, 50 validation, 100 test examples per fold, seed 42. Qwen3-30B-A3B-Instruct and Llama3.1-70B-Instruct; accuracy against LightMem and other memory/retrieval baselines, plus no-evolution/reflection ablations. |
 | [MindForge](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f82cb74b5d40004cb96d1426fc12fccf-Abstract-Conference.html) | Memory | Partner histories, failed attempts and beliefs derived from communication, alongside a separate procedural store of successful code routines. | Action outcomes expose faulty plans. Peer dialogue provides corrections that can change beliefs about the world or another agent. | The authors report 58.33% wood collection success after prior collaboration versus 50% without collaboration for Mixtral-8x7B (Table 5). With Llama 3.1-70B, mixed-expertise teams reached iron tools in 2/3 runs versus 0/3 without collaboration (Table 3). |
 | [Reflexion](https://github.com/noahshinn/reflexion) | Memory | Verbal reflections in a bounded episodic buffer, with no model weight update. | Task-specific reward or feedback may come from the environment, a heuristic or a model. The ALFWorld heuristic flags loops and long trajectories. | With the heuristic, the authors report 130 of 134 ALFWorld tasks solved cumulatively over 12 trials (Section 4.1, Figure 3). Separate reasoning and programming experiments use different evaluators. |
 | [ReMe](https://aclanthology.org/2026.findings-acl.829/) | Memory | Scenario-indexed experience records; Memory is the editorial unit, not a separately evolving skill library. | Task success and LLM quality judgments; retrieval-associated success counts are not causal attribution. | Qwen3-8B/14B/32B; BFCL-V3 50/150 acquisition/evaluation tasks, AppWorld 90/168 train/test-normal. Compares no memory, A-Mem, LangMem, fixed/dynamic ReMe; Avg@4/Pass@4 with three-run mean and standard deviation. |
 | [Adaptive Reflective Interactive Agent (ARIA)](https://aclanthology.org/2025.emnlp-industry.115/) | Knowledge | A repository of timestamped knowledge items with status and provenance metadata. | Uncertainty and unresolved conflicts trigger targeted requests for case labels, explanations or clarification from human experts. CUAD instead uses an LLM oracle. | For name screening at 100 queries, the authors report GPT-4o ARIA sensitivity/specificity of 0.8333/0.7423 versus 0.8013/0.7051 for budget-matched static retrieval (Table 1). |
+| [CoEvoKG](https://github.com/lazzy1225/CoEvoKG) | Knowledge | An evolving entity-indexed Wikipedia knowledge-graph chain pool enriched with solver-retrieved evidence passages (Knowledge), co-evolving with GRPO-trained solver weights and REINFORCE++-trained proposer weights on a shared backbone (Parameters, Co-evolution). | An LLM quality gate filters generated multi-hop questions for faithfulness and zero answer leakage; the solver receives answer correctness plus deterministic graph path-support process reward, and the proposer receives a bell-shaped difficulty reward annealed around target solver pass rate. | Table 1 reports 6-benchmark macro exact-match accuracy under a matched 314-step training budget: 42.1% on Qwen2.5-3B-Instruct (+11.2 over base, +3.7 over Search-R1, +5.9 over SSP), 54.1% on Qwen2.5-7B-Instruct (+10.1 over base, +4.0 over Search-R1, +3.2 over SSP), and 51.3% on Llama-3.1-8B-Instruct (+11.6 over base, +4.0 over Search-R1, +2.6 over SSP). Table 2 build-up ablation on Qwen2.5-7B shows SSP (50.9%) -> +KG tasks (52.4%, p=0.0011) -> +path/difficulty rewards (53.5%, p=0.0141) -> +verified write-back (54.1%, p=0.0314). |
 | [ContDa](https://github.com/Bingo-W/ContDa) | Knowledge | A tool-description corpus with relational notes. Knowledge is an editorial classification of API documentation; callable implementations are not the updated artifact. | Tool-probe observations guide description revisions and disambiguation; optional virtual-server observations may be LLM-simulated. | The paper reports stability/adaptation comparisons on dynamic StableToolBench and RestBench across three toolset-change patterns, with residual forgetting. |
 | [EvoOntology](https://github.com/ruc-datalab/EvoOntology) | Knowledge | Versioned semantic content and schema (Knowledge), plus separately editable callable interfaces (Tools); no model-weight update established. | Interaction traces guide single-layer patches; parent and candidate share validation tasks, decoding and interaction budgets. | DDR-Bench 10-K, InsightBench and BIRD (Oracle Knowledge); reciprocal two-fold testing freezes the ontology before the opposite fold. The adaptation fold is split 70/30 for construction and validation. Baselines include no ontology, static semantic context and initial ontology. |
 | [InterPreT](https://www.roboticsproceedings.org/rss20/p034.html) | Knowledge | A reusable model of the world: grounded predicates and symbolic action operators. Predicate code implements the model rather than providing a separate action interface. | Explanations of failed actions and unmet goals supply labels for predicate correction. Observed transitions constrain preconditions and effects. | The authors report 73% average success on the simulated Combined tests versus 68% for IM + Object + Scene + Precond (Table II). Real StoreObjects Combined yielded 1/5 versus 0/5 for IM + Object (Figure 5a). |
 | [IntKB](https://aclanthology.org/2020.coling-main.490/) | Knowledge | Approved entity triples enter a working knowledge base. A relation extractor and answer reranker separately retain updates to their parameters. | The system presents a candidate with supporting text or abstains. In the experiment, gold labels simulate approval or rejection rather than real annotator decisions. | The authors report positive-example span Hits@1 rising from 29.7% to 46.2% on initially unseen relations (Figure 2), with a trade-off in detecting unanswerable queries. The separate zero-shot entity-linking test reaches only 25.3% P@1 with rank-based linking (Table 3). |
 | [KNOWBOT](https://aclanthology.org/N15-1086/) | Knowledge | A domain graph links user-explained concepts in science questions to concepts in supporting sentences. | A dialogue manager solicits explanations for answer choices, then checks whether new links improve the support for an answer. | The authors report 57% accuracy with all dialogue relations, 45% when withholding each question’s own dialogues and 41% with identity matching alone (Table 2). Keeping singleton links reduces leave-one-out accuracy to 32% (p. 858). |
+| [Knowledge-Centric Self-Improvement](https://github.com/recursive-knowledge/KSI) | Knowledge | A shared curated knowledge base containing a typed attempt table, task-level and cross-task forum posts, and distilled per-task and cross-task guidance bundles (Knowledge). Task-solving agents are generic, stateless, and disposable with fixed prompts, tools, and weights. | Task execution outcomes and verifier/test results ground task-level forum posts; peer agents agree, disagree, or synthesize claims in a cross-task forum, and a distiller LLM selects scoped, evidence-grounded claims into next-generation seed bundles. | Table 1a (Haiku 4.5, 10 generations, 3 seeds for KSI vs single runs for baselines) reports higher solve rates and lower dollar cost than HyperAgents and DGM across ARC-AGI-1 (86.7%±4.2, $76 vs 70%, $234), ARC-AGI-2 (82.7%±6.1, $80 vs 60%, $188), Polyglot (68.0%±2.0, $126 vs 58%, $281 DGM), and SWE-bench Pro (64.0%±2.0, $208 vs 54%, $713 DGM). On Terminal-Bench 2 (Table 1b), KSI reaches 43.8%±3.4 vs 37.6% Meta-Harness. Table 2 beats budget-matched GEPA and OpenEvolve on ARC-AGI-1 and Polyglot. Table 4 shows frozen generation-10 bundles improve zero-shot solve rates on 20 held-out hard tasks across every donor–recipient pairing between Haiku 4.5 and GPT-5.4-mini. |
 | [LEGO-Prover](https://proceedings.iclr.cc/paper_files/paper/2024/hash/85dca46374dc0f27b4bb5f265b3d17f0-Abstract-Conference.html) | Knowledge | An expanding store of formal lemmas and their proofs. Although the authors call them skills, these entries encode mathematical facts for later retrieval. | Proof-checker acceptance determines which lemmas enter the store. Missing lemmas generate requests for the parallel evolver. | With human informal proofs, the original authors report 55.3% validation success versus 50.4% without the library (Table 2). A later Llama 3.1 study found 30.9% without cross-problem sharing versus 29.0% with it (EACL 2026, text adjoining Figure 7). |
+| [ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving](https://arxiv.org/abs/2608.26334) | Knowledge | A persistent Lean 4 kernel-verified theorem schema library extracted from closed proof sub-DAGs across targets (Knowledge). Per-target MAP-Elites proof DAG archives persist only within a single theorem search; LLM policy weights, retriever, and search orchestration remain fixed. | The Lean 4 kernel accepts or rejects every proposed decomposition, error-guided repair, and typed schema recombination; verified closure computes graded fitness over kernel-accepted AND-OR proof DAGs. | Table 1 (Claude Opus 4.8, 3 runs, matched per-target budget) reports 57.8% mean solve rate across PutnamBench (71.2%), IMO-LeanProofBench (53.3%), and CombiBench (49.0%), ahead of LEAP (50.5%, though LEAP edges ProofEvolve 50.0% vs 49.0% on CombiBench) and Hilbert (45.9%). On 60 IMO-LeanProofBench problems (5 seeds, Fig. 3), removing decomposition, recombination, or repair drops solves from 32 to 11, 14, and 9. On synthetic compositional families (§5.6), cross-target library growth solves 19.8% vs 7.3% with per-target reset. On 744 screened disjoint Lean Workbook theorems (Qwen3.5-397B-A17B-FP8, single-attempt, 3 runs), retrieving K=8 relevant self-proved schemas reaches 53.4% vs 49.6% random library retrieval and 49.5% zero-shot (91.7% of newly solved instances are non-verbatim). |
 | [RA-CRF](https://aclanthology.org/2026.findings-emnlp.1819/) | Knowledge | An error taxonomy and its linked repair strategies and templates. The tested language models remain frozen. | Failures supply execution reports. Passing regression tests gates the admission of new knowledge graph nodes. | The authors report DeepSeek-V3 BigCodeBench Pass@1 of 50.17% initially, 59.91% after one round and 65.52% after up to three (Table 1). The no-update condition also scores 59.91% at round one, before graph writes take effect (Table 3). |
+| [VISA: Agentic Self-Evolving Data Synthesis for Multimodal Instruction Following](https://arxiv.org/abs/2608.26013) | Knowledge | A growing multimodal constraint-type and verifier-contract registry (76 seed types expanded to 310 across 126 rounds) plus the curated synthetic instruction corpus (Knowledge), coupled with persistent synthesis memory storing accepted sample embeddings, coverage statistics, and per-constraint target-model difficulty profiles (Memory). The synthesized dataset and verifier contracts subsequently train downstream Qwen3.5-4B weights via SFT and GRPO RL. | Dual-track verification (sandboxed Python code verifiers and structured LLM judges) drives bounded diagnostic repair (up to 3 attempts); probing accepted instructions against the target model yields per-constraint failure rates that reweight subsequent constraint sampling. | On MM-IFEval (Table 1, Qwen3.5-4B), VISA-SFT-15k improves average accuracy from 60.8 (base) and 60.8 (MM-IFInstruct-23k) to 63.9, and VISA-RL-15k reaches 64.9 (C-Level 66.9, P-Level 59.0). Table 2 SFT ablations show Static Pipeline drops to 60.2 (hurting P-Level from 55.0 to 46.0), +Reflection reaches 61.2, +Reflection+Memory reaches 63.1, and Full VISA reaches 63.9. Across seven general multimodal benchmarks (Table 3), average score rises from 70.5 (base) to 71.0 (SFT, with -1.9 on HallusionBench) and 72.9 (RL, including +9.1 on MathVista). |
 | [Agent Workflow Memory (AWM)](https://proceedings.mlr.press/v267/wang25bx.html) | Skills | Parameterized action routines. The retained object is a procedure rather than a raw episode; its storage in memory does not count as a second target. | An LM judges the success of each online trajectory. This admission signal differs from the functional WebArena evaluation. Offline induction uses training examples. | On WebArena, the authors report 35.5% task success for online AWM versus 15.0% for the accessibility-tree BrowserGym baseline and 23.5% for standard BrowserGym (Table 1). |
 | [CASCADE](https://arxiv.org/abs/2512.23880) | Skills | Reusable executable procedures stored in a shared memory. The store is not counted as a second evolving capability. | An evaluator confirms solutions before they enter the skill store. | Authors report GPT-4.1-mini overall success of 72.8% without memory and 96.6% with read-only access to skills built by GPT-5. The self-memory trajectory is a separate comparison. |
 | [ERSkill](https://arxiv.org/abs/2608.12720) | Skills | Retrieval programs (Skills), router weights (Parameters), and a retained search-experience trie (Memory); fixed primitives and compiled memory are not separately evolving tools or knowledge. | GPT-4o-mini answer judgments guide candidate filtering, router learning, and validation-based selection. | LoCoMo and PerLTQA use train/validation/test partitions; LongMemEval is described as transfer. Table 1 compares memory/optimization baselines using F1, BLEU-1, and judge scores with two backbones. |
+| [From Memory to Skills](https://arxiv.org/abs/2607.16621) | Skills | Training-free external cognitive state separating four governed artifacts: L1 normalized step traces and L2 cross-episode procedural policies (Memory), L3 declarative environmental cognition facts/constraints excluding imperative procedures (Knowledge), and crystallized callable skill cards with triggers, verification rules, evidence anchors, and reliability lifecycles (Skills). | Sparse terminal episode rewards (verifier score or quantified user feedback) are backfilled across steps weighted by LLM-scored local self-reflections; policy gain and stability gates plus deterministic schema/tool-whitelist verification govern skill promotion, while post-deployment outcomes update Laplace-smoothed reliability. | On EvoAgentBench (288 tasks, GPT-5.2 on OpenClaw runtime), Table 1 reports highest or tied-best Pass@1 across all five domains (IR 26.15%, Math 47.00%, SE 53.85%, Code 61.54%, KW 53.45%; aggregate permutation test p<0.01 against strongest domain-wise baseline, though per-domain p=0.02 only on SE and 0.08–0.55 elsewhere). Table 3 ablations show removing Skill Crystallization drops Pass@1 by 6.15–11.54 pp and raises cost in all domains; removing L3 drops 2.57–5.17 pp; Table 4 shows Direct Memory-as-Skill and Trivial-Promotion underperform full MSCE across domains. On LoCoMo (Table 2), MSCE reaches 61.23 overall GPT-4o judge score (p=0.03 vs SkillFlow-Evolve 59.22). |
 | [GRASP](https://aclanthology.org/2026.emnlp-main.452/) | Skills | A bounded set of versioned instructions, each specifying when to apply a behavioral rule. The agent injects the selected library into its prompt. | A classifier groups failed trajectories by error mechanism. The current and proposed libraries are rerun on earlier passing and failing development examples to measure fixes and regressions. | On MedAgentBench with gpt-oss-120b, the authors report 88.8 ± 5.8% test accuracy versus 67.8 ± 14.1% for Evo-MedAgent. On MedAgentBench-v2 held-out task types, GRASP did not lead: 86.0% versus 87.1% for SkillX (Table 1). |
 | [Meta Context Engineering (MCE)](https://github.com/metaevo-ai/meta-context-engineering) | Skills | A reusable context-engineering skill and the context it produces, including task-specific files and retrieval code. | Training rollouts inform context construction. Validation performance selects the retained context and guides the next skill proposal. | On the FiNER test subset, the authors report 75% accuracy for offline evolving skills, 73% without skills and 71% with a fixed skill (Table 3). Online results compare fixed versus absent skills, not skill evolution. |
 | [SkillAdam](https://github.com/ruc-datalab/SkillAdam) | Skills | Skill documents plus a separately updated issue/outcome tracker; editorial targets Skills and Memory. Adam is an analogy, not model-weight training. | Paired case scores and diagnostics control acceptance and subsequent edit magnitude. | Seven benchmarks with frozen GPT-5.5 or Claude Sonnet 4.5, separate final test partitions, and skill-optimization baselines; results are author-reported. |
@@ -45,6 +51,8 @@ All unextracted entries remain in the [complete inventory](catalog.md).
 | [GATE](https://aclanthology.org/2026.acl-long.87/) | Tools | Callable tools and a graph of calls between those tools. Dependencies index the library; the graph is not itself evidence for new agent roles. | An agent checks candidate quality. Correct task solutions identify tools to keep; usage counts inform pruning. | For Qwen2.5-7B-Instruct on TabMWP, the authors report 89.78% accuracy versus 88.51% without tool demonstrations and 80.91% for REGAL (Table 2). With GPT-4o, the no-demonstration variant scores slightly higher than full GATE. |
 | [LATM](https://proceedings.iclr.cc/paper_files/paper/2024/hash/ed91353f700d113e5d848c7e04a858b0-Abstract-Conference.html) | Tools | A cache of Python functions wrapped with input-to-call demonstrations for particular task types. | Execution errors trigger another proposal. Verification runs tests derived from validation cases; retries at this stage change the calls, not the function. | On Word Sorting the authors report 98.3% for the GPT-3.5 Turbo tool user versus 59.2% for chain of thought. On five-object Logical Deduction GPT-4 scored 86.6% with the tool versus 88.8% without it (Table 2). |
 | [LearnAct](https://proceedings.colm.cc/paper_files/paper/2024/hash/86d1ab582afb247ccaa84bec4a7e24f7-Abstract-Conference.html) | Tools | Python functions that wrap primitive actions, paired with documentation for invoking the learned interface. | Training failures trigger proposals. The selection score adds the fraction of tasks solved to the fraction of actions executed successfully (Equation 3). | With GPT-4 acting, the authors report 82.8% versus 72.1% average success on Robotic Planning (Table 2) and 72.2% versus 58.0% on ALFWorld (Table 3), both against adapted Voyager. |
+| [Mem²Evolve](https://buaa-irip-llm.github.io/Mem2Evolve/) | Tools | Two distinct persistent stores: Asset Memory (MCP-compliant executable tools in Tool Bank plus callable specialist agent specifications in Agent Bank) and Experience Memory (distilled agent-execution and tool-creation lessons). No separate skill library exists beyond these two stores. | An LLM-as-a-Judge scores completed trajectories without ground-truth labels and produces critique comments; LLM-synthesized unit tests run in SandboxFusion gate tool retention and drive a self-correction loop. | Table 2 reports 70.24% average Pass@1 across eight benchmarks with GPT-5-chat versus 63.78% for Alita and 58.44% for AFlow. Table 3 ablates each store separately: removing Tool Creation drops to 59.96%, Expert Agent Creation to 68.52%, Agent Memory to 65.51%, and Tool Memory to 67.11%. Table 4 reports higher first-pass tool validity (53.1% to 72.4%) and fewer fix iterations (1.01 to 0.48) with experience guidance. |
+| [SciToolAgent-Evo](https://arxiv.org/abs/2607.28692) | Tools | Four distinct persistent artifacts under a frozen LLM backbone: an ontologized tool graph updated by completing and migrating initially hidden tools from a fixed pool (Tools/Knowledge), a skill library of reusable tool chains (Skills), a deduplicated contrastive experience pool (Memory), and a lightweight 4D LinUCB bandit gate. | Phase 1 contrasts deterministic and temperature-sampled training rollouts to extract skills and diagnostic experiences; Phase 2 uses binary execution outcomes to update LinUCB weights, complete tool ontologies, and abstract new skills. | On OpenSciToolBench (900 tasks, 50/50 known/unknown tool split, 3 runs), Table 1 reports 64.28%±0.85 answer accuracy with GPT-5.4-mini (vs 52.17% CoT, 37.90% SciToolAgent) and 67.26%±0.96 with Gemini-3-flash (vs 57.71% Reflexion). Table 3 ablates every artifact on GPT-5.4-mini (67.22% full): removing Tool Migration drops to 51.53%, Knowledge Accumulation to 52.35%, Inference Migration to 63.71%, Skills to 63.99%, and Experiences to 65.65%. |
 | [Tool-Making and Self-Evolving LLM Agents in Low-Latency Systems](https://aclanthology.org/2026.emnlp-industry.154/) | Tools | Versioned callable implementations of recurring decision steps for a fulfillment-center alarm-triage agent, distinct from the runtime model. | Execution traces ground synthesis. A reflector diagnoses disagreement with labeled training cases. Monitoring later checks logged versions, inputs and outputs for drift. | The authors report Qwen3 32B sub-agent accuracy of 98.2% with tools versus 97.2% without on 1,500 historical alarms (Table 4). Separately, normalized production median latency fell from 100 to 58 (Table 3). |
 | [ADAS](https://github.com/ShengranHu/ADAS) | Topology | Code-defined agent designs and a running archive of evaluated candidates. | Meta Agent Search uses validation performance and execution errors. The meta-agent reflects on novelty and can repair evaluation errors up to five times. | Table 1 reports 53.4 ± 3.5% MGSM accuracy for Meta Agent Search versus 39.0 ± 3.4% for LLM Debate. The authors also test ARC, reading, multitask and science domains and transfer designs across tasks and models. |
 | [AFlow](https://proceedings.iclr.cc/paper_files/paper/2025/hash/5492ecbce4439401798dcd2c90be94cd-Abstract-Conference.html) | Topology | Executable workflows specifying how model calls connect. | Repeated validation executions and logs; store changes and scores relative to each parent. | Table 1: the authors report HumanEval pass@1 of 94.7 versus 87.0 for direct input/output and 91.6 for CoT self-consistency on their split. |
@@ -409,6 +417,40 @@ Limitations / next extraction:
 - The pooled web score includes learning episodes and must not be cited as fully held out.
 - Feedback protocols differ across domains. The passive Ego4D experiment omits the interactive verification step.
 
+## MemSkill
+
+Status: source-checked; checked 2026-12-27 by Junhao Chen (@yisuanwang) (AI-assisted full-text extraction; independent human review pending).
+
+Citation identity: MemSkill: Learning and Evolving Memory Skills for Self-Evolving Agents (2026).
+
+Venue / version: NeurIPS 2026 (conference program). NeurIPS 2026 program, poster 155719; author byline and full-text results from arXiv:2602.02474v3 (6 Nov 2026; PDF sha256 189b3bf6..., 43 pages). Final proceedings pagination unverified.
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | LLaMA-3.3-70B-Instruct for training and evaluation; Qwen3-Next-80B-A3B-Instruct for zero-retraining transfer; Qwen3-Embedding-0.6B for span/memory retrieval. |
+| Tasks and exposure | LoCoMo (trained), LongMemEval (transfer from LoCoMo), HotpotQA 50/100/200 concatenated documents (transfer from LoCoMo, Fig. 3), and ALFWorld Seen/Unseen (50-step cap). |
+| Control | No-Memory (ALFWorld), CoN, ReadAgent, MemoryBank, A-MEM, Mem0, LangMem, MemoryOS, plus LightMem in Table 3 cost analysis and three ablations (w/o Ctrl, w/o Des, Ref.-only). |
+| Update budget | Designer runs every 100 PPO training steps with at most 3 skill edits per round; at inference (SS=512, LoCoMo), Table 3 reports 215 LLM calls and 249K input / 18K output tokens versus 1,548 calls for A-MEM and 1,288 for MemoryOS. |
+| Outcome | F1 and LLM-judge (L-J) on conversational and HotpotQA benchmarks; success rate and average steps on ALFWorld. |
+| Uncertainty | Point estimates only in Tables 1–3 and Figure 3; no confidence intervals or significance tests reported in main tables. |
+| Transfer and forgetting | Demonstrates positive cross-dataset transfer (LoCoMo to LongMemEval and HotpotQA) and cross-backbone transfer (LLaMA to Qwen) with frozen skills; continual forgetting under multi-domain skill updates is not evaluated. |
+
+Retention: Trace-specific memory banks clear between traces. The evolved skill bank and trained MLP controller persist across training cycles with best-snapshot rollback on regression and transfer frozen to new datasets and LLMs.
+
+Reproduction: not-run. Safety: Evaluated on dialogue QA and simulated ALFWorld tasks; no poisoning, privacy leakage, or adversarial hard-case buffer threat model is evaluated. COI: None disclosed; independent full-text extraction with no author or maintainer affiliation.
+
+Sources inspected:
+
+- [arXiv bibliographic metadata and revision history (v3)](https://arxiv.org/abs/2602.02474)
+- [Sections 3.1–3.5 (pp. 3–6), Figure 2 (p. 4), Tables 1–3 (pp. 7–9), Figures 3–4 (pp. 8–9)](https://arxiv.org/pdf/2602.02474)
+- [NeurIPS 2026 official program listing confirming conference acceptance](https://neurips.cc/virtual/2026/poster/155719)
+
+Limitations / next extraction:
+
+- Primary placement is under Memory because the system manages episodic memory construction, but the episodic memory bank itself resets per trace; cross-trace evolution resides in the skill bank (Skills) and PPO-trained MLP selector (Parameters).
+- Table 1 and Table 2 report single point estimates without confidence intervals or multi-seed standard deviations, and LoCoMo/LongMemEval primary metrics depend on an LLM judge.
+- Runtime cost comparison (Table 3) amortizes offline PPO controller training and periodic LLM-designer evolution calls rather than including acquisition cost in the main table.
+
 ## MetaMem
 
 Status: source-checked; checked 2026-09-20 by Codex (AI-assisted extraction; no independent human review).
@@ -564,6 +606,39 @@ Limitations / next extraction:
 - Sensitivity draws on only 156 positives. The case stream is used for adaptation, not a separate frozen evaluation. The public simulation does not replicate the industrial human-feedback setting.
 - The industrial data and model access conditions were not independently verified.
 
+## CoEvoKG
+
+Status: source-checked; checked 2026-12-27 by Junhao Chen (@yisuanwang) (AI-assisted full-text extraction; independent human review pending).
+
+Citation identity: CoEvoKG: Co-Evolving Knowledge Graphs with Self-Evolving Search Agents (2026).
+
+Venue / version: arXiv preprint. arXiv:2608.01904v1 (3 Aug 2026; PDF sha256 0c77be5f..., 9 pages).
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Qwen2.5-3B-Instruct, Qwen2.5-7B-Instruct, and Llama-3.1-8B-Instruct trained via veRL + SGLang with shared dense E5 Wikipedia retriever. |
+| Tasks and exposure | Six held-out SSP evaluation subsets (500 questions each for NQ, TriviaQA, PopQA, HotpotQA, 2WikiMultiHopQA; 125 for Bamboogle; 2,625 total), excluded from training validation and seed fallback. |
+| Control | Instruction-tuned base model with retrieval, Search-R1 (fixed human QA RL), and Search Self-Play (SSP, unconstrained self-play), plus 3-step build-up ablation. |
+| Update budget | Matched 314 optimization steps across CoEvoKG, Search-R1, SSP, and ablations; solver group size G=8, max 8 search turns per rollout. |
+| Outcome | Normalized exact match per benchmark and 6-benchmark macro average. |
+| Uncertainty | Exact two-sided paired sign tests over 2,625 pooled held-out examples in Table 2; no multi-seed training intervals in Table 1. |
+| Transfer and forgetting | Evaluates generalization from synthetic KILT-Wikipedia KG chains to six external human-written QA benchmarks; non-QA capability retention or forgetting is not evaluated. |
+
+Retention: Correct, path-supported solver trajectories write deduplicated evidence back into the persistent KG chain pool for subsequent proposer sampling and path verification; both policy checkpoints persist across training rounds. At test time, the trained solver is frozen and evaluated with the standard E5 Wikipedia retriever.
+
+Reproduction: not-run. Safety: Trained and evaluated on a closed offline Wikipedia/KILT retrieval index; does not evaluate adversarial corpus poisoning or live web evidence corruption. COI: None disclosed; independent full-text extraction with no author or maintainer affiliation.
+
+Sources inspected:
+
+- [arXiv bibliographic metadata and version history](https://arxiv.org/abs/2608.01904)
+- [Sections 3.1–3.5 (pp. 2–5), Figure 2 (p. 3), Tables 1–2 (pp. 6–7), Figures 3–4 (p. 7)](https://arxiv.org/pdf/2608.01904)
+
+Limitations / next extraction:
+
+- The marginal gain attributable to knowledge-graph write-back itself (+0.6 macro pp on Qwen2.5-7B, p=0.0314) is much smaller than the gains from KG task generation (+1.5 pp) and path/difficulty rewards (+1.1 pp), and write-back is not ablated on the other two backbones.
+- Training relies on a human-written QA seed fallback pool when candidate generation fails the quality gate (declining from ~40% to ~25% of batch slots, §3.2 and Fig. 3b), so training is not purely zero-data.
+- Single-run checkpoint evaluation with greedy decoding; multi-seed RL training variance is not reported.
+
 ## ContDa
 
 Status: source-checked; checked 2026-09-10 by Codex (AI-assisted extraction; no independent human review).
@@ -709,6 +784,39 @@ Limitations / next extraction:
 - The 57% condition reuses dialogues about test questions. Only the leave-one-question-out condition tests reuse on questions without their own dialogue.
 - This pre-LLM system measures human-assisted knowledge acquisition on a small domain, not autonomous learning across domains.
 
+## Knowledge-Centric Self-Improvement
+
+Status: source-checked; checked 2026-12-27 by Junhao Chen (@yisuanwang) (AI-assisted full-text extraction; independent human review pending).
+
+Citation identity: Knowledge-Centric Self-Improvement (2026).
+
+Venue / version: arXiv preprint. arXiv:2607.19592v1 (21 Jul 2026; PDF sha256 57a729b1..., 32 pages).
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Claude Haiku 4.5 (Anthropic Claude Agent SDK) and GPT-5.4-mini medium reasoning (OpenAI Agents SDK), with direct API calls for forum and distillation stages. |
+| Tasks and exposure | 50-task pools for ARC-AGI-1, ARC-AGI-2, Polyglot, and SWE-bench Pro (10 generations), 89 tasks for Terminal-Bench 2, plus 20 held-out initially-failed tasks per benchmark for frozen transfer (Table 4). |
+| Control | HyperAgents and DGM (rerun on Haiku 4.5), budget-matched GEPA and OpenEvolve (Table 2), six compiled Terminal-Bench 2 systems (Table 1b), and zero-knowledge recipient baselines (Table 4). |
+| Update budget | 10 generations per benchmark; dollar cost tracked directly ($16–$208 for KSI vs $188–$713 for HyperAgents/DGM); GEPA/OpenEvolve matched to KSI's realized dollar cost. |
+| Outcome | Cumulative benchmark solve rate (%) and API dollar cost in Tables 1–3; zero-shot solve rate (%) in Table 4. |
+| Uncertainty | Mean ± standard deviation over 3 seeds for KSI in Tables 1–4; single runs for baselines in Tables 1–2. |
+| Transfer and forgetting | Demonstrates positive cross-task and bidirectional cross-LLM-family transfer of frozen generation-10 bundles on Polyglot and ARC-AGI-1 (Table 4); no backward forgetting test after further curation. |
+
+Retention: All persistent state lives exclusively in the shared knowledge base across 10 generations (solved tasks leave the active pool). For held-out transfer (§4.4), the generation-10 bundle is frozen and consumed zero-shot by a recipient model via a task-conditioned memo adapter.
+
+Reproduction: not-run. Safety: Evaluated in containerized coding/terminal benchmarks and ARC grids; forum-mediated poisoning, misinformation persistence, or privilege-escalation threats are not evaluated. COI: None disclosed; independent full-text extraction with no author or maintainer affiliation.
+
+Sources inspected:
+
+- [arXiv bibliographic metadata and version history](https://arxiv.org/abs/2607.19592)
+- [Sections 3.1 and 4.1–4.4 (pp. 4–9), Figure 2 (p. 4), Tables 1–4 (pp. 7–9)](https://arxiv.org/pdf/2607.19592)
+
+Limitations / next extraction:
+
+- Table 1a reports cumulative solved rate over 10 repeated generations on a fixed 50-task pool (removing solved tasks), which conflates repeated retry search on the same task with cross-task generalization; held-out generalization is isolated only in the smaller 20-task Table 4 transfer split.
+- Agent-centric baselines (HyperAgents, DGM) and prompt optimizers (GEPA, OpenEvolve) are single-seed runs, and Terminal-Bench 2 baseline scores in Table 1b are compiled from Meta-Harness Table 7 rather than rerun identically.
+- Cross-family transfer on ARC-AGI-1 has high seed variance in the Haiku-donor-to-GPT cell (38.3%±12.6 vs 23.3%±2.9 N/A), and the 20 held-out tasks are pre-filtered to cases both recipients failed on seed 0.
+
 ## LEGO-Prover
 
 Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
@@ -742,6 +850,39 @@ Limitations / next extraction:
 - A persistent update mechanism is documented; a causal benefit of cross-problem reuse is disputed. Do not treat library growth as sufficient evidence.
 - The reported validation rate with human informal proofs is not a test result or the union of runs. The later test rates use a different model and should not be pooled.
 
+## ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving
+
+Status: source-checked; checked 2026-12-27 by Junhao Chen (@yisuanwang) (AI-assisted full-text extraction; independent human review pending).
+
+Citation identity: ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving (2026).
+
+Venue / version: arXiv preprint. arXiv:2608.26334v1 (26 Aug 2026; PDF sha256 66989b23..., 28 pages).
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Claude Opus 4.8 for main competition benchmarks and ablations; Qwen3.5-397B-A17B-FP8 for the Lean Workbook library study; five open-weight model families for budget scaling (§5.5). |
+| Tasks and exposure | PutnamBench (pure-proof subset), IMO-LeanProofBench (60 problems: 30 Basic, 30 Advanced), CombiBench, synthetic compositional lemma families, and 744 screened Lean Workbook theorems disjoint from a 9,968-theorem source stream. |
+| Control | Pass@16 inference-only models, five reproduced Claude Opus 4.8 agentic provers (ReAct, Aristotle, AxProver, Hilbert, LEAP), operator ablations, per-target library reset, and random-retrieval plus zero-shot controls. |
+| Update budget | Matched per-target caps on model calls, Lean kernel calls, tokens, and wall-clock time across agentic baselines; single whole-proof attempt per theorem in the Lean Workbook retrieval study. |
+| Outcome | Lean 4 kernel-verified solve rate (%) with axiom checks; kernel-verified transitions per target in scaling experiments. |
+| Uncertainty | Three independent runs in Table 1 and §5.6 (with ±1 SD lift band in Fig. 5) and five seeds with SD error bars in Figure 3; Table 1 reports means without dispersion. |
+| Transfer and forgetting | Demonstrates cross-problem reuse of self-generated Lean proofs on 744 screened unseen theorems (+3.9 pp at K=8, +5.3 pp at K=64 vs zero-shot) with random-retrieval control (+0.1 pp); formal libraries are append-only so forgetting does not apply, though retrieval dilution at larger library scales is not stressed beyond 5,546 proofs. |
+
+Retention: Every schema inserted into the cross-target library is kernel type-checked against standard axioms (excluding native_decide), ensuring monotonic formal soundness; per-target proof DAG archives reset between targets.
+
+Reproduction: not-run. Safety: Kernel-checked soundness with restricted #print axioms verification (0 false positives across >400 re-verifications; native_decide excluded). Scope is formal Lean theorem proving with no external side effects. COI: None disclosed; independent full-text extraction with no author or maintainer affiliation.
+
+Sources inspected:
+
+- [arXiv bibliographic metadata and version history](https://arxiv.org/abs/2608.26334)
+- [Sections 3–5 (pp. 4–11), Figure 1 (p. 2), Table 1 (p. 8), Figures 3–5 (pp. 9–10), and Section 5.6 (pp. 10–11)](https://arxiv.org/pdf/2608.26334)
+
+Limitations / next extraction:
+
+- The disjoint 744-theorem Lean Workbook library ablation (§5.6) disables the DAG archive, decomposition, repair, and typed schema instantiation, testing retrieved schemas only as single-attempt in-context exemplars rather than end-to-end typed recombination.
+- Per-target proof DAG archives are local search structures rather than evolved agent orchestration topologies; the primary cross-problem persistent artifact is the formal theorem schema library (Knowledge).
+- No public code or schema-library release URL is provided in the manuscript, and main Table 1 omits run-to-run standard deviations.
+
 ## RA-CRF
 
 Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
@@ -773,6 +914,39 @@ Limitations / next extraction:
 
 - Table 3 compares a one-round no-update variant to a three-round full system. There is no matched three-round graph-freeze control in that table.
 - Cumulative repair success on Python functions with unit tests is not a clean estimate of transfer to untouched tasks or multi-file repositories.
+
+## VISA: Agentic Self-Evolving Data Synthesis for Multimodal Instruction Following
+
+Status: source-checked; checked 2026-12-27 by Junhao Chen (@yisuanwang) (AI-assisted full-text extraction; independent human review pending).
+
+Citation identity: VISA: Agentic Self-Evolving Data Synthesis for Multimodal Instruction Following (2026).
+
+Venue / version: arXiv preprint. arXiv:2608.26013v2 (27 Aug 2026; PDF sha256 b3b3cebe..., 13 pages).
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Qwen3.5-27B synthesis agent and Qwen3.5-4B target model (with Qwen3.5-9B, MiniCPM-V-4.5, and InternVL3.5-4B/8B references), evaluated in non-thinking mode. |
+| Tasks and exposure | 15,668 synthesized samples from the MM-IFInstruct image pool evaluated on MM-IFEval (300 C-Level, 100 P-Level) plus seven general multimodal benchmarks (MMBench, MMStar, MM-Vet, HallusionBench, MathVista, OCRBench, AI2D). |
+| Control | Base Qwen3.5-4B, MM-IFInstruct-23k SFT, MM-IFDPO-23k, plus incremental ablations (Static Pipeline, +Reflection, +Reflection+Memory, Full VISA). |
+| Update budget | 126 self-evolution rounds producing 15,668 samples (~20 s/sample on L40s GPUs; 65.3% pass without recovery, max 3 recovery attempts); downstream SFT/RL on 15k samples vs 23k baseline datasets. |
+| Outcome | MM-IFEval C-Level, P-Level, and average accuracy; accuracy/scores across seven general multimodal benchmarks; registry growth and pairwise embedding distance. |
+| Uncertainty | Point estimates only in Tables 1–3; manual audit on a sampled subset of LLM-judge track reports ~95% human agreement (Appendix C). |
+| Transfer and forgetting | Tests general-capability preservation across seven out-of-task multimodal benchmarks (Table 3: SFT +0.5 avg with -1.9 HallusionBench; RL +2.4 avg with no degradation on five benchmarks); cross-backbone reuse of the synthesized dataset is not tested. |
+
+Retention: Accepted samples, instruction embeddings, difficulty profiles, and sandbox-validated constraint–verifier bindings persist across all 126 offline synthesis rounds; the synthesis model (Qwen3.5-27B) stays frozen, while downstream Qwen3.5-4B inherits gains via SFT/RL.
+
+Reproduction: not-run. Safety: Proposed code verifiers undergo sandboxed test-case validation before entering the registry (Appendix D); Ethics Statement (p. 9) notes synthetic data can still inherit source-image or MLLM biases and requires pre-deployment auditing. COI: None disclosed; independent full-text extraction with no author or maintainer affiliation.
+
+Sources inspected:
+
+- [arXiv bibliographic metadata and version history (v2)](https://arxiv.org/abs/2608.26013)
+- [Sections 3–7 (pp. 2–8), Figures 1–2 (pp. 3, 7), Tables 1–4 (pp. 5–7, 12), Limitations and Ethics (p. 9), and Appendices C–D (pp. 11–12)](https://arxiv.org/pdf/2608.26013)
+
+Limitations / next extraction:
+
+- The evolving synthesis agent operates offline on a frozen 27B teacher (Qwen3.5-27B) to train a smaller 4B target (Qwen3.5-4B), so gains reflect teacher-to-student synthetic curriculum distillation as well as closed-loop memory.
+- Single-run evaluations without confidence intervals or multi-seed variance in Tables 1–3; MM-IFEval contains only 100 P-Level samples and 300 C-Level samples.
+- No public code or synthesized dataset release URL is provided; synthesis compute overhead (~20 s per accepted sample on L40s GPUs) is not compared at equalized compute against a stronger static filter.
 
 ## Agent Workflow Memory (AWM)
 
@@ -861,6 +1035,39 @@ Limitations / next extraction:
 - Appendix D lists LongMemEval training/validation settings despite Section 3.2's transfer claim; exact usage needs clarification. Validation is optimizer-visible, not an untouched test.
 - Oracle non-degradation does not guarantee routed performance: compactness permits losses. Full-state rollback, matched total compute, and statistical validity remain unverified.
 - The HTML author block says Guangxu Zhu; abstract metadata says Guanrxu Zhu. Both spellings are recorded without silently resolving identity.
+
+## From Memory to Skills
+
+Status: source-checked; checked 2026-12-27 by Junhao Chen (@yisuanwang) (AI-assisted full-text extraction; independent human review pending).
+
+Citation identity: From Memory to Skills: Evidence-Grounded Governance for Long-Horizon LLM Agents (2026).
+
+Venue / version: Findings of EMNLP 2026. Findings of EMNLP 2026, pp. 34826–34847 (Anthology 2026.findings-emnlp.1637; PDF sha256 dc288ab3..., 22 pages); arXiv:2607.16621 is the same study.
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | GPT-5.2 agent backbone with GPT-4o auxiliary operators on shared OpenClaw v2026.5.7 runtime (Appendix D.2 also reports an open-weight single-model setting). |
+| Tasks and exposure | EvoAgentBench (288 tasks across IR, Math, SE, Code, KW) evaluated online with shared task order, plus LoCoMo (1,540 questions) for long-dialogue memory. |
+| Control | Vanilla Agent, memory-based agents (EverOS, Memento, MemSkill), trajectory-to-skill agents (EvoSkill, OpenSpace, SkillFlow-Evolve), five component ablations (Table 3), and two governance controls (Trivial-Promotion and Direct Memory-as-Skill, Table 4). |
+| Update budget | Identical tool access, interaction budgets, and episode order across baselines; inference cost reported in turns (IR/SE/Code/KW) or characters (Math), lower than strongest baselines on four of five domains (higher on SE: 40.8 vs 37.3 turns). |
+| Outcome | Macro-averaged Pass@1 and cost on EvoAgentBench; GPT-4o judge scores and F1 on LoCoMo. |
+| Uncertainty | Task-bootstrap standard errors in Tables 1 and 3, question-bootstrap SEs in Table 2, paired permutation tests on EvoAgentBench, paired bootstrap on LoCoMo, and sign test (P=0.031) across six transfer pairs. |
+| Transfer and forgetting | Six cross-domain transfer pairs on EvoAgentBench show +2.56 to +5.13 pp Pass@1 gain (mean +3.93 pp, Fig. 2), and online accumulation improves monotonically from p0 to p100 (Fig. 3); backward forgetting on source domains is not measured. |
+
+Retention: Base LLM parameters stay completely frozen. Normalized traces, L2 policies, L3 environmental facts, and lifecycle-managed skills (probationary, active, archived) persist across online episodes; low-confidence cognitions and failing skills are archived out of active retrieval.
+
+Reproduction: not-run. Safety: Applies truncation, deduplication, and rule-based redaction on L1 traces plus tool-whitelist verification on skills, but Limitations (p. 9) explicitly warns these do not eliminate retention of sensitive user data, secrets, or unsafe procedural knowledge. COI: None disclosed; independent full-text extraction with no author or maintainer affiliation.
+
+Sources inspected:
+
+- [Findings of EMNLP 2026 publication record, authors, and pagination](https://aclanthology.org/2026.findings-emnlp.1637/)
+- [Sections 4.1–4.4 (pp. 3–6), Figure 1 (p. 4), Tables 1–4 (pp. 8–9), Figures 2–3 (pp. 7–8), and Limitations (p. 9)](https://aclanthology.org/2026.findings-emnlp.1637.pdf)
+
+Limitations / next extraction:
+
+- Policy gain and reliability scores are heuristic governance signals rather than causal counterfactual credit estimates (Limitations, p. 9).
+- Per-domain EvoAgentBench gains over the strongest domain-wise baseline reach p<0.05 only on Software Engineering (p=0.02); IR, Math, KW, and Code are sample-limited (p=0.08–0.55).
+- Auxiliary governance operators (reflection scoring, L2/L3 abstraction, skill drafting) depend on prompted GPT-4o calls whose auxiliary token cost is separate from main agent turn/character cost.
 
 ## GRASP
 
@@ -1247,6 +1454,72 @@ Limitations / next extraction:
 
 - Selection on three examples can favor task-specific functions. Neither benchmark establishes physical robot performance.
 - The test model and learning model can differ; the smaller actor still relies on GPT-4 during learning.
+
+## Mem²Evolve
+
+Status: source-checked; checked 2026-12-27 by Junhao Chen (@yisuanwang) (AI-assisted full-text extraction; independent human review pending).
+
+Citation identity: Mem2Evolve: Towards Self-Evolving Agents via Co-Evolutionary Capability Expansion and Experience Distillation (2026).
+
+Venue / version: ACL 2026. ACL 2026 long paper, pp. 20784–20831 (Anthology 2026.acl-long.952; PDF sha256 172228f7...); arXiv:2604.10923 is the same study.
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | GPT-5-chat for Mem2Evolve and all reproduced baselines (OpenAI-DeepResearch GAIA numbers are cited from its original paper). |
+| Tasks and exposure | Eight benchmarks across six categories: GAIA (L1–L3), ALFWorld, HotpotQA, 2WikiMultihopQA, AIME24, AIME25, TravelPlanner, and WebShop; main runs initialize empty, while RQ3/RQ4 initialize from a task subset or GAIA. |
+| Control | Naive GPT-5-chat (Direct, CoT, ReAct), experience-centric systems (DyLAN, EvoAgent, AFlow, DSPy), and capability-centric systems (Alita, AgentVerse, AutoAgents, SwarmAgentic), plus four component ablations. |
+| Update budget | Not matched in tokens or API calls across baselines; Table 4 reports 0.48 mean self-correction iterations per created tool with experience guidance versus 1.01 without. |
+| Outcome | Pass@1 per benchmark and 8-benchmark macro average; first-pass tool validity and average improvement iterations for RQ2. |
+| Uncertainty | Point estimates without standard deviations, multiple seeds, or statistical significance tests in Tables 2–4. |
+| Transfer and forgetting | RQ4 transfers heterogeneous GAIA-built memory to seven target benchmarks without reported negative transfer; backward forgetting on GAIA after target-domain evolution is not assessed. |
+
+Retention: Assets passing unit tests persist in Asset Memory for similarity-thresholded reuse; both success generalizations and failure-diagnosis anti-patterns persist in Experience Memory. Main benchmark runs start with empty memory except Web Search; single-task and cross-task studies initialize from prior benchmark memories.
+
+Reproduction: not-run. Safety: Autonomously generated code executes in SandboxFusion; the Limitations section notes this sandbox dependency restricts open-world filesystem or network deployment and does not assess malicious tool persistence or judge manipulation. COI: None disclosed; independent full-text extraction with no author or maintainer affiliation.
+
+Sources inspected:
+
+- [ACL 2026 long-paper publication record, authors, and pagination](https://aclanthology.org/2026.acl-long.952/)
+- [Sections 3.1–3.3 (pp. 3–6), Figure 2 (p. 4), Tables 2–4 (pp. 6–8), Figures 3–4 (p. 8), and Limitations (p. 9)](https://aclanthology.org/2026.acl-long.952.pdf)
+
+Limitations / next extraction:
+
+- Table 2 reports single Pass@1 point estimates without multi-seed variance, confidence intervals, or token/dollar cost parity against fixed-tool baselines.
+- The paper frames Asset Memory and Experience Memory interaction as co-evolution, but both are internal stores under a fixed LLM backbone and fixed LLM-as-a-Judge rather than an evolving environment, curriculum, or evaluator.
+- Online single-task and cross-task memory accumulation curves (Figures 3–4) are evaluated on GPT-5-chat only; robustness under weaker open-weight backbones is not shown in the main text.
+
+## SciToolAgent-Evo
+
+Status: source-checked; checked 2026-12-27 by Junhao Chen (@yisuanwang) (AI-assisted full-text extraction; independent human review pending).
+
+Citation identity: SciToolAgent-Evo: An Ontology-Aware Self-Evolving Agent for Open-World Scientific Tool Acquisition (2026).
+
+Venue / version: arXiv preprint. arXiv:2607.28692v1 (30 Jul 2026; PDF sha256 7852909c..., 19 pages).
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | GPT-5.4-mini and Gemini-3-flash on OpenSciToolBench and SciToolEval (GPT-5.4-nano on OOD m&m's and RestBench); Qwen3-Embedding-0.6B retriever and Qwen3-1.7B reranker. |
+| Tasks and exposure | OpenSciToolBench (900 tasks across 4 difficulty levels, 50/50 default known/unknown tool split plus 30/70–60/40 sensitivity), SciToolEval (531 tasks), and OOD m&m's and RestBench (Table A3). |
+| Control | Direct, CoT, RAG, ReAct, Reflexion, and static-graph SciToolAgent under the same 50/50 open-world tool split, plus component and inference-module ablations (Tables 3 and A1). |
+| Update budget | Phase 1 samples K=4 rollouts per training task (T=0 and {0.2, 0.5, 0.8}); Table A4 reports 11.3 LLM calls and 22.1k total tokens ($0.018/task) at inference versus 8.2 calls / 72.5k tokens for ReAct and 4.7 calls / 7.3k tokens for SciToolAgent. |
+| Outcome | Tool-chain accuracy and final answer accuracy on scientific benchmarks; tool-F1/argname-F1 on m&m's; success rate and completion percentage on RestBench. |
+| Uncertainty | Mean ± standard deviation across 3 independent runs in Tables 1–2; ablations and OOD tables report single point estimates without variance. |
+| Transfer and forgetting | Evaluates OOD transfer to m&m's and RestBench (Table A3) and online accumulation trajectories (Table A2); backward forgetting or stale-ontology unlearning is not evaluated. |
+
+Retention: Migrated tool nodes and completed ontology attributes persist in the known tool graph; experiences pass cosine-similarity deduplication before insertion; extracted tool-chain skills and LinUCB parameters persist across inference tasks without backbone weight updates.
+
+Reproduction: not-run. Safety: Text-only scientific tool-chain benchmark with no live wet-lab or unrestricted system execution; Appendix A notes multimodal scientific workflows and active unlearning of erroneous memories remain unaddressed. COI: None disclosed; independent full-text extraction with no author or maintainer affiliation.
+
+Sources inspected:
+
+- [arXiv bibliographic metadata and version history](https://arxiv.org/abs/2607.28692)
+- [Sections 3–5 (pp. 2–7), Figure 2 (p. 4), Tables 1–3 (pp. 5–7), Appendix A (p. 10), and Appendix B Tables A1–A4 (pp. 10–12)](https://arxiv.org/pdf/2607.28692)
+
+Limitations / next extraction:
+
+- Does not synthesize novel executable tool code; tool acquisition selects from and completes ontologies for a pre-existing hidden half of SciToolKG (~500 tools).
+- Table 1 reports 64.28% answer accuracy / 66.76% tool accuracy (3-run mean) for GPT-5.4-mini, while Table 3 and Table A1 report 67.22% for the full pipeline without clarifying whether Table 3 measures single-run tool accuracy or a different checkpoint.
+- No official public code repository is linked in the paper, preventing independent verification of train/test splits and unknown-tool exposure.
 
 ## Tool-Making and Self-Evolving LLM Agents in Low-Latency Systems
 

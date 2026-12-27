@@ -302,7 +302,7 @@ unless an evidence record explicitly documents independent reproduction.
 - [MemSkill](https://github.com/ViktorAxelsen/MemSkill) —
   [NeurIPS 2026 program](https://neurips.cc/virtual/2026/poster/155719) · [Preprint](https://arxiv.org/abs/2602.02474). Learns memory-skill selection and
   evolves reusable routines from difficult cases.
-  **Targets:** Memory, Skills.
+  **Targets:** Memory, Skills, Parameters.
 - [MetaMem](https://github.com/OpenBMB/MetaMem) —
   [Paper](https://aclanthology.org/2026.findings-acl.270/).
   Edits retained memory-use experiences from judged answers and reflections,
@@ -380,7 +380,7 @@ unless an evidence record explicitly documents independent reproduction.
   [Paper](https://arxiv.org/abs/2608.01904). Writes verified search evidence
   back into a knowledge graph that co-evolves with a proposer–solver loop and
   is evaluated on six multi-hop QA benchmarks.
-  **Targets:** Knowledge, Co-evolution.
+  **Targets:** Knowledge, Parameters, Co-evolution.
 - [ContDa](https://github.com/Bingo-W/ContDa) —
   [Paper](https://aclanthology.org/2026.findings-acl.1082/). Rewrites a persistent
   tool-documentation corpus from API observations and relation-aware exploration,
@@ -409,7 +409,7 @@ unless an evidence record explicitly documents independent reproduction.
   DAGs with neural variation operators, retaining checked schemas across
   problems and exposing residual subgoals for typed recombination across three
   benchmarks.
-  **Targets:** Knowledge, Topology.
+  **Targets:** Knowledge.
 - [RA-CRF](https://aclanthology.org/2026.findings-emnlp.1819/) — Adds test-validated repair strategies to an error taxonomy between rounds. Reported gains also include additional repair attempts. Run in isolation.
   **Targets:** Knowledge, Skills.
 - [VISA: Agentic Self-Evolving Data Synthesis for Multimodal Instruction Following](https://arxiv.org/abs/2608.26013) — Synthesizes multimodal
@@ -470,7 +470,7 @@ unless an evidence record explicitly documents independent reproduction.
   **Targets:** Skills, Topology.
 - [From Memory to Skills](https://arxiv.org/abs/2607.16621) — [Findings of EMNLP 2026](https://aclanthology.org/2026.findings-emnlp.1637/). Governs the
   evidence-grounded conversion of retained traces into callable skills.
-  **Targets:** Skills, Memory.
+  **Targets:** Skills, Memory, Knowledge.
 - [GRASP](https://aclanthology.org/2026.emnlp-main.452/) — Proposes edits to a bounded skill library after failures, accepting only net improvements that do not increase regressions on a development probe.
   **Targets:** Skills.
 - [HypoForge](https://arxiv.org/abs/2608.25770) — Learns reusable scientific
@@ -636,13 +636,13 @@ unless an evidence record explicitly documents independent reproduction.
 - [Mem²Evolve](https://buaa-irip-llm.github.io/Mem2Evolve/) —
   [Paper](https://aclanthology.org/2026.acl-long.952/),
   [Preprint](https://arxiv.org/abs/2604.10923). Couples experience distillation
-  with dynamic creation of tools and expert agents.
-  **Targets:** Tools, Memory, Skills, Co-evolution.
+  with dynamic creation of tools and expert agents. Run in isolation.
+  **Targets:** Tools, Memory.
 - [SciToolAgent-Evo](https://arxiv.org/abs/2607.28692) — Evolves an
   ontology-backed scientific tool graph and skill/experience memory through
   contrastive trajectories and bandit-gated acquisition, evaluated on 900
   OpenSciToolBench tasks.
-  **Targets:** Tools, Knowledge, Memory.
+  **Targets:** Tools, Knowledge, Skills, Memory.
 - [Tool-Making and Self-Evolving LLM Agents in Low-Latency Systems](https://aclanthology.org/2026.emnlp-industry.154/) — Repairs generated tools against labeled cases, reuses versioned tools for alarm triage and routes drift-triggered revisions through manual review. Industry track. Run in isolation.
   **Targets:** Tools.
 
