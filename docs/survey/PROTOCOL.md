@@ -40,6 +40,47 @@ manually. The catalog `id` is the README primary URL; migrate a review key when
 that URL changes. `sourceProfile` only means paper-linked, repository-only, or
 web-only; it says nothing about peer review or implementation completeness.
 
+## Full-text contrasts
+
+The [study index](CORE.md) asks one focused question per paper. For each
+batch in [core.json](core.json), record the date, extractor and rerun status.
+Use the catalog ID and one of its linked paper pages. Record the URL of the
+PDF actually read, its SHA-256 digest, page count and printed arXiv version
+where available. A landing page may later point to a newer file. If the
+digest changes, check the updated text, tables and appendix before moving
+the citation. Count pages from the first PDF page, including cover pages.
+
+Read the method and the experimental setup together. In `method`, trace the
+signal, the update and what persists. In `test`, name the population, unit,
+comparison and direction. In `where`, give PDF page locations for both,
+including section or exhibit numbers where possible. In `insight`, explain
+what the comparison teaches a designer. Preserve a relevant exception or
+negative result. Keep a disputed result in the [queue](REVIEW_QUEUE.md);
+where available, extract a separate, clearly identified comparison.
+
+**2026-12-26 selection.** We sampled the existing inventory after the
+[five search passes](SEARCH.md), prioritizing accessible full texts with
+identifiable comparisons across all six targets, coupled systems, and
+evaluation designs that separate learning from access or extra computation.
+The 110 method and component studies include reasoning, selector and judge
+mechanisms; 22 further papers study evaluation. The 132 PDFs comprise 52
+proceedings copies and 80 arXiv copies, classified by the file read, not
+publication status. For MEGA the PDF digest identifies the copy because
+the extracted text did not expose a version suffix.
+
+This is purposive sampling for mechanism comparison. The denominator for
+review status remains the [catalog](catalog.md). Of these studies, 57 also
+have detailed evidence cards, including four open questions. The remaining
+75 have a focused extraction without a full card. The two views overlap.
+Independent human review and experimental reruns are recorded on the cards.
+
+**Writing a synthesis.** Start with the capability that changes, compare
+how two systems produce it, then show the experiment that separates their
+explanations. State the boundary once, close to the result it qualifies.
+End with a design choice or a prediction and the observation that could
+change it. Keep the evaluation protocol available to the reader without
+letting it set the agenda for every chapter.
+
 ## 3. Extraction fields
 
 Use **study × version × experimental contrast** as the analytic unit.

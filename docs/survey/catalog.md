@@ -3,9 +3,9 @@
 Generated from [README](../../README.md) and [evidence records](reviews.json).
 Do not edit directly: run `node scripts/build-survey-catalog.mjs`.
 
-232 distinct entries. Source profiles describe linked artifacts, not
-publication status or evidence quality. Not-extracted means no structured
-extraction is recorded here; earlier editorial checks may still exist in GitHub.
+232 distinct entries. Source profiles describe linked artifacts.
+Evidence status refers to the full card in reviews.json. A study without a card
+can still have a [full-text comparison](CORE.md) for a specific question.
 
 The four status columns partition each row. Comparisons count cards with all seven comparison fields, including unresolved cases. They are not another status or a count of successful interventions.
 

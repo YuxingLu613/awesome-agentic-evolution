@@ -76,6 +76,11 @@ the seed records as examples. Record actual source locations, date, extractor,
 limitations, reproduction status, safety, and COI. Do not relabel abstract-level
 screening as a full evidence review. Missing cards remain `not-extracted`.
 
+For a [focused full-text comparison](docs/survey/PROTOCOL.md#full-text-contrasts),
+use [core.json](docs/survey/core.json) and the same primary URL. Keep the study
+once, even if a later paper version replaces an earlier extraction. The catalog
+command below regenerates both evidence views.
+
 For a full evidence review, also record bibliographic authors/version, matched
 comparison fields, and the public human-review URL. Explain negative results,
 missing controls, and unresolved disagreements. Public PRs preserve credit;

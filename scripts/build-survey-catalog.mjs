@@ -114,7 +114,7 @@ const cell = value => String(value).replace(/\|/g, "\\|").replace(/\n/g, " ");
 function renderInventory(catalog) {
   const { resources } = catalog;
   let result = "# Resource inventory\n\nGenerated from [README](../../README.md) and [evidence records](reviews.json).\nDo not edit directly: run `node scripts/build-survey-catalog.mjs`.\n\n";
-  result += `${resources.length} distinct entries. Source profiles describe linked artifacts, not\npublication status or evidence quality. Not-extracted means no structured\nextraction is recorded here; earlier editorial checks may still exist in GitHub.\n\n`;
+  result += `${resources.length} distinct entries. Source profiles describe linked artifacts.\nEvidence status refers to the full card in reviews.json. A study without a card\ncan still have a [full-text comparison](CORE.md) for a specific question.\n\n`;
   result += "The four status columns partition each row. Comparisons count cards with all seven comparison fields, including unresolved cases. They are not another status or a count of successful interventions.\n\n";
   function coverage(label, groups) {
     const statuses = ["not-extracted", "needs-review", "source-checked", "evidence-reviewed"];
@@ -162,11 +162,66 @@ function renderEvidence(catalog) {
   return result;
 }
 
+export function renderCore({resources}, {batches}) {
+  const byId = new Map(resources.map(r => [r.id, r]));
+  const seen = new Set();
+  const studies = new Map();
+  const fields = ["method", "test", "where", "insight"];
+  for (const batch of batches) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(batch.checkedAt) || !batch.extractor?.trim() ||
+        batch.reproduction !== "not-run") throw new Error("Invalid core extraction metadata");
+    for (const s of batch.studies) {
+      const r = byId.get(s.id);
+      if (!r || !["Resource Map", "Benchmarks and Evaluation"].includes(r.section) ||
+          !r.sources.some(link => link.url === s.paper)) throw new Error("Unknown core study or source: " + s.id);
+      if (studies.has(s.id) || seen.has(s.sha256) || seen.has(s.pdf) || seen.has(s.paper)) {
+        throw new Error("Duplicate core study: " + s.id);
+      }
+      if (!/^https:\/\//.test(s.pdf) || !/^[a-f0-9]{64}$/.test(s.sha256) ||
+          !Number.isInteger(s.pages) || s.pages < 1 ||
+          fields.some(k => typeof s[k] !== "string" || !s[k].trim() || s[k].includes("\n"))) {
+        throw new Error("Incomplete core contrast: " + s.id);
+      }
+      if (s.version && (!/^\d{4}\.\d{4,5}v\d+$/.test(s.version) ||
+          !s.pdf.includes(s.version.split("v")[0]))) throw new Error("Mismatched version: " + s.id);
+      const ranges = [...s.where.matchAll(/\bpp?\.\s*(\d+)(?:[–-](\d+))?/g)];
+      if (!ranges.length || ranges.some(([, first, last = first]) =>
+          +first < 1 || +last < +first || +last > s.pages)) throw new Error("Invalid PDF locator: " + s.id);
+      for (const key of [s.sha256, s.pdf, s.paper]) seen.add(key);
+      studies.set(s.id, s);
+    }
+  }
+  const rows = resources.filter(r => studies.has(r.id));
+  const methods = rows.filter(r => r.primaryTarget).length;
+  const groups = [...new Set(rows.map(r => r.category))];
+  const lines = ["# Self-evolution across studies", "",
+    "[Synthesis](SYNTHESIS.md) · [Protocol](PROTOCOL.md#full-text-contrasts) · [Source data](core.json) · [Inventory](catalog.md)", "",
+    `**${rows.length} papers**: ${methods} methods and building blocks, ${rows.length - methods} evaluation and analysis papers. Each entry follows one experimental question through the paper. Compare numbers within entries and mechanisms across them.`, "",
+    "Results are author-reported. The unit of review here is a specific contrast, checked against the full text with AI assistance. Page numbers count from the start of the PDF. The source data record the PDF, digest, available version, date and extractor. [Full evidence cards](EVIDENCE.md) track separate review and reproduction decisions.", ""];
+  for (const group of groups) {
+    const count = rows.filter(r => r.category === group).length;
+    lines.push(`- [${group}](#${group.toLowerCase().replaceAll(" ", "-")}) (${count})`);
+  }
+  for (const group of groups) {
+    lines.push("", "## " + group);
+    for (const r of rows.filter(r => r.category === group)) {
+      const s = studies.get(r.id);
+      const version = s.version ? " · arXiv:" + s.version : "";
+      const flag = r.evidenceStatus === "needs-review" ? " · [Open question](REVIEW_QUEUE.md)" : "";
+      lines.push("", `### [${r.title}](${s.paper})`, "", s.method, "",
+        "**Comparison.** " + s.test, "", s.insight, "", `*PDF: ${s.where}${version}*${flag}`);
+    }
+  }
+  return lines.join("\n") + "\n";
+}
+
 export async function generateCatalog({ root = process.cwd(), check = false } = {}) {
   const readme = await readFile(path.join(root, "README.md"), "utf8");
   const reviews = JSON.parse(await readFile(path.join(root, "docs/survey/reviews.json"), "utf8"));
   const catalog = buildCatalog(readme, reviews);
+  const core = JSON.parse(await readFile(path.join(root, "docs/survey/core.json"), "utf8"));
   const outputs = { "catalog.json": JSON.stringify(catalog, null, 2) + "\n", "catalog.md": renderInventory(catalog), "EVIDENCE.md": renderEvidence(catalog) };
+  outputs["CORE.md"] = renderCore(catalog, core);
   for (const [name, contents] of Object.entries(outputs)) {
     const destination = path.join(root, "docs/survey", name);
     if (check) {

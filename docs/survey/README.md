@@ -1,18 +1,21 @@
 # Survey workspace
 
-**Which improvements in LLM agents last, and how much of a later gain
-comes from the retained update?** Start with a decision the agent makes
-twice. Name the state it carries from one attempt to the next, then find an
-experiment that changes access to that state without quietly increasing
-the budget. The result may support reuse but not retention after more updates.
+**How do LLM agents turn experience into new capabilities, and how do
+those capabilities spread between agents?** Our starting point is a system
+that can change its own behavior. We follow a useful change from its first
+appearance to its reuse, transmission and eventual revision.
 
-| Reading path | Start with | Check before drawing a conclusion |
-| --- | --- | --- |
-| What survives? | [Study lineages](LINEAGES.md) and [classification rules](../TAXONOMY.md) | Distinguish retry, new task, new reader and new environment. |
-| What made the difference? | [A worked proof-library example and seven contrasts](ATTRIBUTION.md) | Identify the treatment, controls, budget and exposure. |
-| What did the field already establish? | [Ten earlier surveys](RELATED.md) | Check the cited version and whether it measures reporting or effectiveness. |
-| Where is the primary evidence? | [Matrix and individual cards](EVIDENCE.md) | Distinguish author reports, human review and experimental reproduction. |
-| What still needs work? | [Coverage by primary placement](catalog.md#method-coverage) and [review queue](REVIEW_QUEUE.md) | An unextracted resource is neither verified nor rejected. |
+Start with [How agents learn to improve themselves](SYNTHESIS.md). Then
+follow the [full-text comparisons](CORE.md) to the original experiments.
+
+| Research question | Where to look |
+| --- | --- |
+| What can an agent learn to change? | [Six update targets](../TAXONOMY.md) and [experimental examples](CORE.md#parameters) |
+| When does individual learning become reciprocal? | [Teacher, explorer, test and judge interactions](SYNTHESIS.md#from-self-evolution-to-co-evolution) |
+| How does a new model inherit old expertise? | [Transfer comparisons](SYNTHESIS.md#who-inherits-an-improvement) and [study lineages](LINEAGES.md) |
+| Which gains survive further learning, and why? | [Four experiments](SYNTHESIS.md#how-to-tell-what-changed) and [worked contrasts](ATTRIBUTION.md) |
+| What opportunities follow for research and industry? | [Technical outlook](SYNTHESIS.md#where-the-field-is-heading) and [ten prior surveys](RELATED.md) |
+| How can I check a result? | [Full-text locations](CORE.md), [evidence cards](EVIDENCE.md), [inventory](catalog.md) and [open questions](REVIEW_QUEUE.md) |
 
 ## Identify the study before comparing results
 
@@ -48,9 +51,10 @@ unresolved. Do not assign a single causal grade to an entire paper.
 
 ## Research questions and outline
 
-The intended contribution is a comparison of **retained artifacts, feedback
-quality, and evidence for persistence**, rather than another list of systems.
-This is a proposed framing, not a claim of novelty over existing surveys.
+Our organizing question is how agents acquire, pass on and improve the
+ability to learn. The six targets locate the update. Co-evolution explains
+how feedback circulates. Experiments on persistence and attribution show
+which mechanisms account for progress.
 
 | Chapter | Research question | Evidence to extract | Planned output |
 | --- | --- | --- | --- |
@@ -60,7 +64,7 @@ This is a proposed framing, not a claim of novelty over existing surveys.
 | 4. Coupled adaptation | What changes alongside the agent, and why? | Coupling direction, evaluator/curriculum drift, frozen controls | Co-evolution relationship table |
 | 5. Does improvement persist? | Is the gain attributable to retained state? | Reset baselines, ID/OOD transfer, task order, forgetting, compute | Matched-protocol evidence tables |
 | 6. Reliability and governance | When do updates contaminate, regress, or evade evaluation? | Threat model, isolation, provenance, recovery, external side effects | Failure taxonomy and mitigation evidence |
-| 7. Open problems | Which conclusions generalize beyond one model or benchmark? | Replication gaps, incompatible protocols, costs, uncertainty | Evidence-backed research agenda |
+| 7. Outlook | Which capabilities can outlive their original model? | Costs over time, migration, reciprocal teaching and transfer of optimizers | Research directions and tests for deployment |
 
 The [overlap analysis](RELATED.md) rules out a simple novelty argument based
 on classifying update targets or counting budget disclosures. Extend the
@@ -84,17 +88,12 @@ engineering section without supplying a verified effectiveness claim.
 
 ## Current maturity
 
-The [search cutoff](SEARCH.md) and [generated coverage](catalog.md) describe
-a scoping collection. The comparison count measures recorded fields, not
-causal identification. The two historical knowledge precursors, contextual
-surveys, software releases and evaluation resources must not inflate the
-number of LLM-agent methods. A filled card is a starting point for review,
-**not independent human verification or reproduction**.
-
-The [Roadmap](../../ROADMAP.md) still requires verified core research entries,
-stable taxonomy reviews, active section leads, comparable evidence tables, and
-a differentiated contribution before a living-survey claim. None of those
-gates is satisfied merely by reorganizing the repository.
+The [search record](SEARCH.md) describes the scoping collection.
+The [full-text selection](PROTOCOL.md#full-text-contrasts) supports a
+mechanism-by-mechanism synthesis. For claims about effect size, start with
+comparable splits, readers and budgets, then request a second reading of
+the decisive tables. The [Roadmap](../../ROADMAP.md) tracks independent
+human review, taxonomy stability and section leadership.
 
 ## Ownership and credit
 

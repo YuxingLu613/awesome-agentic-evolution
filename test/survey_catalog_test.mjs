@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { tmpdir } from "node:os";
-import { buildCatalog, generateCatalog } from "../scripts/build-survey-catalog.mjs";
+import { buildCatalog, generateCatalog, renderCore } from "../scripts/build-survey-catalog.mjs";
 
 const readme = `# Example
 ## Start Here
@@ -98,12 +98,32 @@ test("exports recorded source checks without turning them into reproduction clai
   }), /Incomplete comparison/);
 });
 
+test("core comparisons use catalog roles, unique papers and valid PDF locations", () => {
+  const catalog = buildCatalog(readme);
+  const row = {
+    id: "https://github.com/example/memory", paper: "https://arxiv.org/abs/2401.00002",
+    pdf: "https://arxiv.org/pdf/2401.00002", version: "2401.00002v2",
+    sha256: "a".repeat(64), pages: 8, method: "Retain examples.",
+    test: "Compare to no examples.", where: "§2 pp. 3–4; Table 2 p. 8", insight: "Test reuse."
+  };
+  const render = (...studies) => renderCore(catalog, {batches: [{
+    checkedAt: "2026-12-26", extractor: "Test", reproduction: "not-run", studies
+  }]});
+  assert.match(render(row), /## Memory\n\n### \[Memory A\]/);
+  assert.throws(() => render(row, row), /Duplicate/);
+  assert.throws(() => render({...row, version: "2401.00003v1"}), /version/);
+  assert.throws(() => render({...row, paper: "https://example.org"}), /source/);
+  assert.throws(() => render({...row, where: "p. 4; pp. 8–9"}), /locator/);
+  assert.throws(() => render({...row, test: ""}), /Incomplete/);
+});
+
 test("writes deterministic exports and reports staleness without modifying files", async (context) => {
   const root = await mkdtemp(path.join(tmpdir(), "survey-catalog-test-"));
   context.after(() => rm(root, {recursive: true, force: true}));
   await mkdir(path.join(root, "docs/survey"), {recursive: true});
   await writeFile(path.join(root, "README.md"), readme);
   await writeFile(path.join(root, "docs/survey/reviews.json"), "{}");
+  await writeFile(path.join(root, "docs/survey/core.json"), '{"batches":[]}');
   await generateCatalog({root});
   const before = await readFile(path.join(root, "docs/survey/catalog.json"), "utf8");
   assert.equal(JSON.parse(before).resources.length, 4);
