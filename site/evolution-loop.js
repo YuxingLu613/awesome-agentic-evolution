@@ -26,7 +26,7 @@ export const INNER_TARGETS = [
     id: "knowledge",
     label: "Knowledge",
     criterion: "Persistent edits to an external knowledge base or grounded world model.",
-    systems: ["ExpeL", "Mem²Evolve", "SelfMem"]
+    systems: ["CoEvoKG", "InterPreT", "LEGO-Prover"]
   },
   {
     id: "skills",
@@ -38,7 +38,7 @@ export const INNER_TARGETS = [
     id: "tools",
     label: "Tools",
     criterion: "The callable tool inventory, interfaces, or executable capabilities.",
-    systems: ["Agent0", "AgentSquare", "Mem²Evolve"]
+    systems: ["AgentFactory", "DynaSaur", "Mem²Evolve"]
   },
   {
     id: "topology",
@@ -54,35 +54,35 @@ export const OUTER_TARGETS = [
     label: "Environment",
     question: "What the agent faces",
     criterion: "Tasks, simulators, curricula, and interaction conditions evolve.",
-    systems: ["Voyager", "Agent0", "Experience-driven Lifelong Learning"]
+    systems: ["Voyager", "Agent0", "WebEvolver"]
   },
   {
     id: "objectives",
     label: "Objectives",
     question: "What counts as better",
-    criterion: "Goals, reward definitions, and success criteria are revised.",
-    systems: ["Self-Rewarding Language Models", "SkillOpt", "OpenEvolve"]
+    criterion: "Agents revise task rubrics or the rules used to score success.",
+    systems: ["ARISE-RL: Reward-Gated Self-Evolution", "Double Ratchet"]
   },
   {
     id: "evaluators",
     label: "Evaluators",
     question: "Who judges",
     criterion: "Critics, tests, rubrics, or feedback models improve with the agent.",
-    systems: ["Self-Rewarding Language Models", "AlphaEvolve", "OpenEvolve"]
+    systems: ["J-Zero", "CoEvoSkills"]
   },
   {
     id: "mechanism",
     label: "Mechanism",
-    question: "How variation happens",
-    criterion: "Search, mutation, reflection, and update operators themselves evolve.",
-    systems: ["Darwin Gödel Machine", "ADAS", "OpenEvolve"]
+    question: "How search changes",
+    criterion: "Feedback changes how the optimizer proposes edits or samples tasks for selection.",
+    systems: ["VERSE", "Task-CoEvolve"]
   },
   {
     id: "population",
     label: "Population",
     question: "Who persists",
     criterion: "Candidate pools, selection pressure, lineage, and reproduction evolve.",
-    systems: ["Darwin Gödel Machine", "ADAS", "EvoAgentX"]
+    systems: ["Group-Evolving Agents (GEA)", "COBRA-Skills"]
   }
 ];
 

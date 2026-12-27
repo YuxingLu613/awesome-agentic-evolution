@@ -89,7 +89,7 @@ The evidence is easiest to read as a set of transfers.
 | --- | --- | --- |
 | Retrieved experience in [CHIME](CORE.md#chime-credit-aware-hierarchical-memory-evolution) | Memory donor | On BFCL-v4, Qwen3.5-Flash reached 73.91% with its own or DeepSeek’s memories, versus 70.86% without them. The reverse transfer fell short of the recipient’s own memory. |
 | Skill bundle in [CoEvoSkills](CORE.md#coevoskills) | Skill author | On SkillsBench, GPT-5.2 passed 29.6% unaided, 65.0% with Claude Opus 4.6 skills and 69.8% with its own. |
-| Workflow in [AFlow](CORE.md#aflow) | Search model | DeepSeek-V2.5 executed workflows found by GPT-4o-mini and by itself at 93.9% and 94.7% pass@1 on HumanEval. |
+| Workflow in [AFlow](CORE.md#aflow) | Executor used during search | On HumanEval, each model reached 94.7% pass@1 with its own tailored workflow. Swapping workflows gave 93.9% for DeepSeek-V2.5 and 90.8% for GPT-4o-mini. |
 | Role structure in [ADAS](CORE.md#adas) | Task family | A design discovered on MGSM led debate on GSM8K (69.5% vs 43.6%) and trailed on MMLU (62.4% vs 65.6%). |
 
 For a service replacing its foundation model, the practical question is
@@ -98,6 +98,24 @@ compare the new model with an empty store, the inherited store, and experience
 it collected itself under a stated budget. Run the swap in both directions.
 A strong teacher may produce procedures that a weaker reader cannot execute;
 a weaker teacher may record details that a stronger reader would otherwise skip.
+
+### A head start or a faster learner?
+
+Imagine replacing every agent on a team but keeping its lab notebook.
+The first test measures what the new team can do with that notebook.
+The next tests ask whether the team now learns more from each experiment.
+A library of finished solutions can give the team a head start. A record
+of failed trials and the tests that exposed them might change which
+experiments the team runs next.
+
+To separate these effects, give identical recipients an empty store, a
+donated store or a store they built themselves. In each case compare a
+frozen store with one the recipient can revise. Measure the initial score,
+then track progress on fresh tasks at matched feedback and compute budgets.
+Compare learning from matched starting scores as well: a team near the
+ceiling has less room to improve. Finally, pass the revised store to a
+third team. What compounds across generations is the part of the gain
+that another learner can use and build on.
 
 ## From self-evolution to co-evolution
 

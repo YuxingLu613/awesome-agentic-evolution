@@ -9,6 +9,7 @@ import {
   createEvolutionState,
   formatEvolutionCount
 } from "./evolution-loop.js";
+import { initLibrary } from "./library.js";
 
 const REPOSITORY_URL = "https://github.com/YuxingLu613/awesome-agentic-evolution";
 const numberFormat = new Intl.NumberFormat("en", { notation: "compact" });
@@ -25,13 +26,15 @@ function createElement(tag, className, text) {
   return node;
 }
 
-function renderLandscape(targets) {
+function renderLandscape(targets, browse) {
   const grid = document.querySelector("#landscape-grid");
   grid.replaceChildren();
 
   targets.forEach((target, index) => {
     const card = createElement("article", "target-card");
-    card.append(createElement("span", "target-index", `0${index + 1}`));
+    const relation = target.id === "co-evolution";
+    if (relation) card.classList.add("target-relation");
+    card.append(createElement("span", "target-index", relation ? "Relationship" : `0${index + 1}`));
     card.append(createElement("strong", "target-count", String(target.count)));
     card.append(createElement("h3", "", target.label));
     card.append(createElement("p", "", target.description));
@@ -54,6 +57,12 @@ function renderLandscape(targets) {
       card.append(links);
     }
 
+    if (browse && target.count) {
+      const link = createElement("a", "browse-target", `Browse ${target.count} methods →`);
+      link.href = "#library";
+      link.addEventListener("click", () => browse({ topic: target.label }));
+      card.append(link);
+    }
     grid.append(card);
   });
 }
@@ -103,8 +112,8 @@ function renderRoadmap(phases) {
   const list = document.querySelector("#roadmap-list");
   list.replaceChildren();
 
-  phases.forEach((phase, index) => {
-    const item = createElement("li", `roadmap-card${index === 0 ? " is-active" : ""}`);
+  phases.forEach((phase) => {
+    const item = createElement("li", "roadmap-card");
     item.append(createElement("h3", "", phase.title));
     item.append(
       createElement(
@@ -113,20 +122,20 @@ function renderRoadmap(phases) {
         phase.summary || phase.items[0] || "Milestone details are being refined."
       )
     );
-    item.append(createElement("span", "phase-label", index === 0 ? "In progress" : phase.phase));
+    item.append(createElement("span", "phase-label", phase.phase));
     list.append(item);
   });
 }
 
 function renderSnapshot(snapshot) {
-  setMetric("resources", snapshot.summary.totalResources);
-  setMetric("targets", snapshot.summary.coveredTargets);
+  setMetric("resources", snapshot.survey?.entries.length);
+  setMetric("methods", snapshot.summary.methodCount);
+  setMetric("evaluations", snapshot.summary.evaluationCount);
+  setMetric("core", snapshot.summary.coreCount);
 
   const activityAvailable = snapshot.activity.status === "available";
   setMetric("stars", activityAvailable ? snapshot.activity.stars : null);
   setMetric("contributors", activityAvailable ? snapshot.activity.contributors : null);
-  setMetric("pulls", activityAvailable ? snapshot.activity.openPullRequests : null);
-  setMetric("issues", activityAvailable ? snapshot.activity.openIssues : null);
 
   const generated = new Date(snapshot.generatedAt);
   const readableDate = Number.isNaN(generated.valueOf())
@@ -136,13 +145,15 @@ function renderSnapshot(snapshot) {
         timeStyle: "short"
       });
 
-  document.querySelector("#snapshot-status").textContent =
-    `Repository snapshot generated ${readableDate}`;
+  document.querySelector("#snapshot-status").textContent = snapshot.survey?.checkedAt
+    ? `${snapshot.summary.coreCount} full-text comparisons · Reviewed ${snapshot.survey.checkedAt}`
+    : `Repository snapshot generated ${readableDate}`;
   document.querySelector("#metric-availability").textContent = activityAvailable
-    ? "Synced from GitHub"
+    ? `Synced ${readableDate}`
     : "Repository content available · GitHub activity temporarily unavailable";
 
-  renderLandscape(snapshot.landscape);
+  const browse = snapshot.survey && initLibrary(snapshot.survey.entries, snapshot.landscape);
+  renderLandscape(snapshot.landscape, browse);
   renderRecent(snapshot.recent);
   renderOpportunities(snapshot.activity);
   renderRoadmap(snapshot.roadmap);
@@ -416,6 +427,15 @@ function initEvolutionLoop() {
   });
   document.addEventListener("visibilitychange", syncPlayback);
 
+  // Only announce the running simulation while the reader is interacting with it.
+  function announceSimulation(enabled) {
+    for (const node of root.querySelectorAll("#evolution-status, #agent-verdict")) {
+      node.setAttribute("aria-live", enabled ? "polite" : "off");
+    }
+  }
+  root.addEventListener("focusin", () => announceSimulation(true));
+  root.addEventListener("focusout", event => announceSimulation(root.contains(event.relatedTarget)));
+  announceSimulation(root.contains(document.activeElement));
   renderEvolution({ announce: true });
   syncPlayback();
 }

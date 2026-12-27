@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="A living map of self-improving agents, co-evolution, and open-ended agent ecosystems."
+      content="Explore self-evolution and co-evolution in LLM agents through an interactive model, a searchable research library and comparisons from the original papers."
     >
     <meta name="theme-color" content="#f5f4f7">
     <meta property="og:type" content="website">
@@ -56,9 +56,10 @@
         </span>
       </a>
       <nav aria-label="Primary navigation">
+        <a href="#survey">Survey</a>
+        <a href="#library">Library</a>
         <a href="#landscape">Landscape</a>
         <a href="#recent">Updates</a>
-        <a href="#roadmap">Roadmap</a>
         <a
           class="nav-github"
           href="https://github.com/YuxingLu613/awesome-agentic-evolution"
@@ -71,20 +72,17 @@
         <div class="hero-copy">
           <div class="hero-statement">
             <p class="eyebrow"><span></span> Community-curated · Evidence-first</p>
-            <h1>Intelligence that<br><em>keeps becoming.</em></h1>
+            <h1>How agents<br><em>evolve.</em></h1>
           </div>
           <div class="hero-support">
             <p class="hero-summary">
-              A high-signal map of agents that learn from feedback, preserve
-              improvements, and evolve from individual systems into open-ended
-              ecosystems.
+              What can one agent learn from another’s experience? Trace how
+              LLM agents improve themselves, pass on skills and shape the
+              problems they face next.
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#landscape">Explore the map</a>
-              <a
-                class="button button-secondary"
-                href="https://github.com/YuxingLu613/awesome-agentic-evolution#taxonomy"
-              >Read the taxonomy</a>
+              <a class="button button-primary" href="#library">Explore the library</a>
+              <a class="button button-secondary" href="#survey">Read the survey</a>
             </div>
             <p class="snapshot-line">
               <span class="status-dot" aria-hidden="true"></span>
@@ -116,6 +114,7 @@
           </div>
 
           <div class="simulator-timing" aria-hidden="true">
+            <span>Illustrative timing</span>
             <span><i class="legend-inner"></i>Inner evolution · every iteration</span>
             <span><i class="legend-outer"></i>Co-evolution · every 7 iterations</span>
           </div>
@@ -235,19 +234,29 @@
 
       <section class="metrics-section" aria-labelledby="metrics-title">
         <div class="section-kicker">
-          <p id="metrics-title">Repository pulse</p>
+          <p id="metrics-title">Inside the field guide</p>
           <span id="metric-availability">Refreshing daily</span>
         </div>
         <div class="metrics-grid" id="metrics">
           <article class="metric-card">
-            <span>Curated resources</span>
+            <span>Resources</span>
             <strong data-metric="resources">—</strong>
-            <small>frameworks + research</small>
+            <small>entire catalog</small>
           </article>
           <article class="metric-card">
-            <span>Evolution targets</span>
-            <strong data-metric="targets">—</strong>
-            <small>mapped mechanisms</small>
+            <span>Methods</span>
+            <strong data-metric="methods">—</strong>
+            <small>systems &amp; components</small>
+          </article>
+          <article class="metric-card">
+            <span>Evaluation</span>
+            <strong data-metric="evaluations">—</strong>
+            <small>benchmarks &amp; studies</small>
+          </article>
+          <article class="metric-card">
+            <span>Comparisons</span>
+            <strong data-metric="core">—</strong>
+            <small>from full texts</small>
           </article>
           <article class="metric-card">
             <span>GitHub stars</span>
@@ -259,17 +268,89 @@
             <strong data-metric="contributors">—</strong>
             <small>public collaborators</small>
           </article>
-          <article class="metric-card">
-            <span>Open pull requests</span>
-            <strong data-metric="pulls">—</strong>
-            <small>changes in review</small>
-          </article>
-          <article class="metric-card">
-            <span>Open issues</span>
-            <strong data-metric="issues">—</strong>
-            <small>work in the open</small>
-          </article>
         </div>
+      </section>
+
+      <section class="survey-section" id="survey" aria-labelledby="survey-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Living survey · Self-evolution &amp; co-evolution</p>
+            <h2 id="survey-title">What survives a change of agent?</h2>
+          </div>
+          <p>
+            A model can learn a routine, write it down or teach a partner.
+            Following that routine to its next user tells us where the capability lives.
+            <a href="https://github.com/YuxingLu613/awesome-agentic-evolution/blob/main/docs/survey/SYNTHESIS.md">Read the synthesis ↗</a>
+          </p>
+        </div>
+        <div class="survey-feature">
+          <div>
+            <p class="eyebrow">Field note · AFlow</p>
+            <h3>Same starting score, different handoffs.</h3>
+            <p>Both models reached 94.7% pass@1 on HumanEval with workflows tailored to them.
+              Swapping workflows cost DeepSeek 0.8 percentage points and GPT-4o-mini 3.9.
+              How much of a workflow travels depends on its recipient.</p>
+            <a data-study="AFlow" href="https://github.com/YuxingLu613/awesome-agentic-evolution/blob/main/docs/survey/CORE.md#aflow">Inspect the experiment →</a>
+          </div>
+          <figure>
+            <table>
+              <caption>HumanEval · pass@1</caption>
+              <thead>
+                <tr><th scope="col">Recipient</th><th scope="col">Own workflow</th><th scope="col">Swapped</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">DeepSeek-V2.5</th><td>94.7%</td><td>93.9%</td></tr>
+                <tr><th scope="row">GPT-4o-mini</th><td>94.7%</td><td>90.8%</td></tr>
+              </tbody>
+            </table>
+            <figcaption>Each workflow was optimized with one model executing the trials, then tested with both.
+              <a href="https://proceedings.iclr.cc/paper_files/paper/2025/file/5492ecbce4439401798dcd2c90be94cd-Paper-Conference.pdf#page=9">AFlow, Table 2 ↗</a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="survey-trail">
+          <a data-study="EvolveR" href="https://github.com/YuxingLu613/awesome-agentic-evolution/blob/main/docs/survey/CORE.md#evolver">
+            <span>01 · EvolveR</span>Where does experience go?
+          </a>
+          <a data-study="CHIME" href="https://github.com/YuxingLu613/awesome-agentic-evolution/blob/main/docs/survey/CORE.md#chime-credit-aware-hierarchical-memory-evolution">
+            <span>02 · CHIME</span>Can another model use it?
+          </a>
+          <a data-study="Agent0" href="https://github.com/YuxingLu613/awesome-agentic-evolution/blob/main/docs/survey/CORE.md#agent0">
+            <span>03 · Agent0</span>What if the teacher learns too?
+          </a>
+        </div>
+      </section>
+
+      <section id="library" class="library-section" aria-labelledby="library-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Evidence library</p>
+            <h2 id="library-title">Explore the research.</h2>
+          </div>
+          <p>Open a study to see the mechanism, comparison and source.
+            Full-text notes are AI-assisted readings of author-reported results, not independent replications.
+            <a href="https://github.com/YuxingLu613/awesome-agentic-evolution/blob/main/docs/survey/CORE.md">Full comparison index ↗</a>
+          </p>
+        </div>
+        <div id="library-controls" hidden>
+          <div class="library-tools" role="search" aria-label="Filter research">
+            <label>Search
+              <input id="library-search" type="search" placeholder="Title, method, benchmark…" autocomplete="off">
+            </label>
+            <label>Collection<select id="library-scope"></select></label>
+            <label>Topic<select id="library-topic"></select></label>
+          </div>
+          <div class="library-status">
+            <span id="library-count" role="status"></span>
+            <button type="button" id="library-reset">Reset filters</button>
+          </div>
+        </div>
+        <div id="library-results">
+          <p class="loading-message">The library is also available in the
+            <a href="https://github.com/YuxingLu613/awesome-agentic-evolution/tree/main/docs/survey">survey repository ↗</a>.
+          </p>
+        </div>
+        <button type="button" id="library-more" class="button button-secondary" hidden>Show more</button>
       </section>
 
       <section class="landscape-section" id="landscape" aria-labelledby="landscape-title">
@@ -279,8 +360,10 @@
             <h2 id="landscape-title">What can an agent evolve?</h2>
           </div>
           <p>
-            Each resource is mapped by the persistent artifact it changes.
-            One work may advance several targets.
+            Six targets describe what changes. Co-evolution describes how
+            learners shape one another. Counts include every matching method,
+            so one study can appear in several groups.
+            <a href="https://github.com/YuxingLu613/awesome-agentic-evolution#taxonomy">Read the taxonomy ↗</a>
           </p>
         </div>
         <div class="landscape-grid" id="landscape-grid" aria-live="polite">

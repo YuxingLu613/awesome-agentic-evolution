@@ -2,6 +2,16 @@
 
 All notable editorial updates are recorded here.
 
+## 2026-12-27
+
+### Research dashboard
+
+- Connected the [field guide](https://yuxinglu613.github.io/awesome-agentic-evolution/)
+  to the survey catalog. Readers can search full-text comparisons, trace a
+  reported result to the paper and browse methods by all their target tags.
+- Illustrated workflow transfer in both directions with AFlow and distinguished
+  a head start from faster learning in the [synthesis](docs/survey/SYNTHESIS.md).
+
 ## 2026-12-26
 
 ### Self-evolution across studies
