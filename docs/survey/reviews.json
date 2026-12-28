@@ -3518,15 +3518,16 @@
     ],
     "artifact": "Four distinct persistent artifacts under a frozen LLM backbone: an ontologized tool graph updated by completing and migrating initially hidden tools from a fixed pool (Tools/Knowledge), a skill library of reusable tool chains (Skills), a deduplicated contrastive experience pool (Memory), and a lightweight 4D LinUCB bandit gate.",
     "feedback": "Phase 1 contrasts deterministic and temperature-sampled training rollouts to extract skills and diagnostic experiences; Phase 2 uses binary execution outcomes to update LinUCB weights, complete tool ontologies, and abstract new skills.",
-    "retention": "Migrated tool nodes and completed ontology attributes persist in the known tool graph; experiences pass cosine-similarity deduplication before insertion; extracted tool-chain skills and LinUCB parameters persist across inference tasks without backbone weight updates.",
+    "retention": "Migrated tool nodes and completed ontology attributes persist in the known tool graph; experiences pass cosine-similarity deduplication before insertion; extracted tool-chain skills persist across tasks without backbone weight updates. In §4.3 (p. 5), the 4D LinUCB bandit gate updates action matrices (A_a, b_a) online from binary execution rewards (with test-time exploration schedule in §5.3), but the paper does not state whether bandit state persists across separate benchmarks/sessions or resets per run, leaving the trainable-policy-state (Parameters) boundary open in the review queue.",
     "evaluation": "On OpenSciToolBench (900 tasks, 50/50 known/unknown tool split, 3 runs), Table 1 reports 64.28%±0.85 answer accuracy with GPT-5.4-mini (vs 52.17% CoT, 37.90% SciToolAgent) and 67.26%±0.96 with Gemini-3-flash (vs 57.71% Reflexion). Table 3 ablates every artifact on GPT-5.4-mini (67.22% full): removing Tool Migration drops to 51.53%, Knowledge Accumulation to 52.35%, Inference Migration to 63.71%, Skills to 63.99%, and Experiences to 65.65%.",
     "reproducibility": "not-run",
     "safety": "Text-only scientific tool-chain benchmark with no live wet-lab or unrestricted system execution; Appendix A notes multimodal scientific workflows and active unlearning of erroneous memories remain unaddressed.",
     "conflictOfInterest": "None disclosed; independent full-text extraction with no author or maintainer affiliation.",
     "limitations": [
-      "Does not synthesize novel executable tool code; tool acquisition selects from and completes ontologies for a pre-existing hidden half of SciToolKG (~500 tools).",
+      "Does not synthesize novel executable tool code; tool acquisition selects from and completes ontologies for the initially hidden half (50% default split, §5.3) of the SciToolKG pool (~500 scientific tools in total, §3.2).",
+      "Section 4.3 (p. 5) updates LinUCB action parameters (A_a, b_a) with execution rewards during inference, but §§4.3 and 5.3 do not document whether bandit state carries across evaluation runs/benchmarks or resets per session, leaving the Parameters (trainable policy state) reset boundary unresolved without released code.",
       "Table 1 reports 64.28% answer accuracy / 66.76% tool accuracy (3-run mean) for GPT-5.4-mini, while Table 3 and Table A1 report 67.22% for the full pipeline without clarifying whether Table 3 measures single-run tool accuracy or a different checkpoint.",
-      "No official public code repository is linked in the paper, preventing independent verification of train/test splits and unknown-tool exposure."
+      "No official public code repository is linked in the paper, preventing independent verification of train/test splits, bandit reset boundaries, and unknown-tool exposure."
     ],
     "comparison": {
       "backbone": "GPT-5.4-mini and Gemini-3-flash on OpenSciToolBench and SciToolEval (GPT-5.4-nano on OOD m&m's and RestBench); Qwen3-Embedding-0.6B retriever and Qwen3-1.7B reranker.",
@@ -3563,8 +3564,8 @@
         "locator": "arXiv bibliographic metadata and revision history (v3)"
       },
       {
-        "url": "https://arxiv.org/pdf/2602.02474",
-        "locator": "Sections 3.1–3.5 (pp. 3–6), Figure 2 (p. 4), Tables 1–3 (pp. 7–9), Figures 3–4 (pp. 8–9)"
+        "url": "https://arxiv.org/pdf/2602.02474v3",
+        "locator": "Sections 3.1–3.5 (pp. 3–6), Figure 2 (p. 4), §§4.2–4.3 & Tables 1–3 (pp. 7–9), Figures 3–4 (pp. 8–9), and Appendix B.1 (p. 17)"
       },
       {
         "url": "https://neurips.cc/virtual/2026/poster/155719",
@@ -3573,24 +3574,25 @@
     ],
     "artifact": "Separates trace-local episodic memory (reset every trace) from two cross-trace persistent artifacts: a shared natural-language memory-skill bank (Skills) refined and expanded from four CRUD primitives, and three PPO-trained MLP controller networks selecting Top-K skills per span (Parameters). Base LLM executor, designer LLM, and embedding encoder remain frozen.",
     "feedback": "Downstream task rewards (F1 or embodied success rate) optimize the MLP controller via PPO over ordered Gumbel-Top-K selections; a sliding hard-case buffer clusters recurring query failures for periodic LLM-designer skill refinement and expansion.",
-    "retention": "Trace-specific memory banks clear between traces. The evolved skill bank and trained MLP controller persist across training cycles with best-snapshot rollback on regression and transfer frozen to new datasets and LLMs.",
-    "evaluation": "Table 1 reports 53.82 L-J on LoCoMo and 60.89 on zero-shot LongMemEval transfer with LLaMA-3.3-70B-Instruct (vs 49.71 / 38.04 for A-MEM and 48.64 / 39.83 for MemoryOS), and 80.36% mean ALFWorld success. Transferred without retraining to Qwen3-Next-80B-A3B-Instruct, it reaches 54.14 LoCoMo, 60.40 LongMemEval, and 81.29% ALFWorld. Table 2 ablates both persistent artifacts on LoCoMo: removing the controller drops to 48.43 (LLaMA) / 42.84 (Qwen); disabling the designer drops to 46.50 / 36.15; refine-only reaches 47.45 / 48.88.",
+    "retention": "Trace-specific memory banks clear between traces (Fig. 2, p. 4). The evolved skill bank and three PPO-trained MLP controller networks persist across training cycles with best-snapshot rollback on regression; §§4.2–4.3 (pp. 7–8, Fig. 3) explicitly document transferring the evolved skill bank without retraining to new datasets and LLMs, while whether the trained selector checkpoint itself transfers unchanged in each setting is not explicitly stated and remains open in the review queue.",
+    "evaluation": "Table 1 (§4.2, p. 7) reports 53.82 L-J on LoCoMo and 60.89 on transfer without retraining to LongMemEval-S (abstentions excluded, configuration tuned on validation data, ~100 stratified test examples; Appendix B.1, p. 17) with LLaMA-3.3-70B-Instruct (vs 49.71 / 38.04 for A-MEM and 48.64 / 39.83 for MemoryOS), and 80.36% mean ALFWorld success. Transferring the evolved skill bank without retraining to Qwen3-Next-80B-A3B-Instruct (§4.2, p. 7) reaches 54.14 LoCoMo, 60.40 LongMemEval-S, and 81.29% ALFWorld. Table 2 (p. 8) ablates both persistent artifacts on LoCoMo: removing the controller drops to 48.43 (LLaMA) / 42.84 (Qwen); disabling the designer drops to 46.50 / 36.15; refine-only reaches 47.45 / 48.88.",
     "reproducibility": "not-run",
     "safety": "Evaluated on dialogue QA and simulated ALFWorld tasks; no poisoning, privacy leakage, or adversarial hard-case buffer threat model is evaluated.",
     "conflictOfInterest": "None disclosed; independent full-text extraction with no author or maintainer affiliation.",
     "limitations": [
-      "Primary placement is under Memory because the system manages episodic memory construction, but the episodic memory bank itself resets per trace; cross-trace evolution resides in the skill bank (Skills) and PPO-trained MLP selector (Parameters).",
+      "Primary placement is under Memory because the system manages episodic memory construction, but the episodic memory bank itself resets per trace (Fig. 2, p. 4); cross-trace evolution resides in the skill bank (Skills) and PPO-trained MLP selector (Parameters).",
+      "LongMemEval-S transfer evaluation excludes abstention items, uses validation-set configuration tuning, and evaluates a ~100-example stratified test sample (Appendix B.1, p. 17), so it is transfer without retraining under those conditions rather than unqualified zero-shot transfer; moreover, §§4.2–4.3 explicitly identify transferred skills without specifying exact selector-checkpoint provenance per transfer setting.",
       "Table 1 and Table 2 report single point estimates without confidence intervals or multi-seed standard deviations, and LoCoMo/LongMemEval primary metrics depend on an LLM judge.",
       "Runtime cost comparison (Table 3) amortizes offline PPO controller training and periodic LLM-designer evolution calls rather than including acquisition cost in the main table."
     ],
     "comparison": {
-      "backbone": "LLaMA-3.3-70B-Instruct for training and evaluation; Qwen3-Next-80B-A3B-Instruct for zero-retraining transfer; Qwen3-Embedding-0.6B for span/memory retrieval.",
-      "tasksAndSplits": "LoCoMo (trained), LongMemEval (transfer from LoCoMo), HotpotQA 50/100/200 concatenated documents (transfer from LoCoMo, Fig. 3), and ALFWorld Seen/Unseen (50-step cap).",
+      "backbone": "LLaMA-3.3-70B-Instruct for training and evaluation; Qwen3-Next-80B-A3B-Instruct for transfer without retraining; Qwen3-Embedding-0.6B for span/memory retrieval.",
+      "tasksAndSplits": "LoCoMo (trained), LongMemEval-S (transfer without retraining from LoCoMo, abstentions excluded, validation-tuned config, ~100 stratified test examples; Appendix B.1, p. 17), HotpotQA 50/100/200 concatenated documents (LoCoMo skill-bank transfer, §4.3 Fig. 3), and ALFWorld Seen/Unseen (50-step cap).",
       "baseline": "No-Memory (ALFWorld), CoN, ReadAgent, MemoryBank, A-MEM, Mem0, LangMem, MemoryOS, plus LightMem in Table 3 cost analysis and three ablations (w/o Ctrl, w/o Des, Ref.-only).",
       "updateBudget": "Designer runs every 100 PPO training steps with at most 3 skill edits per round; at inference (SS=512, LoCoMo), Table 3 reports 215 LLM calls and 249K input / 18K output tokens versus 1,548 calls for A-MEM and 1,288 for MemoryOS.",
       "metrics": "F1 and LLM-judge (L-J) on conversational and HotpotQA benchmarks; success rate and average steps on ALFWorld.",
       "uncertainty": "Point estimates only in Tables 1–3 and Figure 3; no confidence intervals or significance tests reported in main tables.",
-      "transferAndForgetting": "Demonstrates positive cross-dataset transfer (LoCoMo to LongMemEval and HotpotQA) and cross-backbone transfer (LLaMA to Qwen) with frozen skills; continual forgetting under multi-domain skill updates is not evaluated."
+      "transferAndForgetting": "Demonstrates positive cross-dataset (LoCoMo to LongMemEval-S under Appendix B.1 conditions and to HotpotQA, §§4.2–4.3) and cross-backbone (LLaMA to Qwen) transfer of the evolved skill bank without retraining; selector-checkpoint transfer provenance per setting is not explicitly documented, and continual forgetting under multi-domain skill updates is not evaluated."
     }
   },
   "https://arxiv.org/abs/2607.16621": {
@@ -3630,7 +3632,7 @@
     "artifact": "Training-free external cognitive state separating four governed artifacts: L1 normalized step traces and L2 cross-episode procedural policies (Memory), L3 declarative environmental cognition facts/constraints excluding imperative procedures (Knowledge), and crystallized callable skill cards with triggers, verification rules, evidence anchors, and reliability lifecycles (Skills).",
     "feedback": "Sparse terminal episode rewards (verifier score or quantified user feedback) are backfilled across steps weighted by LLM-scored local self-reflections; policy gain and stability gates plus deterministic schema/tool-whitelist verification govern skill promotion, while post-deployment outcomes update Laplace-smoothed reliability.",
     "retention": "Base LLM parameters stay completely frozen. Normalized traces, L2 policies, L3 environmental facts, and lifecycle-managed skills (probationary, active, archived) persist across online episodes; low-confidence cognitions and failing skills are archived out of active retrieval.",
-    "evaluation": "On EvoAgentBench (288 tasks, GPT-5.2 on OpenClaw runtime), Table 1 reports highest or tied-best Pass@1 across all five domains (IR 26.15%, Math 47.00%, SE 53.85%, Code 61.54%, KW 53.45%; aggregate permutation test p<0.01 against strongest domain-wise baseline, though per-domain p=0.02 only on SE and 0.08–0.55 elsewhere). Table 3 ablations show removing Skill Crystallization drops Pass@1 by 6.15–11.54 pp and raises cost in all domains; removing L3 drops 2.57–5.17 pp; Table 4 shows Direct Memory-as-Skill and Trivial-Promotion underperform full MSCE across domains. On LoCoMo (Table 2), MSCE reaches 61.23 overall GPT-4o judge score (p=0.03 vs SkillFlow-Evolve 59.22).",
+    "evaluation": "On EvoAgentBench (288 tasks, GPT-5.2 on OpenClaw runtime), Table 1 reports highest or tied-best Pass@1 across all five domains (IR 26.15%, Math 47.00%, SE 53.85%, Code 61.54%, KW 53.45%; aggregate permutation test p<0.01 against strongest domain-wise baseline, though per-domain p=0.02 only on SE and 0.08–0.55 elsewhere). Table 3 ablations show removing Skill Crystallization drops Pass@1 by 6.15–11.54 pp and raises cost in all domains; removing L3 drops 2.57–5.17 pp; Table 4 (p. 9) shows Direct Memory-as-Skill underperforms full MSCE across domains, while Trivial-Promotion ties MSCE on Code Pass@1 (61.54% each) at higher turn cost (2.3 vs. 2.0 turns), separating accuracy parity from interaction-cost savings. On LoCoMo (Table 2), MSCE reaches 61.23 overall GPT-4o judge score (p=0.03 vs SkillFlow-Evolve 59.22).",
     "reproducibility": "not-run",
     "safety": "Applies truncation, deduplication, and rule-based redaction on L1 traces plus tool-whitelist verification on skills, but Limitations (p. 9) explicitly warns these do not eliminate retention of sensitive user data, secrets, or unsafe procedural knowledge.",
     "conflictOfInterest": "None disclosed; independent full-text extraction with no author or maintainer affiliation.",
@@ -3727,30 +3729,31 @@
         "locator": "arXiv bibliographic metadata and version history"
       },
       {
-        "url": "https://arxiv.org/pdf/2607.19592",
-        "locator": "Sections 3.1 and 4.1–4.4 (pp. 4–9), Figure 2 (p. 4), Tables 1–4 (pp. 7–9)"
+        "url": "https://arxiv.org/pdf/2607.19592v1",
+        "locator": "Sections 3.1 and 4.1–4.4 (pp. 4–9), Figure 2 (p. 4), Tables 1–4 (pp. 7–9), and Appendix J (p. 27)"
       }
     ],
     "artifact": "A shared curated knowledge base containing a typed attempt table, task-level and cross-task forum posts, and distilled per-task and cross-task guidance bundles (Knowledge). Task-solving agents are generic, stateless, and disposable with fixed prompts, tools, and weights.",
     "feedback": "Task execution outcomes and verifier/test results ground task-level forum posts; peer agents agree, disagree, or synthesize claims in a cross-task forum, and a distiller LLM selects scoped, evidence-grounded claims into next-generation seed bundles.",
     "retention": "All persistent state lives exclusively in the shared knowledge base across 10 generations (solved tasks leave the active pool). For held-out transfer (§4.4), the generation-10 bundle is frozen and consumed zero-shot by a recipient model via a task-conditioned memo adapter.",
-    "evaluation": "Table 1a (Haiku 4.5, 10 generations, 3 seeds for KSI vs single runs for baselines) reports higher solve rates and lower dollar cost than HyperAgents and DGM across ARC-AGI-1 (86.7%±4.2, $76 vs 70%, $234), ARC-AGI-2 (82.7%±6.1, $80 vs 60%, $188), Polyglot (68.0%±2.0, $126 vs 58%, $281 DGM), and SWE-bench Pro (64.0%±2.0, $208 vs 54%, $713 DGM). On Terminal-Bench 2 (Table 1b), KSI reaches 43.8%±3.4 vs 37.6% Meta-Harness. Table 2 beats budget-matched GEPA and OpenEvolve on ARC-AGI-1 and Polyglot. Table 4 shows frozen generation-10 bundles improve zero-shot solve rates on 20 held-out hard tasks across every donor–recipient pairing between Haiku 4.5 and GPT-5.4-mini.",
+    "evaluation": "Table 1a (Haiku 4.5, 10 generations, 3 seeds for KSI vs single runs for baselines) reports higher solve rates and lower dollar cost than HyperAgents and DGM across ARC-AGI-1 (86.7%±4.2, $76 vs 70%, $234), ARC-AGI-2 (82.7%±6.1, $80 vs 60%, $188), Polyglot (68.0%±2.0, $126 vs 58%, $281 DGM), and SWE-bench Pro (64.0%±2.0, $208 vs 54%, $713 DGM). On Terminal-Bench 2 (Table 1b), KSI reaches 43.8%±3.4 vs 37.6% Meta-Harness. Table 2 beats budget-matched GEPA and OpenEvolve on ARC-AGI-1 and Polyglot. Table 4 shows frozen generation-10 bundles improve zero-shot solve rates on 20 held-out hard tasks each for Polyglot and ARC-AGI-1 only across every donor–recipient pairing between Haiku 4.5 and GPT-5.4-mini (note that 7/20 held-out Polyglot tasks reuse a donor exercise in another programming language per Appendix J, p. 27, whereas ARC-AGI-1 does not have this overlap).",
     "reproducibility": "not-run",
     "safety": "Evaluated in containerized coding/terminal benchmarks and ARC grids; forum-mediated poisoning, misinformation persistence, or privilege-escalation threats are not evaluated.",
     "conflictOfInterest": "None disclosed; independent full-text extraction with no author or maintainer affiliation.",
     "limitations": [
-      "Table 1a reports cumulative solved rate over 10 repeated generations on a fixed 50-task pool (removing solved tasks), which conflates repeated retry search on the same task with cross-task generalization; held-out generalization is isolated only in the smaller 20-task Table 4 transfer split.",
+      "Table 1a reports cumulative solved rate over 10 repeated generations on a fixed 50-task pool (removing solved tasks), which conflates repeated retry search on the same task with cross-task generalization; held-out generalization is isolated only in Table 4's 20-task splits for Polyglot and ARC-AGI-1.",
+      "Disjoint task IDs do not imply disjoint exercises on Polyglot: Appendix J (p. 27) reports that 7/20 held-out Polyglot tasks reuse a donor exercise in another language, partially confounding cross-task transfer interpretation on Polyglot (ARC-AGI-1 does not have this particular overlap).",
       "Agent-centric baselines (HyperAgents, DGM) and prompt optimizers (GEPA, OpenEvolve) are single-seed runs, and Terminal-Bench 2 baseline scores in Table 1b are compiled from Meta-Harness Table 7 rather than rerun identically.",
       "Cross-family transfer on ARC-AGI-1 has high seed variance in the Haiku-donor-to-GPT cell (38.3%±12.6 vs 23.3%±2.9 N/A), and the 20 held-out tasks are pre-filtered to cases both recipients failed on seed 0."
     ],
     "comparison": {
       "backbone": "Claude Haiku 4.5 (Anthropic Claude Agent SDK) and GPT-5.4-mini medium reasoning (OpenAI Agents SDK), with direct API calls for forum and distillation stages.",
-      "tasksAndSplits": "50-task pools for ARC-AGI-1, ARC-AGI-2, Polyglot, and SWE-bench Pro (10 generations), 89 tasks for Terminal-Bench 2, plus 20 held-out initially-failed tasks per benchmark for frozen transfer (Table 4).",
+      "tasksAndSplits": "50-task pools for ARC-AGI-1, ARC-AGI-2, Polyglot, and SWE-bench Pro (10 generations), 89 tasks for Terminal-Bench 2, plus held-out frozen-transfer splits of 20 initially-failed tasks each for Polyglot and ARC-AGI-1 only (Table 4; Appendix J, p. 27, notes 7/20 Polyglot task IDs reuse a donor exercise in another language, whereas ARC-AGI-1 has no such overlap).",
       "baseline": "HyperAgents and DGM (rerun on Haiku 4.5), budget-matched GEPA and OpenEvolve (Table 2), six compiled Terminal-Bench 2 systems (Table 1b), and zero-knowledge recipient baselines (Table 4).",
       "updateBudget": "10 generations per benchmark; dollar cost tracked directly ($16–$208 for KSI vs $188–$713 for HyperAgents/DGM); GEPA/OpenEvolve matched to KSI's realized dollar cost.",
       "metrics": "Cumulative benchmark solve rate (%) and API dollar cost in Tables 1–3; zero-shot solve rate (%) in Table 4.",
       "uncertainty": "Mean ± standard deviation over 3 seeds for KSI in Tables 1–4; single runs for baselines in Tables 1–2.",
-      "transferAndForgetting": "Demonstrates positive cross-task and bidirectional cross-LLM-family transfer of frozen generation-10 bundles on Polyglot and ARC-AGI-1 (Table 4); no backward forgetting test after further curation."
+      "transferAndForgetting": "Evaluates frozen generation-10 bundle transfer on Polyglot and ARC-AGI-1 only (20 tasks each, Table 4) across Haiku 4.5 and GPT-5.4-mini; Polyglot transfer must distinguish disjoint task IDs from disjoint exercises because 7/20 tasks reuse a donor exercise in another language (Appendix J, p. 27), whereas ARC-AGI-1 does not share this overlap; no backward forgetting test after further curation."
     }
   },
   "https://arxiv.org/abs/2608.26334": {

@@ -9,6 +9,8 @@ card. Claim a task in a focused PR and link the resulting evidence card/review.
 | Resource or group | Question to resolve | Completion evidence |
 | --- | --- | --- |
 | [GATE](https://aclanthology.org/2026.acl-long.87/) | Are tool creation and evaluation examples disjoint? | Reconcile Section 4 and Appendix A.2 split counts and check the MATH overlap before quantitative synthesis |
+| [MemSkill](https://github.com/ViktorAxelsen/MemSkill) | Does the trained MLP selector checkpoint transfer unchanged across each `§§4.2–4.3` setting, or only the evolved skill bank? | Source locator or code check establishing selector-checkpoint provenance per transfer setting (LoCoMo→LongMemEval-S, HotpotQA, LLaMA→Qwen) |
+| [SciToolAgent-Evo](https://arxiv.org/abs/2607.28692) | Does the `§4.3` LinUCB bandit state `(A_a, b_a)` carry over across evaluation sessions/benchmarks (qualifying as `Parameters` trainable policy state) or reset per run? | Primary-source or released-code evidence of the LinUCB reset boundary before adding or excluding `Parameters` |
 | [MCE](https://arxiv.org/abs/2601.21557) | Are context artifacts factual knowledge, procedural skills, or harness functions? | Separate bi-level operators and offline versus online evaluation |
 | [COBRA-Skills](https://github.com/Jerry-LuP/COBRA-Skills), [skill-up](https://github.com/alibaba/skill-up) | Does the retained process establish coupled adaptation, rather than skill search or an editable test suite alone? | Identify both changing parties and their coupling; keep or remove Co-evolution accordingly |
 | [CORAL](https://arxiv.org/abs/2604.01658), [HELIX](https://arxiv.org/abs/2608.13951), [SafeEvolve](https://arxiv.org/abs/2609.02786) | Which feedback paths are reciprocal? CORAL's stored artifacts are now classified separately from the coupling claim. | Source-located coupling diagram and frozen controls |
@@ -38,10 +40,10 @@ card. Claim a task in a focused PR and link the resulting evidence card/review.
   [AgentSquare and APEx](../TAXONOMY.md#decisions-recorded-on-2026-12-26) and
   the [2026-12-27 Tools/Knowledge/Memory–Skills resolutions](../TAXONOMY.md#decisions-recorded-on-2026-12-27)
   have source-based editorial decisions, not human sign-off.
-- Tools (9/9, with GATE still `needs-review`) and Knowledge (12/12) now have
-  source-checked cards; prioritize sparse Parameters, Co-evolution, and
-  longitudinal evaluation coverage using the [inventory](catalog.md), without
-  expanding tags merely to balance category counts.
+- 9/9 Tools extracted: 8 source-checked, 1 needs-review (GATE); 12/12 Knowledge
+  source-checked. Prioritize sparse Parameters, Co-evolution, and longitudinal
+  evaluation coverage using the [inventory](catalog.md), without expanding tags
+  merely to balance category counts.
 - Separate research evidence from repository-only demos; inspect whether
   released code, data, and logs actually implement the claimed loop.
 - Recheck numeric gains, held-out claims, and “reproducible” wording before
