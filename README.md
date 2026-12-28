@@ -443,11 +443,12 @@ unless an evidence record explicitly documents independent reproduction.
   entries, improving LoCoMo, LongMemEval, HotpotQA, and ALFWorld while
   exposing isolation-evaluation failures.
   **Targets:** Skills.
-- [COBRA-Skills](https://github.com/Jerry-LuP/COBRA-Skills) — Allocates skill
-  evaluations with a learned reward predictor and replaces low-scoring skills
-  through mutation and crossover, with separate optimization and held-out test
-  stages.
-  **Targets:** Skills, Co-evolution.
+- [COBRA-Skills](https://github.com/Jerry-LuP/COBRA-Skills) —
+  [Paper](https://arxiv.org/abs/2609.11682). Allocates skill evaluations with
+  an NN and LinearUCB bandit and evolves a 10-skill population via
+  regeneration, mutation, and crossover across 50-item optimization and 100-item
+  held-out test splits.
+  **Targets:** Skills.
 - [CoEvoSkills](https://github.com/Zhang-Henry/CoEvoSkills) —
   [COLM 2026](https://proceedings.colm.cc/paper_files/paper/2026/hash/68bad5506f0f9eea7ae75f01ae00d5e2-Abstract-Conference.html) · [Preprint](https://arxiv.org/abs/2604.01687). Builds multi-file Skills through
   a generate–verify–refine loop, co-evolving a skill generator and surrogate
@@ -483,9 +484,9 @@ unless an evidence record explicitly documents independent reproduction.
   cross-task and regression-aware gains on coding-agent tasks.
   **Targets:** Skills, Topology.
 - [Meta Context Engineering (MCE)](https://github.com/metaevo-ai/meta-context-engineering) —
-  [ICML 2026](https://proceedings.mlr.press/v306/ye26g.html) · [Preprint](https://arxiv.org/abs/2601.21557). Optimizes context-engineering skills and context artifacts offline;
+  [ICML 2026](https://proceedings.mlr.press/v306/ye26g.html) · [Preprint](https://arxiv.org/abs/2601.21557). Optimizes context-engineering skills and file/code context artifacts (static rules plus callable routing logic) offline;
   the online comparison uses fixed skills or no skills.
-  **Targets:** Skills, Knowledge.
+  **Targets:** Skills, Knowledge, Topology.
 - [MUSE-Autoskill](https://arxiv.org/abs/2605.27366) — Treats skills as
   testable, reusable assets that are refined across tasks.
   **Targets:** Skills.
@@ -546,10 +547,11 @@ unless an evidence record explicitly documents independent reproduction.
   failures into bounded skill memory that reshapes the solver and challenger
   frontier across held-out QA benchmarks.
   **Targets:** Skills, Memory, Parameters, Co-evolution.
-- [skill-up](https://github.com/alibaba/skill-up) — Turns structured
-  evaluation failures into persistent skill and regression-suite repairs
-  through repeated skill-upper iterations with rule, script, or agent judges.
-  **Targets:** Skills, Co-evolution.
+- [skill-up](https://github.com/alibaba/skill-up) — Declarative Go CLI and
+  conversational skill-upper workflow that turn evaluation failures and
+  approved observations into manual or agent-assisted skill and
+  regression-suite edits with rule, script, or agent judges.
+  **Targets:** Skills.
 - [SkillAdam](https://github.com/ruc-datalab/SkillAdam) —
   [Paper](https://arxiv.org/abs/2609.08944). Refines reusable skill documents using
   persistent issue histories and volatility-controlled edits, retains accepted
@@ -579,14 +581,17 @@ unless an evidence record explicitly documents independent reproduction.
   regressions, and utility audits gate consolidation or removal before
   held-out evaluation; official code is forthcoming.
   **Targets:** Skills.
-- [SkillZip](https://arxiv.org/abs/2608.11079) — Compresses evolving skills
-  with typed structural sharing and coverage constraints; its Zip-on-Write
-  mode incorporates each patch without replaying tasks or reparsing history.
+- [SkillZip](https://arxiv.org/abs/2608.11079) —
+  [Code](https://github.com/yutou520131/SkillZip). Supporting compression
+  infrastructure that consolidates evolved single-file skills via
+  evaluation-free typed MDL contracts in one-shot or continual Zip-on-Write
+  modes without task rollouts.
   **Targets:** Skills.
-- [SkillZip Pro](https://arxiv.org/abs/2608.30785) — Continually compresses
-  progressively loaded skill bundles after each evolution patch, preserving
-  routes and reporting 38% bundle-token reduction without quality loss in a
-  production moderation harness.
+- [SkillZip Pro](https://arxiv.org/abs/2608.30785) —
+  [Code](https://github.com/yutou520131/SkillZip-Pro). Supporting compression
+  infrastructure for progressively loaded multi-file skill bundles across
+  persistent or transient lifecycles, preserving routing contracts and public
+  entries without task rollouts.
   **Targets:** Skills.
 - [TRACE](https://github.com/Darwin-Agent/Car-bench-TRACE) —
   [Paper](https://arxiv.org/abs/2608.22793). Refines a persistent Skill Bank
@@ -728,6 +733,12 @@ unless an evidence record explicitly documents independent reproduction.
   with blind-test entrypoints, pinned reproducibility, and four-benchmark
   evaluation. Run only in an isolated sandbox.
   **Targets:** Topology.
+- [HELIX](https://github.com/HKUDS/HELIX) —
+  [Paper](https://arxiv.org/abs/2608.13951). Composes source-traceable harness
+  variants across typed runtime ports, evaluates fixed-model sibling rollouts
+  on LiveCodeBench and SWE-bench Verified, and exports verified training
+  records without executing model updates. Run in isolation.
+  **Targets:** Topology.
 - [JIT-Agent](https://bingreeky.github.io/JIT-site) —
   [Paper](https://arxiv.org/abs/2608.25593). Distills performance signals from
   an archive of prior harness configurations to synthesize, repair, and
@@ -793,11 +804,11 @@ unless an evidence record explicitly documents independent reproduction.
   recipes. Run only in an isolated sandbox.
   **Targets:** Topology, Skills.
 - [RubSE](https://tyxiong23.github.io/rubse) —
-  [Paper](https://arxiv.org/abs/2608.24138). Generates UI code with typed
-  rubrics as visual feedback, retains selected repair history across rounds,
-  and evaluates six VLMs on three UI-to-code benchmarks for stable iterative
-  improvement.
-  **Targets:** Topology, Memory.
+  [Paper](https://arxiv.org/abs/2608.24138) · [Code](https://github.com/tyxiong23/RubSE). Within-instance
+  UI-to-code repair loop that selects typed visual rubrics and keeps a
+  per-screenshot avoid-list across refinement rounds; does not persist updates
+  across tasks (scope under review).
+  **Targets:** Topology.
 - [Self-Improving Agent Ecosystem](https://github.com/Git-on-my-level/self-improving-agent-ecosystem)
   — Provides contracts, schemas, deterministic fixtures, and validation for
   evaluator-driven loops with isolated candidates, evidence lineage, promotion
@@ -840,12 +851,6 @@ unless an evidence record explicitly documents independent reproduction.
   viable descendants after staged coding evaluations. Run only in an
   isolated sandbox.
   **Targets:** Co-evolution, Topology, Tools.
-- [HELIX](https://github.com/HKUDS/HELIX) —
-  [Paper](https://arxiv.org/abs/2608.13951). Composes source-traceable harness
-  variants, evaluates sibling rollouts, and turns verified successes,
-  regressions, and preferences into data for later model updates; reports
-  LiveCodeBench and SWE-Bench results.
-  **Targets:** Co-evolution, Topology.
 - [J-Zero](https://arxiv.org/abs/2608.26582) — Co-evolves challenger, solver,
   and judge from zero data, using known-order preference pairs and adversarial
   tasks to improve through ten iterations.
@@ -855,11 +860,11 @@ unless an evidence record explicitly documents independent reproduction.
   back into workflow optimization and the evolving curation strategy.
   **Targets:** Co-evolution, Knowledge, Topology.
 - [SafeEvolve](https://github.com/MaoPopovich/SafeEvolve) —
-  [Paper](https://arxiv.org/abs/2609.02786). Turns on-policy safety
-  trajectories into bounded safety-prompt and SkillBank revisions, then trains
-  policy use with SFT and GRPO under safety and utility gates. Run only in an
-  isolated sandbox.
-  **Targets:** Co-evolution, Parameters, Skills.
+  [Paper](https://arxiv.org/abs/2609.02786). Evolves bounded safety prompts
+  and hierarchical SkillBanks from on-policy rollouts, then trains policies
+  with SFT and GRPO under verifier gates; online coupled updates show safety
+  regressions. Run in isolation.
+  **Targets:** Co-evolution, Parameters, Skills, Topology.
 - [SBCO: Self-Supervised, Verifier-Grounded Harness Optimization](https://arxiv.org/abs/2608.10157) — Jointly updates a
   decomposed verifier bank and planning-agent harness from self-graded
   feedback via block-coordinate ascent, without human labels.

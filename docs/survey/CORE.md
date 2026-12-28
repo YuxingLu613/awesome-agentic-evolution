@@ -11,8 +11,8 @@ Results are author-reported. The unit of review here is a specific contrast, che
 - [Knowledge](#knowledge) (10)
 - [Skills](#skills) (23)
 - [Tools](#tools) (9)
-- [Topology](#topology) (18)
-- [Co-evolution](#co-evolution) (14)
+- [Topology](#topology) (19)
+- [Co-evolution](#co-evolution) (13)
 - [Longitudinal and adaptation evaluation](#longitudinal-and-adaptation-evaluation) (14)
 - [Reliability and evaluation controls](#reliability-and-evaluation-controls) (8)
 
@@ -928,6 +928,16 @@ A verification set can test the intended behavior directly. That makes aggregate
 
 *PDF: Evolution and models pp. 5–6; Tables 1–2 pp. 7–8; blind testing p. 14 · arXiv:2608.27311v1*
 
+### [HELIX](https://arxiv.org/abs/2608.13951)
+
+HELIX recombines named runtime components, evaluates sibling harnesses on matched tasks and retains trace-linked outcomes as preference and training examples for a proposed model update.
+
+**Comparison.** On 55 SWE-bench Verified instances with MiniMax-M2.7-highspeed, the OpenCode session/hooks/config/tools and Pi core hybrid resolved 86 of 110 attempt slots versus 81 for Pi Mono.
+
+Sibling runs yield training pairs as well as solutions. The experiments measure the fixed-model stage; retraining and rebuilding remain the next test.
+
+*PDF: Harness construction pp. 9–11; §5.4 p. 13; Table 3 p. 17; Table 5 p. 23 · arXiv:2608.13951v1*
+
 ### [JIT-Agent](https://arxiv.org/abs/2608.25593)
 
 JIT-Agent learns to generate task-specific harnesses from preference pairs and successful repairs. Reward, latency and cost guide improvements to the generator and its harness bank during training.
@@ -1039,16 +1049,6 @@ Group-Evolving Agents selects parent teams by performance and behavioral novelty
 A shared ancestry can raise the quality of several descendants at once. The fifth-ranked GEA agent also surpassed the strongest DGM agent in this comparison.
 
 *PDF: Algorithm 1 p. 4; §3.2 p. 5; settings and results pp. 6–7; Table 1 p. 9*
-
-### [HELIX](https://arxiv.org/abs/2608.13951)
-
-HELIX recombines named runtime components, evaluates sibling harnesses on matched tasks and retains trace-linked outcomes as preference and training examples for a proposed model update.
-
-**Comparison.** On 55 SWE-bench Verified instances with MiniMax-M2.7-highspeed, the OpenCode session/hooks/config/tools and Pi core hybrid resolved 86 of 110 attempt slots versus 81 for Pi Mono.
-
-Sibling runs yield training pairs as well as solutions. The experiments measure the fixed-model stage; retraining and rebuilding remain the next test.
-
-*PDF: Harness construction pp. 9–11; §5.4 p. 13; Table 3 p. 17; Table 5 p. 23 · arXiv:2608.13951v1*
 
 ### [J-Zero](https://arxiv.org/abs/2608.26582)
 

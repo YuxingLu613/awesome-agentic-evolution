@@ -12,11 +12,11 @@ The four status columns partition each row. Comparisons count cards with all sev
 | Section | Entries | Not extracted | Needs review | Source-checked | Evidence-reviewed | Comparisons |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Start Here | 10 | 10 | 0 | 0 | 0 | 0 |
-| Resource Map | 165 | 116 | 4 | 45 | 0 | 39 |
+| Resource Map | 165 | 109 | 5 | 51 | 0 | 46 |
 | Benchmarks and Evaluation | 50 | 32 | 0 | 18 | 0 | 13 |
 | Articles and Technical Posts | 3 | 3 | 0 | 0 | 0 | 0 |
 | Related Awesome Lists | 4 | 4 | 0 | 0 | 0 | 0 |
-| Total | 232 | 165 | 4 | 63 | 0 | 52 |
+| Total | 232 | 158 | 5 | 69 | 0 | 59 |
 
 ## Method coverage
 
@@ -27,10 +27,10 @@ By primary placement only, including background methods. Co-evolution is a relat
 | Parameters | 15 | 9 | 1 | 5 | 0 | 5 |
 | Memory | 35 | 26 | 0 | 9 | 0 | 6 |
 | Knowledge | 12 | 4 | 0 | 8 | 0 | 6 |
-| Skills | 44 | 35 | 1 | 8 | 0 | 7 |
+| Skills | 44 | 31 | 1 | 12 | 0 | 11 |
 | Tools | 9 | 2 | 1 | 6 | 0 | 7 |
-| Topology | 34 | 29 | 0 | 5 | 0 | 5 |
-| Co-evolution | 16 | 11 | 1 | 4 | 0 | 3 |
+| Topology | 35 | 28 | 1 | 6 | 0 | 7 |
+| Co-evolution | 15 | 9 | 1 | 5 | 0 | 4 |
 
 ## Start Here
 
@@ -118,7 +118,7 @@ By primary placement only, including background methods. Co-evolution is a relat
 | [cambium](https://github.com/debarshi29/cambium) | Skills | repository-only | not-extracted |
 | [CASCADE](https://arxiv.org/abs/2512.23880) | Skills | paper-linked | source-checked |
 | [Coalition-Aware Skill Reliability](https://arxiv.org/abs/2608.22610) | Skills | paper-linked | not-extracted |
-| [COBRA-Skills](https://github.com/Jerry-LuP/COBRA-Skills) | Skills | repository-only | not-extracted |
+| [COBRA-Skills](https://github.com/Jerry-LuP/COBRA-Skills) | Skills | paper-linked | source-checked |
 | [CoEvoSkills](https://github.com/Zhang-Henry/CoEvoSkills) | Skills | paper-linked | not-extracted |
 | [CoSkill](https://github.com/jinyuan-cookie/CoSkill) | Skills | paper-linked | not-extracted |
 | [ERSkill](https://arxiv.org/abs/2608.12720) | Skills | paper-linked | needs-review |
@@ -141,7 +141,7 @@ By primary placement only, including background methods. Co-evolution is a relat
 | [Search2Skill](https://arxiv.org/abs/2608.05245) | Skills | paper-linked | not-extracted |
 | [self-evolve](https://github.com/DaizeDong/self-evolve) | Skills | repository-only | not-extracted |
 | [SESA: Self-Evolving Search Agents](https://github.com/Zenghuang-Fu/SESA-Self-Evolving-Search-Agents) | Skills | paper-linked | not-extracted |
-| [skill-up](https://github.com/alibaba/skill-up) | Skills | repository-only | not-extracted |
+| [skill-up](https://github.com/alibaba/skill-up) | Skills | repository-only | source-checked |
 | [SkillAdam](https://github.com/ruc-datalab/SkillAdam) | Skills | paper-linked | source-checked |
 | [SkillGLoW: Procedural-Family Skill Consolidation](https://arxiv.org/abs/2609.02217) | Skills | paper-linked | not-extracted |
 | [SkillHEX](https://arxiv.org/abs/2608.05628) | Skills | paper-linked | not-extracted |
@@ -149,8 +149,8 @@ By primary placement only, including background methods. Co-evolution is a relat
 | [SkillOpt](https://github.com/microsoft/SkillOpt) | Skills | paper-linked | not-extracted |
 | [SkillOS](https://arxiv.org/abs/2605.06614) | Skills | paper-linked | source-checked |
 | [SkillProx](https://github.com/Steven011018/SkillProx) | Skills | paper-linked | not-extracted |
-| [SkillZip](https://arxiv.org/abs/2608.11079) | Skills | paper-linked | not-extracted |
-| [SkillZip Pro](https://arxiv.org/abs/2608.30785) | Skills | paper-linked | not-extracted |
+| [SkillZip](https://arxiv.org/abs/2608.11079) | Skills | paper-linked | source-checked |
+| [SkillZip Pro](https://arxiv.org/abs/2608.30785) | Skills | paper-linked | source-checked |
 | [TRACE](https://github.com/Darwin-Agent/Car-bench-TRACE) | Skills | paper-linked | not-extracted |
 | [Voyager](https://github.com/MineDojo/Voyager) | Skills | paper-linked | source-checked |
 | [When Self-Evolution Backfires](https://arxiv.org/abs/2608.05810) | Skills | paper-linked | not-extracted |
@@ -183,6 +183,7 @@ By primary placement only, including background methods. Co-evolution is a relat
 | [GPTSwarm](https://github.com/metauto-ai/GPTSwarm) | Topology | paper-linked | source-checked |
 | [HarnessEvolve](https://arxiv.org/abs/2609.00829) | Topology | paper-linked | not-extracted |
 | [HarnessLens](https://github.com/jhxu5214/HarnessLens) | Topology | paper-linked | not-extracted |
+| [HELIX](https://github.com/HKUDS/HELIX) | Topology | paper-linked | source-checked |
 | [JIT-Agent](https://bingreeky.github.io/JIT-site) | Topology | paper-linked | not-extracted |
 | [MANTA: Multi-Agent Network Topology Adaptation](https://arxiv.org/abs/2607.28527) | Topology | paper-linked | not-extracted |
 | [Meta-Harness](https://github.com/davidyang07/Meta-Harness) | Topology | repository-only | not-extracted |
@@ -196,7 +197,7 @@ By primary placement only, including background methods. Co-evolution is a relat
 | [Reef](https://github.com/Human-Agent-Society/reef) | Topology | repository-only | not-extracted |
 | [ROSClaw](https://github.com/ros-claw/rosclaw) | Topology | repository-only | not-extracted |
 | [RSIHub](https://github.com/simple-agent-lab/RSIHub) | Topology | repository-only | not-extracted |
-| [RubSE](https://tyxiong23.github.io/rubse) | Topology | paper-linked | not-extracted |
+| [RubSE](https://tyxiong23.github.io/rubse) | Topology | paper-linked | needs-review |
 | [Self-Improving Agent Ecosystem](https://github.com/Git-on-my-level/self-improving-agent-ecosystem) | Topology | repository-only | not-extracted |
 | [VideoHarness-RSI: Recursive Harness Self-Improvement for Long-Video Understanding](https://arxiv.org/abs/2608.24302) | Topology | paper-linked | not-extracted |
 | [yoyo](https://github.com/yologdev/yoyo-evolve) | Topology | repository-only | not-extracted |
@@ -205,10 +206,9 @@ By primary placement only, including background methods. Co-evolution is a relat
 | [Double Ratchet](https://github.com/amazon-science/Self-Evolving-Agents-Double-Ratchet) | Co-evolution | paper-linked | not-extracted |
 | [Environment Evolution for Terminal Agents](https://arxiv.org/abs/2609.04128) | Co-evolution | paper-linked | not-extracted |
 | [Group-Evolving Agents (GEA)](https://github.com/UCSB-AI/GEA) | Co-evolution | paper-linked | source-checked |
-| [HELIX](https://github.com/HKUDS/HELIX) | Co-evolution | paper-linked | not-extracted |
 | [J-Zero](https://arxiv.org/abs/2608.26582) | Co-evolution | paper-linked | not-extracted |
 | [MEGA: Self-Evolving Agent Optimization Infrastructure via Wisdom Graph](https://arxiv.org/abs/2608.10504) | Co-evolution | paper-linked | not-extracted |
-| [SafeEvolve](https://github.com/MaoPopovich/SafeEvolve) | Co-evolution | paper-linked | not-extracted |
+| [SafeEvolve](https://github.com/MaoPopovich/SafeEvolve) | Co-evolution | paper-linked | source-checked |
 | [SBCO: Self-Supervised, Verifier-Grounded Harness Optimization](https://arxiv.org/abs/2608.10157) | Co-evolution | paper-linked | not-extracted |
 | [Self-Modifying Lean Proof Agents](https://arxiv.org/abs/2607.17352) | Co-evolution | paper-linked | not-extracted |
 | [SPLICE](https://arxiv.org/abs/2610.30790) | Co-evolution | paper-linked | source-checked |

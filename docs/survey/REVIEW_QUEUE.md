@@ -10,12 +10,9 @@ card. Claim a task in a focused PR and link the resulting evidence card/review.
 | --- | --- | --- |
 | [GATE](https://aclanthology.org/2026.acl-long.87/) | Are tool creation and evaluation examples disjoint? | Reconcile Section 4 and Appendix A.2 split counts and check the MATH overlap before quantitative synthesis |
 | [MemSkill](https://arxiv.org/abs/2602.02474), [From Memory to Skills](https://arxiv.org/abs/2607.16621) | Where does episodic memory end and a learned procedure begin? Which trainable components also update? | Method-section and artifact-level classification |
-| [MCE](https://arxiv.org/abs/2601.21557) | Are context artifacts factual knowledge, procedural skills, or harness functions? | Separate bi-level operators and offline versus online evaluation |
 | [Mem²Evolve](https://arxiv.org/abs/2604.10923), [SciToolAgent-Evo](https://arxiv.org/abs/2607.28692) | Are skill, memory, graph, and tool updates distinct artifacts? | Per-artifact update/retention evidence |
-| [COBRA-Skills](https://github.com/Jerry-LuP/COBRA-Skills), [skill-up](https://github.com/alibaba/skill-up) | Does the retained process establish coupled adaptation, rather than skill search or an editable test suite alone? | Identify both changing parties and their coupling; keep or remove Co-evolution accordingly |
-| [CORAL](https://arxiv.org/abs/2604.01658), [HELIX](https://arxiv.org/abs/2608.13951), [SafeEvolve](https://arxiv.org/abs/2609.02786) | Which feedback paths are reciprocal? CORAL's stored artifacts are now classified separately from the coupling claim. | Source-located coupling diagram and frozen controls |
 | [Meta-Harness](https://github.com/davidyang07/Meta-Harness) | Distinguish this implementation from the research it builds upon; bound replay, isolation, and effectiveness claims | Upstream citation, exact revision, and inspected evaluation/limitations |
-| [RubSE](https://arxiv.org/abs/2608.24138), [SkillZip](https://arxiv.org/abs/2608.11079), [SkillZip Pro](https://arxiv.org/abs/2608.30785) | Is the contribution cross-cycle agent improvement, within-output repair, or supporting compression infrastructure? | Persistence horizon and role decision; relocate if needed |
+| [RubSE](https://arxiv.org/abs/2608.24138) | Primary-source check confirms strictly within-instance UI-code repair (`H_t` resets per screenshot; Boundary Test 4). Should RubSE be archived/excluded from cross-cycle method counts? (SkillZip and SkillZip Pro are resolved as supporting cross-cycle skill-compression infrastructure.) | Maintainer sign-off on archive vs. background-entry retention; card currently `needs-review` |
 | [OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve), [Astar](https://arxiv.org/abs/2608.27287) | Does the evolved program/model constitute an agent update or broader optimization background? | Explicit scope decision and downstream agent relevance |
 
 ## Priority 2 — Comparable evidence, not more links
@@ -37,7 +34,8 @@ card. Claim a task in a focused PR and link the resulting evidence card/review.
   checkpoints; neither discrepancy is resolved by averaging.
 
 - Audit the seven expanded [seed cards](EVIDENCE.md) against the full papers.
-  [AgentSquare and APEx](../TAXONOMY.md#decisions-recorded-on-2026-12-26)
+  [AgentSquare and APEx](../TAXONOMY.md#decisions-recorded-on-2026-12-26) and
+  the [2026-12-28 Co-evolution/Scope/Infrastructure decisions](../TAXONOMY.md#decisions-recorded-on-2026-12-28)
   have source-based editorial decisions, not human sign-off.
 - Prioritize Knowledge and Tools coverage using the [inventory](catalog.md),
   without expanding tags merely to balance category counts.
