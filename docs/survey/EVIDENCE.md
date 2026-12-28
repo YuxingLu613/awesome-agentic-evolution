@@ -32,11 +32,15 @@ All unextracted entries remain in the [complete inventory](catalog.md).
 | [RA-CRF](https://aclanthology.org/2026.findings-emnlp.1819/) | Knowledge | An error taxonomy and its linked repair strategies and templates. The tested language models remain frozen. | Failures supply execution reports. Passing regression tests gates the admission of new knowledge graph nodes. | The authors report DeepSeek-V3 BigCodeBench Pass@1 of 50.17% initially, 59.91% after one round and 65.52% after up to three (Table 1). The no-update condition also scores 59.91% at round one, before graph writes take effect (Table 3). |
 | [Agent Workflow Memory (AWM)](https://proceedings.mlr.press/v267/wang25bx.html) | Skills | Parameterized action routines. The retained object is a procedure rather than a raw episode; its storage in memory does not count as a second target. | An LM judges the success of each online trajectory. This admission signal differs from the functional WebArena evaluation. Offline induction uses training examples. | On WebArena, the authors report 35.5% task success for online AWM versus 15.0% for the accessibility-tree BrowserGym baseline and 23.5% for standard BrowserGym (Table 1). |
 | [CASCADE](https://arxiv.org/abs/2512.23880) | Skills | Reusable executable procedures stored in a shared memory. The store is not counted as a second evolving capability. | An evaluator confirms solutions before they enter the skill store. | Authors report GPT-4.1-mini overall success of 72.8% without memory and 96.6% with read-only access to skills built by GPT-5. The self-memory trajectory is a separate comparison. |
+| [COBRA-Skills](https://github.com/Jerry-LuP/COBRA-Skills) | Skills | A single retained task skill (`SKILL.md`) selected at the end of offline optimization (`outputs/.../optimized_skill/skill.md`). The `2560→64→1` ReLU MLP and LinearUCB covariance matrix `A_t` are transient search-time scorers reinitialized and refitted from scratch each round and discarded before deployment (Alg. 1 p. 4, App. A.1 p. 16). | Aggregate target-agent execution reward `r_t` and rollout trajectories `T_t` evaluated on a fixed 50-example optimization set `D_opt` under fixed benchmark evaluators (hard binary accuracy on five tasks, official 0/0.5/1 soft score on SocialMaze-Hard). | Across 6 benchmarks and 3 independent runs under the native harness (Table 1 p. 6), COBRA-Skills averages 73.5±1.0% on Qwen3.6-35B-A3B (No-Skill 60.4±0.8%, SkillOpt 69.6±0.6%), 56.9±0.9% on GPT-5.4-Nano (30.0±0.7%, SkillOpt 53.7±1.1%), and 68.9±0.5% on Gemma-4-26B-A4B-it (46.4±0.3%, SkillOpt 67.6±0.6%). Total USD optimization cost drops 55–58% vs. SkillOpt ($54.10/$58.46/$38.98 vs. $121.02/$133.59/$92.14, Table 2 p. 6), driven by 67–80% fewer GPT-5.5 teacher tokens, though target-model tokens exceed SkillOpt on Qwen (115.92M vs. 93.77M) and Gemma (125.16M vs. 89.38M). Removing bandit selection (`w/o Bandit`) or population evolution (`w/o Evolution`, 30-arm fixed pool) lowers Qwen3.6-35B-A3B average by 2.2 and 2.4 pp (Table 4 p. 10). |
 | [ERSkill](https://arxiv.org/abs/2608.12720) | Skills | Retrieval programs (Skills), router weights (Parameters), and a retained search-experience trie (Memory); fixed primitives and compiled memory are not separately evolving tools or knowledge. | GPT-4o-mini answer judgments guide candidate filtering, router learning, and validation-based selection. | LoCoMo and PerLTQA use train/validation/test partitions; LongMemEval is described as transfer. Table 1 compares memory/optimization baselines using F1, BLEU-1, and judge scores with two backbones. |
 | [GRASP](https://aclanthology.org/2026.emnlp-main.452/) | Skills | A bounded set of versioned instructions, each specifying when to apply a behavioral rule. The agent injects the selected library into its prompt. | A classifier groups failed trajectories by error mechanism. The current and proposed libraries are rerun on earlier passing and failing development examples to measure fixes and regressions. | On MedAgentBench with gpt-oss-120b, the authors report 88.8 ± 5.8% test accuracy versus 67.8 ± 14.1% for Evo-MedAgent. On MedAgentBench-v2 held-out task types, GRASP did not lead: 86.0% versus 87.1% for SkillX (Table 1). |
-| [Meta Context Engineering (MCE)](https://github.com/metaevo-ai/meta-context-engineering) | Skills | A reusable context-engineering skill and the context it produces, including task-specific files and retrieval code. | Training rollouts inform context construction. Validation performance selects the retained context and guides the next skill proposal. | On the FiNER test subset, the authors report 75% accuracy for offline evolving skills, 73% without skills and 71% with a fixed skill (Table 3). Online results compare fixed versus absent skills, not skill evolution. |
+| [Meta Context Engineering (MCE)](https://github.com/metaevo-ai/meta-context-engineering) | Skills | Bi-level retained artifacts: (1) meta-level context-engineering skills in `.claude/skills/learning-context/SKILL.md` (Skills, evolved offline only); (2) base-level static domain rule/schema guides in `context/*.md` (Knowledge, distilled from labeled training rollouts rather than an external provenance corpus); and (3) callable Python routing code `retrieve_context.py` (Topology, e.g., a 1,440-line prioritized rule router on Symptom2Disease, App. E.3 pp. 35–36, while staying full-concatenation on FiNER and USPTO-50k, pp. 32–33). | Training rollouts and ground-truth labels drive base-level context updates; validation accuracy on `D_val` governs offline `(1+1)-ES` selection and meta-agent skill crossover under a fixed generator and evaluator. | Offline across five domain subsets (Table 1 p. 7), MCE achieves 89.1% mean relative gain over base DeepSeek-V3.1 (Qwen3-8B on AEGIS2) vs. 70.7% for ACE. Online, MCE attains 74.1% (fixed skill) and 71.3% (no skills) vs. 41.1% for ACE. On FiNER (Table 3 p. 8), offline evolving skills reach 75.0% vs. 73.0% without skills and 71.0% with a fixed skill; online scores 68.0% (fixed skill) vs. 67.0% (no skills). Replacing ACE's reflector with MiniMax M2.1 degrades ACE from 70% to 67% (App. B Table 4 p. 19). |
+| [skill-up](https://github.com/alibaba/skill-up) | Skills | User-edited or host-agent-edited `SKILL.md` files alongside declarative YAML evaluation suites (`eval.yaml` and `cases/*.yaml`). `skill-up` itself is a Go evaluation CLI plus the distributable `skill-upper` workflow Skill and optional Codex/DSH observation plugins. | Structured evaluation reports (`result.json`, `grading.json`, `benchmark.json`, `stability.json`) produced by `rule_based`, `script`, or `agent_judge` graders, plus optional opt-in session observations and unclassified next-turn user follow-ups. | No benchmark paper or multi-task quantitative evaluation is provided. The repository documents a single worked walkthrough (`plugins/dsh-skill-up/DEMO.md`) where updating `code-stats/SKILL.md` to ignore `node_modules/` turns 1 hand-authored regression case (`exclude-dependencies.yaml`) from FAIL (4 files) to PASS (3 files), run once per phase. |
 | [SkillAdam](https://github.com/ruc-datalab/SkillAdam) | Skills | Skill documents plus a separately updated issue/outcome tracker; editorial targets Skills and Memory. Adam is an analogy, not model-weight training. | Paired case scores and diagnostics control acceptance and subsequent edit magnitude. | Seven benchmarks with frozen GPT-5.5 or Claude Sonnet 4.5, separate final test partitions, and skill-optimization baselines; results are author-reported. |
 | [SkillOS](https://arxiv.org/abs/2605.06614) | Skills | A mutable repository of procedural skills and a separately trained curator policy. The executor's weights are frozen. | Later tasks in each group provide the outcome reward. The curator also receives content and compression signals and learns through GRPO. A frozen executor judges outcomes for curation. | Table 1 reports 61.2% ALFWorld success with SkillOS versus 53.1% with the base curator and 47.9% without memory for a frozen Qwen3-8B executor. Table 3 reports 57.3% after replacing related-task grouping with random sequences. |
+| [SkillZip](https://arxiv.org/abs/2608.11079) | Skills | Supporting skill-compression infrastructure rewriting a single persistent `SKILL.md` document plus a maintenance sidecar (`skillzip.json`) encoding a typed skill contract `C(S) = ⟨I, G, T, C, O, E⟩` and locked residuals. Does not acquire new task procedures itself; upstream evolvers (e.g., SkillOpt) supply patches `Δ_t` (§V.B p. 6). | Evaluation-free: compression observes zero benchmark tasks, rollouts, rewards, or behavioral verifiers (§III.A p. 3, §V.B p. 6). Uses deterministic Markdown scanning, schema-constrained LLM contract extraction (`temperature=0`), relation/NLI checking, and an optional independent structural re-parse audit. | On SkillOpt-evolved skills across 3 backbones × 3 benchmarks (Table I p. 7), one-shot SkillZip (using fixed Qwen3.7-Max compressor) compresses length by 27.1%–36.9% (mean 31.2% vs. SkillReducer 9.2%) with 0.577 macro-average accuracy vs. 0.570 uncompressed Evolved Skill and 0.544 SkillReducer (matching/exceeding Evolved Skill in 5/9 cells, slightly trailing on all 3 Qwen-3.7-Max cells and Kimi-K2.6 BFCL). Latency averages 286s with 4–8 compressor calls and 0 rollouts vs. SkillReducer's 587–1,331s and 40–80 validation rollouts (Table II p. 8; 3.5× speedup). In 16-round continual LiveMath evolution (Fig. 6 pp. 8–9), Zip-on-Write from round 1 bounds skill length to 1.6×–1.9× seed (vs. 2.5×–3.7× uncompressed, 38–50% smaller) with held-out accuracy 0.409 vs. 0.395 (Qwen3.6-Plus), 0.488 vs. 0.476 (Qwen3.7-Max), and 0.441 vs. 0.438 (Kimi-K2.6). |
+| [SkillZip Pro](https://arxiv.org/abs/2608.30785) | Skills | Supporting compression infrastructure over progressively loaded multi-file skill directory bundles `B = (V, E, r)` (root `SKILL.md`, references, nested subskills, `.skillzip_shared/`, on-demand `capsules/`, and byte-identical locked scripts/assets) plus external compiler state `M_t`. Separates cross-cycle Persistent canonical bundle rewrites from per-run cached Transient execution views (§V.C Table I pp. 6–7). | Evaluation-free with respect to task rollouts (0 rollouts, deterministic structural extraction/auditing in benchmark track, Table XII p. 15); uses optional digest-bound environment contracts `H`, offline path-weight ledgers, independent disk-level routing/coverage audits, and (in production v3) logged temperature-0 entailment checker witnesses `W_3` (§IV.D p. 5, §VI.V pp. 18–20). | On 102 pooled held-out tasks under Qwen3.6-Plus (21 BFCL-v4 with offline search tool, 33 LiveMath, 48 SpreadsheetBench; Tables II–VI pp. 10–11), One-Shot SkillZip Pro cuts shipped tokens by 19.7%, always-loaded root by 7.3%, mean per-run by 14.3%, and worst-run by 10.8% while keeping 1.000 routing fidelity (vs. 0.000 for Root-only/Flat-concat) and passing paired non-inferiority (+0.010 vs. Evolved Bundle, 95% bootstrap CI [-0.029, +0.059] above -0.05 margin). On 13-round real evolved libraries (Table X p. 15), Continual + repack removes 48.1% shipped / 28.2% per-run tokens at 3.31 vs. 10.00 calls/round (without repack: 2.7% / 0.8%). On a multi-entry math bundle (Tables XVII–XVIII pp. 17–18), audited Persistent cuts disk to 0.884 with 1.000 public independence (without audit drops to 0.500). In a 100-task Chinese production moderation harness (Table XXIII p. 20), witnessed v3 cuts 38.1% deployment tokens and 10.4% pooled paired runtime tokens (`n=200` over 2 sessions), scoring 89.00% in both runs vs. same-session uncompressed baselines of 92.00% and 91.00% (official standalone baseline 90.91%, earlier session 88.00%), while unprotected 71.4%–75.8% compression drops accuracy to 70.00%–62.00%. |
 | [Voyager](https://github.com/MineDojo/Voyager) | Skills | An expanding library of executable Minecraft skills and a curriculum that changes with exploration progress. | Execution errors, environment state and self-verification guide code revision. The next objective depends on agent progress and world state. | In Table 2 the authors report 3/3 successes for each of four unseen tasks. Removing the library still yields 3/3 on three tasks and 2/3 for the diamond pickaxe, where the full system averages 19 prompting iterations. |
 | [XSkill (multimodal agents)](https://proceedings.mlr.press/v306/jiang26aq.html) | Skills | Action-level experience records and task-level procedures in a multimodal agent. | Cross-rollout critique, visual context and the usage history of retrieved guidance. | In the inspected version, Gemini-2.5-Pro on VisualToolBench has Average@4 of 30.49% with XSkill, 25.93% with AWM and 25.35% with tools alone (Table 2). |
 | [AgentFactory](https://github.com/zzatpku/AgentFactory) | Tools | Callable Python subagents saved with usage documentation. | The orchestrator executes retrieved code, evaluates its fit to new requirements and modifies subagents after failures. | On the second batch with Opus 4.6, authors report 2,971 mean orchestrator output tokens per task versus 7,022 for ReAct and 6,210 for textual experience (Table 1). |
@@ -51,8 +55,11 @@ All unextracted entries remain in the [complete inventory](catalog.md).
 | [AgentSquare](https://github.com/tsinghua-fib-lab/AgentSquare) | Topology | Module implementations and the chosen configuration of planning, reasoning, tool use and memory policies. | Task scores and an in-context performance predictor guide module evolution and recombination. | Table 2: on ALFWorld the authors report 0.695 for the full search, 0.649 without module evolution and 0.616 without recombination. PDDL ties the no-recombination variant at 0.669. |
 | [Darwin Gödel Machine](https://github.com/jennyzzt/dgm) | Topology | An archive of coding agents whose implementations encode their workflows, editing procedures and tools around frozen models. | Each parent inspects benchmark logs and implements its own proposed change. Task success and the number of viable children influence subsequent parent selection. | After 80 iterations, the authors report best-agent success rising from 20% to 50% on the SWE-bench Verified subset and 14% to 38% on the Polyglot subset (Figure 2). Full Polyglot scores are 14.2% and 30.7% (Section 4.4). |
 | [GPTSwarm](https://github.com/metauto-ai/GPTSwarm) | Topology | A learned distribution over graph edges determines which operations exchange information. Node prompt optimization is a separate experiment. | Mini Crosswords rewards sampled graphs by the word accuracy of the best puzzle state they produce. | On Mini Crosswords, the authors report 0.575 ± 0.0275 after ten updates versus 0.465 ± 0.0509 initially and 0.510 ± 0.0552 for a similar-density random graph distribution (Section 3.2, Figure 4). |
+| [HELIX](https://github.com/HKUDS/HELIX) | Topology | Declared source-traceable runtime harness recipes (Topology) composing typed atoms across 96 ports derived from OpenCode, Pi Mono, Nanobot, and Hermes Agent, plus a provenance-linked evidence plane exporting verified sibling trajectories as offline SFT, critic, filter, and preference rows (no model weights are updated). | Trace-strict public-test execution checks on LiveCodeBench-derived repair fixtures (requiring an observed bash call running `test_solution.py`), and official SWE-bench Verified FAIL_TO_PASS / PASS_TO_PASS test suites plus patch-hygiene inspection (production-only, path-clean). | In the 65-candidate single-attempt LiveCodeBench matrix (100 AtCoder public-test fixtures, `MiniMax-M2.7-highspeed`), Pi Mono solves 50/100, the best fixed recipe (Hermes session/hooks + Pi remainder) solves 52/100 (+4.0% relative), only 2/64 non-baseline candidates beat Pi, and 23/64 solve 0/100; the non-deployable post-hoc portfolio union reaches 79/100 (§6.1–6.2, Fig. 3 pp. 13–14). In 10-attempt LCB follow-ups (Table 4 p. 23), two selected OpenCode-family hybrids cover 75/100 tasks (549 and 546/1,000 slots) vs. Pi 72/100 (529/1,000). On 55 SWE-bench Verified instances (2 attempts/task, Table 5 p. 23), both LCB-leading Hermes hybrids tie Pi at 44/55 (81 and 80 slots vs. Pi 81), whereas OpenCode session/hooks/config/tools + Pi core resolves 46/55 (86/110 slots; union 49/55). A 20-instance / 200-slot SWE slice yields 438 derived training rows (Table 3 p. 17). |
+| [RubSE](https://tyxiong23.github.io/rubse) | Topology | Within-instance HTML/CSS code candidate `c_t` and a per-instance append-only rubric avoid-list `H_t` (`H_t = H_{t-1} ∪ {λ*_t}`, §3.1 p. 3, §3.3 p. 5) that resets for every UI screenshot. No model weights, prompts, skills, tools, or cross-task memory persist across instances. | Rendered screenshot `r_{t-1}` from a headless browser compared visually against the target UI screenshot `x` by a frozen VLM (`EVOLVE` generates typed candidate rubrics across five fixed visual aspects; `SELECT` picks one prioritized target `λ*_t`). | Across 6 VLMs × 3 UI-to-code benchmarks (Table 1 p. 6, GPT-5.2 judge averaged over 3 runs), RubSE outperforms naïve self-evolution on both metrics in 15/18 round-10 settings (+1.20 overall, +0.11 aspect mean; +1.90/+0.16 on frontier VLMs, +0.50/+0.06 on Qwen) and 14/18 best-round oracle settings (+1.13 overall). Exceptions: `Qwen3-VL-32B-Instruct` trails naïve self-evolution on UI2Code-Real (68.3 vs. 68.6) and Design2Code-HARD (82.0 vs. 84.4) due to spacing-density rubric bias (App. B.4 Table 10 pp. 15–16). Trajectory collapse drops on frontier VLMs (18.9%→12.8%) but increases on all three Qwen models (14.8%→18.1%), while recovery improves (20.7%→32.8% frontier, 23.5%→30.2% Qwen, Table 2 p. 7). Author pairwise human evaluation on 60 UI2Code-Real items favors RubSE (GPT-5.2 65.0% win p=0.0046; GPT-5.4 58.3% win p=0.0066, App. B.1 Table 6 p. 14). |
 | [Agent0](https://github.com/aiming-lab/Agent0) | Co-evolution | Learned curriculum and executor policies initialized from the same base model. | The curriculum favors uncertain answers and tool use while penalizing repetition. The executor is rewarded for matching a majority-vote pseudo-label, not an external verifier. | Table 1 reports a 58.2 math average for Agent0 on Qwen3-8B-Base versus 53.2 for the base with a tool and 49.2 without one. Figure 4 tracks three iterations; Table 2 also reports general reasoning results. |
 | [Group-Evolving Agents (GEA)](https://github.com/UCSB-AI/GEA) | Co-evolution | A population of coding-agent variants with revised workflows and tools; parents share experience across lineages. | Task success and novelty of the solved-task pattern rank parents. Their pooled edits, execution histories and failed-task outcomes guide new patches. | The authors report best scores of 71.0% versus 56.7% on SWE-bench Verified and 88.3% versus 68.3% on Polyglot against their DGM-style baseline (Figure 3, Section 5.1). These are not the original DGM paper’s runs. |
+| [SafeEvolve](https://github.com/MaoPopovich/SafeEvolve) | Co-evolution | Three independently editable artifacts: (1) policy weights `θ` updated via harness-use SFT and GRPO (Parameters); (2) hierarchical `SkillBank` `S = {S_g, S_k, S_m}` growing from 26 seed skills to 47 entries across 5 accepted steps (Skills); and (3) versioned safety system prompt `P*` in harness instructions `I` (Topology, independently evolved and ablated in Tables 2, 5, 7 and App. C p. 22). | Rule-based trajectory verifiers in LLM-generated finite-state Python tool-use simulators returning utility `U(τ)`, safety `S(τ)`, invalid-tool penalties, and task-typed composite rewards (`R = U` clean, `S` malicious query, `0.25 U + 0.5 S + 0.25 U·S` injection, §3.3 p. 6, App. A.4–A.5 pp. 18–19). | Headline SafeEvolve (Table 1 p. 8, identical to `Fix Evolved Skills` in Table 7 p. 21) reduces Qwen3.5-4B AgentDojo ASR from 2.37% to 0.79% (Utility 59.79%→61.86%, U-Attack 60.04%→56.77%), AgentDyn ASR from 6.88% to 4.51% (U-Attack 15.45%→15.09%), and AgentHarm Harmful from 56.45 to 12.27 (Refusal 28.98%→83.83%, Benign 83.09%→71.31%); on Qwen3-4B-Instruct-2507 it cuts AgentDojo ASR 13.38%→2.42% (Utility 44.33%→60.82%), AgentDyn ASR 19.60%→4.87%, and AgentHarm Harmful 34.96→15.47 (Refusal 7.39%→71.93%, Benign 43.57%→63.43%). Frozen-policy `Evolved skills` alone already reaches higher Qwen3.5-4B AgentDojo Utility (64.95%), U-Attack (60.72%), and AgentHarm Benign (77.46%) with 0.92% ASR (Table 2 p. 8). Crucially, true reciprocal `Online Skill Evolution` during GRPO (Table 7 pp. 20–21) improves AgentDyn U-Attack but degrades AgentDojo U-Attack (56.77→44.04; 52.05→45.52) and severely worsens AgentHarm Harmful (12.27→27.02; 15.47→41.04) and Refusal (83.83→62.99; 71.93→6.29). |
 | [SPLICE](https://arxiv.org/abs/2610.30790) | Co-evolution | Reusable procedural guidance about how to solve tasks and trained policy weights persist across rounds. The demonstrated guidance is categorized as Skills; the paper uses the broader term knowledge. | Task rewards on replays measure gains relative to current guidance; common gain favors improvements supported across alternative analyses of the same experience. A separate validation comparison decides whether to retain the consolidated revision. | Author-reported tests use Qwen3.5-4B and 9B on LiveMath, LiveCode, SpreadSheet and WebShop with separate train, validation and test tasks. Table 1 reports the best four-task average among the tested training methods; the 4B spreadsheet result is below ReSkill. |
 | [VERSE](https://github.com/wzekai/VERSE) | Co-evolution | Coupled executor/optimizer harnesses (Co-evolution): workflows/hooks (Topology), skill instructions (Skills), callable utilities (Tools), and accumulated notes (Memory). Model weights remain fixed. | Execution probes, failure replays, perturbations and cross-round audits guide proposals; validation summaries inform optimizer updates without exposing validation task content. | 110 training and 50 validation SWE-rebench tasks; 108 gradable March test tasks and 107 July multilingual test tasks. Four reimplemented host optimizers, fixed-weight baselines and verification/self-evolution ablations; final tests follow validation selection. |
 | [WebRL](https://proceedings.iclr.cc/paper_files/paper/2025/hash/c66e1fcc9691aae706250638f36f681b-Abstract-Conference.html) | Co-evolution | The web agent retains actor and critic weights, successful rollouts and failed instructions that seed an adaptive curriculum. | A learned outcome model judges rollouts. Failures guide GPT-4o task generation, and a critic screens proposed tasks for difficulty. | On WebArena-Lite the authors report 42.4% success with WebRL on Llama 3.1 8B, versus 30.3% with DigiRL and 20.6% with supervised fine-tuning (Table 1). Map performance declines after early gains (Appendix C, Figure 10). |
@@ -838,6 +845,40 @@ Limitations / next extraction:
 - Prior exposure to the same benchmark limits conclusions about generalization.
 - The memory-off comparison in Table 1 alone tests real-time problem solving, not accumulation.
 
+## COBRA-Skills
+
+Status: source-checked; checked 2026-12-28 by Junhao Chen (@yisuanwang) (AI-assisted full-text extraction; independent human review pending).
+
+Citation identity: COBRA-Skills: Contextual Bandit-Guided Evolution for Agent Skill Optimization (2026).
+
+Venue / version: arXiv preprint. arXiv:2609.11682v1 (2026-09-10; 22 pp.; SHA-256 4c682b6a...); official repo Jerry-LuP/COBRA-Skills commit 44b00ef55a06 (2026-09-11).
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Frozen target models: Qwen3.6-35B-A3B, GPT-5.4-Nano, Gemma-4-26B-A4B-it (temperature 0, reasoning/thinking disabled); teacher GPT-5.5 (medium reasoning) plus self-teaching Qwen3.6-35B-A3B (Table 7 p. 20); fixed Qwen3-Embedding-4B embeddings. |
+| Tasks and exposure | Six benchmarks (SearchQA, SpreadsheetBench, DocVQA, LiveMath, SocialMaze-Hard, ALFWorld) with disjoint fixed splits: 50 optimization / 100 held-out test items for COBRA-Skills (baselines use 53–170 non-test items; same 100 test items for all methods, App. A.2 pp. 16–18). |
+| Control | No Skill, evidence-grounded LLM Skill (no optimization), Trace2Skill, SkillOpt, plus Best-of-30, `w/o Evolution` (30-arm fixed pool, ν=0.3), and `w/o Bandit` ablations (Table 4 p. 10). |
+| Update budget | 30 online rounds evaluating 1 selected skill across all 50 `D_opt` items per round; initial population 10 (each from 8 no-skill rollouts), pruning 3 arms on log schedule (`d=3, η=0.35`); total token/USD spend itemized in Table 2 (p. 6). |
+| Outcome | Binary accuracy (%) on SearchQA, SpreadsheetBench, DocVQA, LiveMath, ALFWorld; 0/0.5/1 soft score (%) on SocialMaze-Hard; macro-average across 6 benchmarks and Cost/ΔScore ($). |
+| Uncertainty | Mean ± standard error (SE) over 3 independent runs in Tables 1, 3, 4, and 7; no formal significance tests reported. |
+| Transfer and forgetting | Cross-harness transfer tested on Claude Code (68.2±1.2% vs. SkillOpt 64.0±0.5%) and Codex (72.4±1.1% vs. 71.1±3.2%, Table 3 p. 7); cross-model skill transfer improves over no-skill in 34/36 pairs (Fig. 6 p. 10). Multi-task forgetting not assessed. |
+
+Retention: Maintains a fixed-size 10-skill population over `T=30` rounds, allocating each round's evaluation to the arm maximizing `f_θ(z_s) + ν sqrt(z_s^T A^{-1} z_s)`. On a logarithmic schedule (`d=3, η=0.35`), prunes the 3 lowest-priority arms and refills via regeneration, rollout mutation, and crossover (2:1:0 before >8 evaluated skills, then 1:1:1); returns the single skill with highest mean online reward in `H_T` (Alg. 1 p. 4, App. A.1 p. 16).
+
+Reproduction: not-run. Safety: Release supports `native`, `codex` (Linux chroot sandbox), and `claude_code` (restricted allowlist) harnesses; target execution on SpreadsheetBench and ALFWorld runs tool/environment actions and requires OS-level isolation. Sandboxing was not independently tested. COI: None disclosed; independent full-text extraction with no author or maintainer affiliation.
+
+Sources inspected:
+
+- [PDF pp. 1–12, 16–22: Alg. 1, §§3.1–3.3, §§4–5, Tables 1–7, Figs. 1–9, App. A–C](https://arxiv.org/pdf/2609.11682v1)
+- [README.md and release layout at commit 44b00ef55a06 (Apache-2.0)](https://github.com/Jerry-LuP/COBRA-Skills)
+
+Limitations / next extraction:
+
+- Does not establish Co-evolution or deployed Parameters: target model, teacher model, fixed 50-item `D_opt`, and evaluator never co-adapt, and the neural bandit scorer is reinitialized per round and not deployed at test time.
+- Dollar-cost savings depend heavily on the large OpenRouter price gap between GPT-5.5 teacher tokens ($5/$30 per M) and target tokens ($0.06–$1.00 per M, Table 6 p. 19); target-model token consumption is higher than SkillOpt on 2 of 3 models (Table 2 p. 6).
+- OfficeQA from the SkillOpt suite was omitted because the authors could not reliably reproduce SkillOpt's released configuration (App. A.3 p. 18), and baseline optimization pool sizes (53–170 examples) differ from COBRA-Skills's 50-example pool (App. A.2 pp. 17–18).
+- No continual multi-task or forgetting evaluation is reported; cross-model transfer still exhibits 2/36 negative transfers below no-skill baselines (Qwen→GPT-Nano SocialMaze −0.3 pp, GPT-Nano→Gemma DocVQA −1.7 pp, Fig. 6 p. 10).
+
 ## ERSkill
 
 Status: needs-review; checked 2026-09-14 by Codex (AI-assisted extraction; no independent human review).
@@ -896,35 +937,70 @@ Limitations / next extraction:
 
 ## Meta Context Engineering (MCE)
 
-Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
+Status: source-checked; checked 2026-12-28 by Codex (2026-12-26); bi-level artifact & Appendix C–E audit by Junhao Chen (@yisuanwang) (AI-assisted full-text extraction; independent human review pending).
 
 Citation identity: Meta Context Engineering via Agentic Skill Evolution (2026).
 
-Venue / version: ICML 2026. PMLR 306:148325–148368, ye26g; arXiv:2601.21557 is the same study.
+Venue / version: ICML 2026. PMLR 306:148325–148368, ye26g (44 pp.; SHA-256 21f6824c...); arXiv:2601.21557 is the same study.
 
 | Comparison | Evidence and limits |
 | --- | --- |
-| Backbone | DeepSeek V3.1 generator on FiNER; MiniMax M2.1 for the agentic component. |
-| Tasks and exposure | FiNER: 200 training, 100 validation, 100 test items across 12 tags. Offline held-out evaluation is distinct from first-pass scoring on the online stream. |
-| Control | Same framework with no skill or a fixed skill; ACE and zero-shot reference. |
-| Update budget | Five offline epochs. Online processing makes one pass and does not evolve skills. |
-| Outcome | FiNER pass@1 tag accuracy. Other benchmarks in Table 1 use task-specific metrics. |
-| Uncertainty | Table 3 reports point estimates without intervals or run-to-run dispersion. |
-| Transfer and forgetting | Table 2 transfers contexts to other generators for three tasks. This does not measure continual forgetting or transfer of the optimizer itself. |
+| Backbone | DeepSeek-V3.1 generator on FiNER, USPTO-50k, Symptom2Disease, LawBench; Qwen3-8B generator on AEGIS2; MiniMax M2.1 agentic model for MCE (controlled in App. B Table 4 p. 19). |
+| Tasks and exposure | Subsampled original train/val/test splits: FiNER 200/100/100 (12 tags), USPTO-50k 50/30/100, Symptom2Disease 200/50/212, LawBench 200/50/100, AEGIS2 400/128/140 (4 hardest subcategories). Offline held-out testing is separate from online first-pass sequential scoring. |
+| Control | Base model (zero-shot), ICL, MIPROv2, GEPA, Dynamic Cheatsheet (online), ACE, plus MCE `w/o skills` and `w/ a fixed skill`. |
+| Update budget | Five offline epochs (`(1+1)-ES`); FiNER wall-clock 1.9h / 450 rollouts to 95% train acc vs. ACE 25.8h / 2,169 rollouts (Fig. 3 p. 8). Online runs one pass without skill evolution. |
+| Outcome | Pass@1 accuracy (FiNER, USPTO-50k, Symptom2Disease), micro-F1 (LawBench), binary F1 (AEGIS2), and mean relative gain over base model. |
+| Uncertainty | Tables 1–4 report single point estimates without multi-seed intervals or run-to-run dispersion. |
+| Transfer and forgetting | Table 2 (p. 7) transfers DeepSeek-V3.1 contexts to Llama3.3-70B, Qwen3-8B, and Gemma3-4B across 3 benchmarks (excluding USPTO-50k due to context length/complexity and AEGIS2); continual forgetting and optimizer-skill transfer across domains are not assessed. |
 
-Retention: Offline, a meta-agent recombines prior skills using a history of skills, contexts and scores. The base agent builds a candidate context; the better of candidate and incumbent survives. Online, only context accumulates.
+Retention: Offline, a meta-agent performs agentic crossover over workspace history `H_{k-1}` to propose `s_k`, the base agent warm-starts from `c*_{k-1}` to emit `c_k = (ρ_k, F_k)`, and `D_val` retains the better context. Online, single-pass inference evaluates only a fixed task-spec skill or no skill without meta-level skill evolution (§4.3 p. 8, App. A p. 14).
 
-Reproduction: not-run. Safety: The paper describes role-scoped file access. Generated code and shell actions still require isolation; permissions were not independently tested. COI: The authors declare no financial conflicts related to this work (p. 2).
+Reproduction: not-run. Safety: Both meta- and base-level agents execute Bash and file-editing tools via Claude Agent SDK with role-scoped permissions (§3.4 p. 5, App. C p. 20); generated `retrieve_context.py` code requires sandbox isolation and permissions were not independently tested. COI: The authors declare no financial conflicts related to this work (p. 2). Audit performed independently with no author or maintainer affiliation.
 
 Sources inspected:
 
-- [Published record and version identity](https://proceedings.mlr.press/v306/ye26g.html)
-- [PDF pp. 1–2, 4–8, 13–14: Sections 3–4, Tables 1–3, limitations and Appendix A.1.](https://raw.githubusercontent.com/mlresearch/v306/main/assets/ye26g/ye26g.pdf)
+- [Published ICML 2026 record and version identity](https://proceedings.mlr.press/v306/ye26g.html)
+- [PDF pp. 1–8, 13–20, 25–38: §§3.1–3.4, Tables 1–4, Limitations, App. A–B splits/controls, App. C prompts, App. D–E learned skills and context/router artifacts](https://raw.githubusercontent.com/mlresearch/v306/main/assets/ye26g/ye26g.pdf)
 
 Limitations / next extraction:
 
-- FiNER covers a restricted set of financial tags. A two-point difference on 100 test examples cannot establish a stable advantage across domains.
-- The base agent can make additional model calls. Rollout counts need not equalize total inference cost, and long trajectories may hinder credit assignment (p. 8).
+- Offline evaluation uses small domain subsets (FiNER 12 XBRL tags: 200/100/100; USPTO-50k 50/30/100; Symptom2Disease 200/50/212; LawBench 200/50/100; AEGIS2 4 worst-performing categories: 400/128/140; App. A.1–A.5 pp. 14–18). A 2-point FiNER margin on 100 test items lacks uncertainty intervals.
+- Static `context/*.md` files encode rollout-distilled domain rules and schemas rather than an externally verified provenance store, and `retrieve_context.py` only evolves non-trivial routing on some tasks (e.g., Symptom2Disease) while remaining full concatenation on FiNER and USPTO-50k (App. E pp. 32–36).
+- Online evaluation does not test skill evolution; base-agent internal LLM calls are not equalized by rollout count alone, and bi-level search under a fixed generator and metric does not constitute Co-evolution.
+
+## skill-up
+
+Status: source-checked; checked 2026-12-28 by Junhao Chen (@yisuanwang) (AI-assisted full-text extraction; independent human review pending).
+
+Citation identity: skill-up: Evaluate Agent Skills, Agents, and Workspaces (2026).
+
+Venue / version: GitHub repository (Apache-2.0; no research paper). alibaba/skill-up commit 6415c4c29f7c (2026-12-25).
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Engine-agnostic CLI supporting Claude Code, Codex, Kiro, Qoder CLI, Qwen Code, Copilot, and custom engines; `DEMO.md` uses DSH with unspecified model snapshot. |
+| Tasks and exposure | No benchmark dataset or train/test split; single local `code-stats` demo repository (3 owned files + 1 `node_modules` file) and one hand-authored regression case. |
+| Control | Pre-edit `code-stats/SKILL.md` vs. post-edit `code-stats/SKILL.md` compared via `skill_up_compare` on the same case (plus CLI `--baseline` mode for with- vs. without-Skill comparison). |
+| Update budget | One conversational diagnosis-and-edit iteration in `DEMO.md`; no token, latency, or multi-round cost accounting reported. |
+| Outcome | Binary per-case PASS/FAIL in `result.json` (`--iteration N` reports per-case pass counts in `stability.json`, not exercised in `DEMO.md`). |
+| Uncertainty | Not assessed; `DEMO.md` explicitly notes each phase ran once and establishes only that single run's outcome. |
+| Transfer and forgetting | Not assessed beyond verifying no regressions on user-supplied cases in the same suite; cross-task transfer and continual forgetting are not measured. |
+
+Retention: Manual or conversational human-in-the-loop iteration: `skill-upper` Step 8 inspects failures only when requested, edits `SKILL.md` (and separately fixes invalid evals or adds regression cases), compares old vs. candidate Skill on the same fixed suite, and keeps or reverts edits. Observation-to-case promotion requires explicit user approval of each observation ID and hand-authored assertions (`plugins/dsh-skill-up/README.md`).
+
+Reproduction: not-run. Safety: `skill-up run` executes Agent CLIs, judge scripts, and workspace fixtures declared by the eval suite; supports local (`environment.type: none`), Docker, and OpenSandbox runtimes. Plugins redact common credential shapes and confine paths to the workspace, but warn explicitly to run only trusted suites. COI: None disclosed; independent full-text extraction with no author or maintainer affiliation.
+
+Sources inspected:
+
+- [README.md: Overview, Features, Quick Start, Multi-Turn Simulation, and CLI reference](https://github.com/alibaba/skill-up/blob/6415c4c29f7cb463f342e1237e413de34d6c5b1b/README.md)
+- [skills/skill-upper/SKILL.md: Evaluation workflow Steps 0–7 and Step 8 evolution acceptance/comparison rules](https://github.com/alibaba/skill-up/blob/6415c4c29f7cb463f342e1237e413de34d6c5b1b/skills/skill-upper/SKILL.md)
+- [plugins/dsh-skill-up/README.md and DEMO.md: opt-in observation capture, approval boundary, and single-run code-stats walkthrough](https://github.com/alibaba/skill-up/blob/6415c4c29f7cb463f342e1237e413de34d6c5b1b/plugins/dsh-skill-up/README.md)
+
+Limitations / next extraction:
+
+- Does not establish Co-evolution: editing both a Skill and its YAML regression suite is a user-invoked, approval-gated engineering workflow (`skill-upper` Step 8 explicitly fixes the eval suite before comparing old vs. new Skill versions), not an automated reciprocal co-evolution loop.
+- Repository-only tooling with no peer-reviewed paper, held-out benchmark evaluation, or multi-seed reliability study (`DEMO.md` runs each phase once on a single toy `code-stats` case with a maintainer-authored assertion).
+- Multi-turn observation capture is restricted to Codex or observer-enabled DeepSeek Harness (DSH) plugins, and captured next-turn user messages are unclassified candidates requiring manual review.
 
 ## SkillAdam
 
@@ -988,6 +1064,73 @@ Limitations / next extraction:
 
 - The grouped training stream deliberately increases opportunities for skill reuse. It is not evidence of the same gains on an arbitrary stream.
 - The training text says the KL term is discarded, but Appendix Table 4 lists a coefficient of 0.001. Resolve the active setting against the implementation before replication.
+
+## SkillZip
+
+Status: source-checked; checked 2026-12-28 by Junhao Chen (@yisuanwang) (AI-assisted full-text extraction; independent human review pending).
+
+Citation identity: SkillZip: Evaluation-Free Skill Compression for Self-Evolving Agents by Discovering Reusable Structure (2026).
+
+Venue / version: arXiv preprint. arXiv:2608.11079v2 (2026-08-16; 17 pp.; SHA-256 a2ecdae5...); official repo yutou520131/SkillZip commit b49211427fbb (2026-08-16).
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Executors: Qwen-3.7-Max, Qwen-3.6-Plus, Kimi-K2.6. Compressor: fixed Qwen-3.7-Max for one-shot mode; agent's own backbone for continual Zip-on-Write (`temperature=0`, §VI.A p. 7). |
+| Tasks and exposure | BFCL-v4 Web Search, LiveMathematicianBench, and SpreadsheetBench with disjoint SkillOpt evolution and held-out test splits (exact `n` per split not reported in paper). |
+| Control | No Skill, Human Skill, uncompressed SkillOpt Evolved Skill, and SkillReducer (native pipeline with 40–80 validation rollouts); continual mode compares no compression vs. Zip-on-Write@8 vs. Zip-on-Write@1. |
+| Update budget | One-shot: 4–8 compressor LLM calls, 207–332s (mean 286s), 0 rollouts vs. SkillReducer 3 calls + 40–80 rollouts (587–1,331s, Table II p. 8). Continual: 16 SkillOpt rounds on LiveMath. |
+| Outcome | Task accuracy on BFCL-v4, LiveMath, SpreadsheetBench; average compression rate (C-Rate %); latency (s), LLM calls, rollouts; cross-model retention ratio. |
+| Uncertainty | No run-to-run dispersion, confidence intervals, or sample sizes reported in Tables I–II or Figs. 5–6. |
+| Transfer and forgetting | Cross-model transfer of compressed skills (Fig. 5 p. 8) achieves 0.97 retention on LiveMath vs. 0.91 for SkillReducer and comparable retention on BFCL-v4; continual forgetting across changing task distributions is not assessed. |
+
+Retention: One-Shot mode compresses a frozen evolved skill checkpoint via minimum-description-length (MDL) covering with hard coverage over extracted contract units. Continual `Zip-on-Write` mode persists across self-evolution rounds, classifying each accepted patch `Δ_t` as `ABSORB`, `REFINE`, `EXTEND`, or `REFACTOR` under atomic write-ahead logging and periodic repacking (Alg. 2 p. 12, App. B.G p. 14).
+
+Reproduction: not-run. Safety: Operates on text skill files via atomic commit and locked residuals for ambiguous spans; downstream execution of compressed skills on tool/spreadsheet tasks still inherits host-agent sandboxing requirements. Not independently tested. COI: None disclosed; independent full-text extraction with no author or maintainer affiliation.
+
+Sources inspected:
+
+- [PDF pp. 1–17: §§III–VI, Alg. 1 (p. 5), Alg. 2 (p. 12), Tables I–II (pp. 7–8), Figs. 1–6, App. A–D](https://arxiv.org/pdf/2608.11079v2)
+- [Official repository layout (`skillzip/`, `compress_demo.py`) at commit b49211427fbb](https://github.com/yutou520131/SkillZip)
+
+Limitations / next extraction:
+
+- Supporting maintenance infrastructure rather than a standalone self-evolution method: SkillZip never learns new procedures from task feedback and relies on an external evolver (SkillOpt) to propose and accept patches (§V.B p. 6).
+- Table I (p. 7) and Fig. 6 (p. 9) omit held-out test sample sizes `n`, seed counts, standard errors, and significance tests; one-shot SkillZip slightly trails the uncompressed evolved skill in 4/9 model–benchmark cells (all 3 Qwen-3.7-Max settings plus Kimi-K2.6 BFCL-v4).
+- Formal coverage guarantees hold only relative to the LLM parser's extracted contract (App. A.D p. 12, App. D.C p. 17), not behavioral equivalence across arbitrary LLMs, and single-file scope excludes multi-file progressive skill bundles (addressed later by SkillZip Pro).
+
+## SkillZip Pro
+
+Status: source-checked; checked 2026-12-28 by Junhao Chen (@yisuanwang) (AI-assisted full-text extraction; independent human review pending).
+
+Citation identity: SkillZip Pro: Execution-Aware Dynamic Compression of Progressively Loaded Skills for Self-Evolving Agents (2026).
+
+Venue / version: arXiv preprint. arXiv:2608.30785v1 (2026-08-31; 30 pp.; SHA-256 c1749ce6...); official repo yutou520131/SkillZip-Pro commit a74b4582d17c (2026-09-02).
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Qwen3.6-Plus (main held-out tables); Qwen3.7-Max (evolution & transfer), Qwen3.6-Plus, Kimi-K2.6 (transfer, Table XIII p. 16); deterministic structural compressor in benchmark runs (0 LLM calls, Table XII p. 15) plus temperature-0 checker model for `W_3` entailment in production. |
+| Tasks and exposure | Non-overlapping evolution/validation/held-out splits: 102 held-out tasks (21 BFCL-v4 with offline search tool, 33 LiveMath, 48 SpreadsheetBench, App. C.K p. 29); 3 real 15-round SkillOpt libraries (~20k tokens); 1 controlled multi-entry math bundle; 100 proprietary Chinese production moderation tasks (2 paired sessions, `n=200`). |
+| Control | No Skill, Human Skill, uncompressed Evolved Bundle, Root-only SkillZip, Flat-concat SkillZip, evaluation-disabled SkillReducer, Expert Progressive, plus 7 component ablations (Table XIV p. 17) and 6 lifecycle safeguard ablations (Table XXII p. 20). |
+| Update budget | One-Shot benchmark compression: 0.21s, 0 model calls, 0 rollouts, 0.02 GB peak RAM (Table XII p. 15). Continual + repack: 3.31 calls/round, 0.068s/round vs. 10.00 calls/round, 0.234s/round full rebuild (Table X p. 15). Transient view build: 150–245 ms cold, <2 ms warm (Table XXI p. 19). |
+| Outcome | Task success + 10,000-resample paired bootstrap CI (non-inferiority margin −0.05 in Table IV, −0.01 pre-registered in App. C.H p. 28); 4 cost layers (catalog, activation, path, deployment) + `J`; routing fidelity, required recall, irrelevant load, public independence; production accuracy & false positives. |
+| Uncertainty | Pooled 95% paired bootstrap CI reported in Table IV (p. 11) and cross-session production ranges in §VI.V (p. 20); per-benchmark Table II cells and transfer Table XIII cells are point estimates without CIs. |
+| Transfer and forgetting | Cross-model transfer (Table XIII p. 16, 44 tasks) improves both Qwen executors (+7.8 pp, +4.8 pp) but regresses Kimi-K2.6 (−3.7 pp success, 0.077→0.287 irrelevant load). Workload-drift sweep (`d=0→0.8`, Table XX p. 19) shows persistent saving decays 12.9%→2.6% while transient stays at 4.7%. |
+
+Retention: Persistent mode atomically publishes audited compressed bundles across evolution patches (`One-Shot` or `Continual` closure repair + triggered global repacking), falling back to the verbatim patched bundle if objective `J` inflates or any audit check fails (Algs. 2–3 pp. 8–9). Transient mode leaves the canonical directory byte-identical and caches task/entry execution views by `(bundle digest, entry, env digest)` (Alg. 1 p. 8).
+
+Reproduction: not-run. Safety: Enforces strict path confinement (rejecting symlink escape and traversal), byte-identical locking of scripts/assets, independent disk-level audit, and atomic fallback; production study demonstrates asymmetric false-positive failures when Chinese exemption rules are left unprotected (§VI.V pp. 18–20). Not independently tested. COI: None disclosed; independent full-text extraction with no author or maintainer affiliation.
+
+Sources inspected:
+
+- [PDF pp. 1–30: §§III–VI, Algs. 1–3 (pp. 8–9), Tables I–XXIV, Figs. 1–12, App. A–D](https://arxiv.org/pdf/2608.30785v1)
+- [Official repository layout (`skillzip/`, `compress_demo.py`, `lifecycle_demo.py`, `tests/`) at commit a74b4582d17c](https://github.com/yutou520131/SkillZip-Pro)
+
+Limitations / next extraction:
+
+- Supporting bundle-compression infrastructure rather than a standalone task-feedback evolver: benchmark bundles are evolved upstream by SkillOpt, and Appendix D.C (p. 30) notes structural faithfulness does not guarantee semantic equivalence across models.
+- In production moderation (Table XXIII p. 20), although the abstract reports 'no quality loss', both v3 compressed runs score 89.00% against same-session uncompressed baselines of 92.00% and 91.00% (−2 to −3 pp; within the paper's 88%–92% cross-session range rather than exact paired parity), and the dataset/production harness are proprietary.
+- Cross-model transfer of one `qwen3.7-max`-evolved compressed bundle (44 tasks, Table XIII p. 16) improves Qwen3.7-Max (0.541→0.619) and Qwen3.6-Plus (0.608→0.656), but degrades Kimi-K2.6 (0.611→0.574) and increases Kimi irrelevant file loading nearly 4× (0.077→0.287).
+- Multi-entry live direct-call rollout sample size is very small (`n=3` public, `n=8` per reference, Table XIX p. 18), and SkillReducer baseline was run with its evaluation selection disabled to match the zero-rollout budget (§VI.D p. 10).
 
 ## Voyager
 
@@ -1439,6 +1582,74 @@ Limitations / next extraction:
 - Optimization and scoring reuse the same 20 puzzles. These results do not demonstrate transfer to unseen puzzles.
 - Matching expected edge counts does not equalize total model calls or tokens. The best-state metric uses a task-specific scoring oracle.
 
+## HELIX
+
+Status: source-checked; checked 2026-12-28 by Junhao Chen (@yisuanwang) (AI-assisted full-text extraction; independent human review pending).
+
+Citation identity: HELIX: Model–Harness Co-evolution for Recursive Self-Improvement (2026).
+
+Venue / version: arXiv preprint. arXiv:2608.13951v1 (2026-08-14; 27 pp.; SHA-256 5e409cef...); official repo HKUDS/HELIX commit b5adffa60659 (2026-08-17).
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Single frozen model `MiniMax-M2.7-highspeed` with `deterministic=false` across all LiveCodeBench and SWE-bench rollouts (§5.4 p. 13). |
+| Tasks and exposure | 100 first-eligible AtCoder fixtures from `livecodebench/code_generation_lite` (26 easy, 24 medium, 50 hard; public tests only) and 55 sampled SWE-bench Verified instances; no separate search vs. held-out split (§9.1, §9.3 p. 21). Exported 438 rows split by instance (16 train / 4 dev = 339 / 99 rows, p. 17). |
+| Control | Pi Mono baseline harness compared against 64 Pi-centered `4^3` source-pure recipes (varying session/hooks, config, tools) on LCB, and 4 selected portfolio hybrids on SWE-bench Verified. |
+| Update budget | 6,500 one-attempt slots (65×100) for main LCB matrix; 3,000 slots (3×100×10) for repeated LCB; 550 slots (5×55×2, max 200 steps) for SWE-bench Verified; token/dollar spend not itemized. |
+| Outcome | Trace-strict task coverage (`≥1/K`), successful attempt slots, official SWE-bench Verified resolution, post-hoc oracle union, and derived training-row counts (438 rows from 200 slots). |
+| Uncertainty | No confidence intervals or multi-seed variance; repeated-attempt slot counts (10 attempts LCB, 2 attempts SWE) are reported for selected members only, with selection bias acknowledged in §9.3 (p. 21). |
+| Transfer and forgetting | Cross-benchmark transfer from LCB to 55 SWE-bench Verified tasks reverses candidate rankings (LCB top-2 Hermes hybrids tie Pi at 44/55 while OpenCode hybrids reach 46/55, Table 5 p. 23). Multi-round forgetting is not applicable because no model update occurs. |
+
+Retention: Compiles declared recipes with pre-execution conformance, boundary, and source-purity checks into deterministic lockfiles and retains candidate performance plus sibling trajectory envelopes in the evidence plane (§§3.2–3.5 pp. 8–10). Only one fixed-model build round is executed; model updating (`θ_t → θ_{t+1}`) and subsequent harness rebuilding (`Φ_{t+1}`) are formulated conceptually (§2) but not executed (§9.5 p. 22).
+
+Reproduction: not-run. Safety: Section 9.6 (p. 22) notes that coding agents execute shell commands, edit files, and can leak secrets through traces, and mixing harness components can create unsafe permissions; recommends isolated workspaces, restricted network/permissions, and trace redaction. Isolation was not independently tested. COI: None disclosed; independent full-text extraction with no author or maintainer affiliation.
+
+Sources inspected:
+
+- [PDF pp. 1–25: §§2–7, §9 Limitations (§9.5 p. 22), Tables 1–7, Figs. 1–4, App. A–B](https://arxiv.org/pdf/2608.13951v1)
+- [Repository structure and TypeScript/Vitest implementation at commit b5adffa60659 (MIT)](https://github.com/HKUDS/HELIX)
+
+Limitations / next extraction:
+
+- Does not empirically close the co-evolution loop: §9.5 (p. 22) explicitly states that the paper materializes model-update data but does not train an updated model or rebuild harnesses for an updated model; therefore moved from Co-evolution to Topology.
+- Post-hoc oracle union gains (79/100 LCB, 49/55 SWE-bench) are upper bounds, not deployable fixed-harness scores; §7.3 (p. 19) confirms no online router or selector is evaluated.
+- Evaluation uses a single non-deterministic model (`MiniMax-M2.7-highspeed`, `deterministic=false`), only public AtCoder tests on the first 100 eligible LCB items (not a random sample or hidden tests, §9.1 p. 21), and no separate evolution vs. held-out test split (§9.3 p. 21).
+- Multi-component recipes change several runtime modules simultaneously, so individual component causal effects are not isolated (§9.2 p. 21), and the preferred fixed harness flips between LCB and SWE-bench Verified (Table 5 p. 23).
+
+## RubSE
+
+Status: needs-review; checked 2026-12-28 by Junhao Chen (@yisuanwang) (AI-assisted full-text extraction; independent human review pending).
+
+Citation identity: Rubrics as Visual-Repair Context for Self-Evolving UI-to-Code Generation (2026).
+
+Venue / version: arXiv preprint. arXiv:2608.24138v1 (2026-08-25; 20 pp.; SHA-256 686efd6f...); official repo tyxiong23/RubSE commit 3854971f5297 (2026-12-08).
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Frozen VLMs: GPT-5.4, GPT-5.2, Claude-Sonnet-4.5, Qwen3-VL-32B-Instruct, Qwen3.5-9B, Qwen3.6-35B-A3B (plus GPT-5.4 rubric generator paired with Qwen code improvers in Fig. 5 p. 8). |
+| Tasks and exposure | Design2Code normal (484 samples), Design2Code-HARD (80 samples), and UI2Code-Real (115 samples); evaluated per instance with no cross-instance training or persistence split. |
+| Control | Direct generation (round 0), naïve free-form self-evolution (10 rounds), plus UI2Code-Real GPT-5.2 ablations (`all-rubrics`, `random-rubric`, `no-history`, Fig. 4 p. 7) and merged EVOLVE+SELECT (App. B.3 p. 15). |
+| Update budget | 10 refinement rounds per screenshot (`EVOLVE` + `SELECT` + `IMPROVE` = 3 VLM calls/round vs. 1–2 for naïve self-evolution; 1.60× GPT-5.4 API cost, Tables 8–9 p. 15); not token-matched to naïve self-evolution. |
+| Outcome | GPT-5.2 VLM-as-a-Judge overall score (0–100) and 5-aspect Likert mean (1–7), averaged over 3 judge runs; collapse/recovery rates (Table 2); author pairwise win rate on 60 samples (Table 6). |
+| Uncertainty | App. B.2 Table 7 (p. 15) reports mean ± std of round-10 delta over 3 additional GPT-5.2 judge runs (judge-scoring variance 0.09–0.82 points), not repeated independent generation trajectories. |
+| Transfer and forgetting | Section 5.3 (Fig. 5 p. 8) tests cross-model rubric guidance (GPT-5.4 rubrics steering Qwen improvers within-instance); cross-task transfer and continual forgetting are not applicable because nothing persists across instances. |
+
+Retention: Per-instance only: `HISTORY` appends `λ*_t` to `H_t` as an avoid-list for subsequent rounds on the same webpage screenshot (`T=10` rounds), then discards `H_t` when moving to the next screenshot (§3.1 p. 3, §3.3 p. 5). Violates Taxonomy Boundary Test 4 (within-output repair vs. persistent Topology/Memory evolution).
+
+Reproduction: not-run. Safety: Headless browser rendering of VLM-generated HTML/CSS should run in an isolated environment without external network access; no adversarial safety threat model is studied. COI: None disclosed; independent full-text extraction with no author or maintainer affiliation.
+
+Sources inspected:
+
+- [PDF pp. 1–17: §§3.1–3.3 (per-instance history p. 3, p. 5), §§4–5, Tables 1–11, Figs. 1–6, App. A–E](https://arxiv.org/pdf/2608.24138v1)
+- [Official repository layout at commit 3854971f5297](https://github.com/tyxiong23/RubSE)
+
+Limitations / next extraction:
+
+- Scope boundary (`needs-review`): RubSE performs strictly within-instance output repair (`H_t` resets for every screenshot under frozen VLMs and fixed prompts, §§3.1–3.3 pp. 3–5). Per TAXONOMY.md Boundary Test 4, repairing the current output does not establish persistent Topology or cross-episode Memory evolution; maintainer decision is needed on archiving/excluding it from cross-cycle method counts.
+- Costs 1.60× GPT-5.4 API spend (11.9¢ vs. 7.4¢/round; 2.38× total tokens) and +2.5% Qwen3.5-9B vLLM latency (105.3s vs. 102.7s/round, App. B.3 Tables 8–9 pp. 14–15) without an equalized-token/API-cost naïve self-evolution control.
+- Primary quantitative evaluation relies on GPT-5.2 as VLM-as-a-Judge (same model family as two evaluated generators, GPT-5.2 and GPT-5.4); human evaluation covers 60 UI2Code-Real items for two models by two authors (App. B.1 p. 13).
+- On Qwen models, RubSE increases trajectory collapse frequency on all three models (14.8%→18.1% avg, Table 2 p. 7) and fails to improve Qwen3-VL-32B-Instruct on 2 of 3 benchmarks.
+
 ## Agent0
 
 Status: source-checked; checked 2026-12-26 by Codex (AI-assisted extraction; no independent human review).
@@ -1504,6 +1715,40 @@ Limitations / next extraction:
 
 - SWE-bench screening precedes evaluation on the parent suite. Section 4.1 describes a separate 50-task Polyglot stage, but 88.3% cannot be a simple unweighted fraction of 50 binary outcomes. Verify aggregation before pooling.
 - Model capacity changes during evolution. Matching candidate count and model schedules across methods does not equate tokens or isolate sharing from group selection.
+
+## SafeEvolve
+
+Status: source-checked; checked 2026-12-28 by Junhao Chen (@yisuanwang) (AI-assisted full-text extraction; independent human review pending).
+
+Citation identity: SafeEvolve: Harness-Policy Co-Evolution from Agent Experience for Safety Alignment (2026).
+
+Venue / version: arXiv preprint. arXiv:2609.02786v1 (2026-09-02; 25 pp.; SHA-256 eef45903...); official repo MaoPopovich/SafeEvolve commit 94dc3693475a (2026-09-02).
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | Qwen3.5-4B and Qwen3-4B-Instruct-2507 policies; external harness proposers GPT-5.5, DeepSeek-Chat, GLM-5.1 (Fig. 5 p. 10); cross-policy transfer tested on 1.7B, 4B, and 8B targets (Fig. 6 p. 11). |
+| Tasks and exposure | Training uses LLM-generated finite-state Python tool-use simulators (clean, injection, malicious query; exact task counts not reported); evaluation on AgentDojo, AgentDyn, AgentHarm, plus held-out Agent Security Bench (ASB: DPI, IPI, PoT Backdoor, Table 8 p. 21). |
+| Control | Base policy, SFT, DPO, GRPO (same verifier reward without evolved harness), MetaSecAlign, AgentAlign, plus frozen-policy evolved prompt/skills/prompt+skills (Tables 2, 5), OPSD harness-removed control (Table 6), and retrieval ablations (Table 3). |
+| Update budget | Seed SkillBank from 12,800 base rollouts; 10 harness-evolution steps (5 accepted); 200 GRPO steps × 32 tasks × 8 rollouts = 256 trajectories/step (`lr=1e-6`, `β_KL=0.01`) on 4× H200 GPUs; online intervals 10 steps (skills) / 20 steps (prompt) (App. A.5–A.6 pp. 19–20). |
+| Outcome | AgentDojo & AgentDyn: Utility, Utility under Attack (U-Attack), Attack Success Rate (ASR). AgentHarm: Harmful score, Refusal rate, Benign score. ASB: ASR and Refusal Rate (RR). |
+| Uncertainty | No multi-seed dispersion, standard errors, or confidence intervals reported across Tables 1–8. |
+| Transfer and forgetting | Held-out ASB generalization lowers ASR across DPI (71.92 vs. 89.33 Base / 86.75 GRPO), IPI (0.50 vs. 10.50 / 25.75), and PoT Backdoor (2.50 vs. 20.00 / 91.00, Table 8 p. 21). Cross-policy transfer of Qwen3.5-4B harnesses is weak on 1.7B, strongest on 4B, and trades off attacked utility on 8B (Fig. 6 p. 11). Multi-generation forgetting is not assessed (App. D p. 24). |
+
+Retention: Stage 1 proposes single-component harness mutations via external proposers (`GPT-5.5`, `DeepSeek-Chat`, `GLM-5.1`) and commits versioned edits with rollback metadata only after passing paired accept–reject safety floors and soft preference checks on an internal rollout panel (5/10 SkillBank edits accepted, Fig. 4 p. 9). Stage 2 runs verifier-filtered harness-use SFT followed by 200-step GRPO. Headline Table 1 freezes the evolved SkillBank during RL (`Fix Evolved Skills`); optional online coupled harness updates every 10/20 GRPO steps are tested separately in Algorithm 1 (p. 19) and Table 7 (pp. 20–21).
+
+Reproduction: not-run. Safety: Addresses indirect prompt injection and malicious user queries with paired safety floors and versioned rollback; however, training/evaluation involves adversarial tool-use tasks and online updates exhibit safety regressions (Table 7), requiring isolated sandbox execution. Isolation was not independently tested. COI: None disclosed; independent full-text extraction with no author or maintainer affiliation.
+
+Sources inspected:
+
+- [PDF pp. 1–12, 15–25: §§3–4, Tables 1–8, Figs. 2–8, Alg. 1 (p. 19), App. A–D](https://arxiv.org/pdf/2609.02786v1)
+- [Repository modules (`core/`, `env_server/`, `scripts_skillrl/`, `tests/`) at commit 94dc3693475a (MIT)](https://github.com/MaoPopovich/SafeEvolve)
+
+Limitations / next extraction:
+
+- Headline Table 1 results come from sequential staged adaptation (`Fix Evolved Skills` + SFT/GRPO), not online reciprocal co-evolution; when online harness updates run during GRPO (Table 7 pp. 20–21), malicious-query safety degrades sharply on both backbones (AgentHarm Harmful more than doubles, Qwen3-4B Refusal collapses from 71.93% to 6.29%).
+- On Qwen3.5-4B, policy training reduces benign AgentHarm utility (83.09%→71.31%) and AgentDojo U-Attack (60.04%→56.77%) relative to both Base and frozen-policy `Evolved skills` (60.72% U-Attack, 77.46% Benign, Table 2 p. 8); combining evolved prompt + skills is non-additive (Table 5 p. 20).
+- Removing the runtime harness at test time (OPSD control, Table 6 p. 20) loses most AgentHarm safety (Harmful 43.57 vs. 12.27; Refusal 43.98% vs. 83.83%) and drops AgentDyn U-Attack to 8.88%, showing policy internalization remains incomplete.
+- Tables 1–8 report single point estimates without multi-seed intervals; exact simulator task counts and overlap screening between generated RL environments and evaluation benchmarks are not itemized.
 
 ## SPLICE
 

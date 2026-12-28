@@ -82,7 +82,7 @@ export const OUTER_TARGETS = [
     label: "Population",
     question: "Who persists",
     criterion: "Candidate pools, selection pressure, lineage, and reproduction evolve.",
-    systems: ["Group-Evolving Agents (GEA)", "COBRA-Skills"]
+    systems: ["Group-Evolving Agents (GEA)", "CORAL"]
   }
 ];
 

@@ -2,6 +2,30 @@
 
 All notable editorial updates are recorded here.
 
+## 2026-12-28
+
+### Co-evolution, scope, and compression-infrastructure evidence audit
+
+- Added seven full-text evidence cards with matched seven-field comparisons in
+  `docs/survey/reviews.json` (**COBRA-Skills**, **skill-up**, **HELIX**,
+  **SafeEvolve**, **SkillZip**, **SkillZip Pro** as `source-checked`; **RubSE**
+  as `needs-review`) and expanded **Meta Context Engineering (MCE)** with
+  bi-level artifact and Appendix D–E evidence. Reproduction remains `not-run`;
+  independent human review is pending.
+- Resolved three Priority 1 [review-queue](docs/survey/REVIEW_QUEUE.md) rows
+  (COBRA-Skills/skill-up, CORAL/HELIX/SafeEvolve, and MCE) and narrowed the
+  RubSE/SkillZip/SkillZip Pro row to maintainer sign-off on archiving RubSE as
+  within-instance output repair; recorded dated decisions in
+  [TAXONOMY](docs/TAXONOMY.md#decisions-recorded-on-2026-12-28).
+- Moved **HELIX** from Co-evolution to Topology (fixed-model harness search and
+  data export only in `arXiv:2608.13951v1` §9.5), removed `Co-evolution` from
+  **COBRA-Skills** and **skill-up** (updating the dashboard simulator's
+  `population` example in `site/evolution-loop.js` from COBRA-Skills to CORAL),
+  added `Topology` to **SafeEvolve** and **MCE**, removed `Memory` from
+  **RubSE**, attached newly verified paper/code links (`arXiv:2609.11682` for
+  COBRA-Skills; official repos for RubSE, SkillZip, and SkillZip Pro), and
+  regenerated survey exports.
+
 ## 2026-12-27
 
 ### Research dashboard
