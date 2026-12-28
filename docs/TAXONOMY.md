@@ -56,6 +56,21 @@ label first on the `Targets` line. Additional labels require their own updated
 artifact and source locator. If that cannot be established, record a question
 in the [review queue](survey/REVIEW_QUEUE.md), not a speculative tag expansion.
 
+## Decisions recorded on 2026-12-27
+
+Source-located artifact-level decisions resolving the Memory/Skills and Tools
+review-queue items plus Knowledge coverage audits. Follow the
+[evidence cards](survey/EVIDENCE.md) for source locations, ablations, and limits.
+
+| Boundary | Decision | What the comparison tests |
+| --- | --- | --- |
+| [MemSkill](https://github.com/ViktorAxelsen/MemSkill) | Keep primary placement under Memory; retain Skills and add Parameters. Trace-specific episodic memory resets every trace; cross-trace retention lives in the designer-evolved skill bank and three PPO-trained MLP controller networks (base LLM and embedder stay frozen). | arXiv:2602.02474v3 §§3.1–3.5, Fig. 2, Table 2 separately ablate the PPO controller (`w/o Ctrl`) and the skill designer (`w/o Des`, `Ref.-only`). |
+| [From Memory to Skills (MSCE)](https://arxiv.org/abs/2607.16621) | Keep primary placement under Skills with Memory and add Knowledge (zero trainable parameter updates). Separates L1/L2 trace and policy memory, L3 declarative environmental cognition (explicitly excluding imperative procedures), and gated callable skill cards. | Findings of EMNLP 2026 §§4.1–4.4, Tables 3–4 separately ablate Skill Crystallization, L3 environmental cognition, and wrapping L1 traces directly as skills (`Direct Memory-as-Skill`). |
+| [Mem²Evolve](https://buaa-irip-llm.github.io/Mem2Evolve/) | Keep Tools and Memory; remove redundant Skills and Co-evolution tags. Two persistent stores evolve—Asset Memory (MCP tools and callable specialist agent specs) and Experience Memory (agent and tool lessons)—under a fixed LLM and fixed LLM-as-a-Judge. | ACL 2026 §§3.1–3.3, Table 3 separately ablate Tool Creation, Expert Agent Creation, Tool Memory, and Agent Memory; no third skill library or external evolving environment/evaluator is present. |
+| [SciToolAgent-Evo](https://arxiv.org/abs/2607.28692) | Keep Tools, Knowledge, Memory and add Skills; leave `Parameters` boundary open in `REVIEW_QUEUE.md`. Does not synthesize new tool code: migrates initially hidden tools (50% default split, §5.3) from the ~500-tool SciToolKG pool (§3.2) into an ontologized tool graph (Tools/Knowledge) alongside a tool-chain skill library (Skills) and contrastive experience pool (Memory). Section 4.3 updates LinUCB action state `(A_a, b_a)` with execution reward, but §§4.3 and 5.3 leave the cross-run/cross-benchmark reset boundary unspecified and no public code is released, so `Parameters` is not added speculatively. | arXiv:2607.28692v1 §§3.2, 4.1–4.3, 5.3, Table 3 and Table A1 separately ablate tool migration, skills, experiences, and the LinUCB gate without isolating cross-session bandit carry-over. |
+| [CoEvoKG](https://github.com/lazzy1225/CoEvoKG) | Keep Knowledge and Co-evolution; add Parameters. Co-evolves the entity-indexed KG chain pool with GRPO solver and REINFORCE++ proposer policy weights on a shared backbone. | arXiv:2608.01904v1 §§3.1–3.5, Table 2 build-up ablation separates KG task generation, path/difficulty rewards, and verified graph write-back. |
+| [ProofEvolve](https://arxiv.org/abs/2608.26334) | Keep Knowledge; remove Topology. Proof DAG archives are local to a single theorem and reset between targets, while the cross-target persistent artifact is the Lean-verified theorem schema library under a fixed LLM and fixed search loop. | arXiv:2608.26334v1 §§4.1–4.3, §5.6 isolate cross-problem reuse of kernel-checked schemas with per-target reset and random-retrieval controls. |
+
 ## Decisions recorded on 2026-12-26
 
 Read the primary label as an address, not as the full mechanism. Follow

@@ -12,11 +12,11 @@ The four status columns partition each row. Comparisons count cards with all sev
 | Section | Entries | Not extracted | Needs review | Source-checked | Evidence-reviewed | Comparisons |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Start Here | 10 | 10 | 0 | 0 | 0 | 0 |
-| Resource Map | 165 | 116 | 4 | 45 | 0 | 39 |
+| Resource Map | 165 | 108 | 4 | 53 | 0 | 47 |
 | Benchmarks and Evaluation | 50 | 32 | 0 | 18 | 0 | 13 |
 | Articles and Technical Posts | 3 | 3 | 0 | 0 | 0 | 0 |
 | Related Awesome Lists | 4 | 4 | 0 | 0 | 0 | 0 |
-| Total | 232 | 165 | 4 | 63 | 0 | 52 |
+| Total | 232 | 157 | 4 | 71 | 0 | 60 |
 
 ## Method coverage
 
@@ -25,10 +25,10 @@ By primary placement only, including background methods. Co-evolution is a relat
 | Primary placement | Entries | Not extracted | Needs review | Source-checked | Evidence-reviewed | Comparisons |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Parameters | 15 | 9 | 1 | 5 | 0 | 5 |
-| Memory | 35 | 26 | 0 | 9 | 0 | 6 |
-| Knowledge | 12 | 4 | 0 | 8 | 0 | 6 |
-| Skills | 44 | 35 | 1 | 8 | 0 | 7 |
-| Tools | 9 | 2 | 1 | 6 | 0 | 7 |
+| Memory | 35 | 25 | 0 | 10 | 0 | 7 |
+| Knowledge | 12 | 0 | 0 | 12 | 0 | 10 |
+| Skills | 44 | 34 | 1 | 9 | 0 | 8 |
+| Tools | 9 | 0 | 1 | 8 | 0 | 9 |
 | Topology | 34 | 29 | 0 | 5 | 0 | 5 |
 | Co-evolution | 16 | 11 | 1 | 4 | 0 | 3 |
 
@@ -86,7 +86,7 @@ By primary placement only, including background methods. Co-evolution is a relat
 | [Luclas](https://github.com/LuclasM/Luclas) | Memory | repository-only | not-extracted |
 | [Membrane](https://github.com/brightjade/membrane) | Memory | paper-linked | not-extracted |
 | [MemOS](https://github.com/MemTensor/MemOS) | Memory | repository-only | not-extracted |
-| [MemSkill](https://github.com/ViktorAxelsen/MemSkill) | Memory | paper-linked | not-extracted |
+| [MemSkill](https://github.com/ViktorAxelsen/MemSkill) | Memory | paper-linked | source-checked |
 | [MetaMem](https://github.com/OpenBMB/MetaMem) | Memory | paper-linked | source-checked |
 | [MindForge](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f82cb74b5d40004cb96d1426fc12fccf-Abstract-Conference.html) | Memory | paper-linked | source-checked |
 | [OpenViking](https://github.com/volcengine/OpenViking) | Memory | repository-only | not-extracted |
@@ -102,17 +102,17 @@ By primary placement only, including background methods. Co-evolution is a relat
 | [SSE-Bio](https://github.com/ZhaohanM/SSE-Bio) | Memory | paper-linked | not-extracted |
 | [Tree-of-Experience](https://arxiv.org/abs/2608.09044) | Memory | paper-linked | not-extracted |
 | [Adaptive Reflective Interactive Agent (ARIA)](https://aclanthology.org/2025.emnlp-industry.115/) | Knowledge | paper-linked | source-checked |
-| [CoEvoKG](https://github.com/lazzy1225/CoEvoKG) | Knowledge | paper-linked | not-extracted |
+| [CoEvoKG](https://github.com/lazzy1225/CoEvoKG) | Knowledge | paper-linked | source-checked |
 | [ContDa](https://github.com/Bingo-W/ContDa) | Knowledge | paper-linked | source-checked |
 | [EvoOntology](https://github.com/ruc-datalab/EvoOntology) | Knowledge | paper-linked | source-checked |
 | [InterPreT](https://www.roboticsproceedings.org/rss20/p034.html) | Knowledge | paper-linked | source-checked |
 | [IntKB](https://aclanthology.org/2020.coling-main.490/) | Knowledge | paper-linked | source-checked |
 | [KNOWBOT](https://aclanthology.org/N15-1086/) | Knowledge | paper-linked | source-checked |
-| [Knowledge-Centric Self-Improvement](https://github.com/recursive-knowledge/KSI) | Knowledge | paper-linked | not-extracted |
+| [Knowledge-Centric Self-Improvement](https://github.com/recursive-knowledge/KSI) | Knowledge | paper-linked | source-checked |
 | [LEGO-Prover](https://proceedings.iclr.cc/paper_files/paper/2024/hash/85dca46374dc0f27b4bb5f265b3d17f0-Abstract-Conference.html) | Knowledge | paper-linked | source-checked |
-| [ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving](https://arxiv.org/abs/2608.26334) | Knowledge | paper-linked | not-extracted |
+| [ProofEvolve: Neuro-Symbolic Evolution for Formal Automated Theorem Proving](https://arxiv.org/abs/2608.26334) | Knowledge | paper-linked | source-checked |
 | [RA-CRF](https://aclanthology.org/2026.findings-emnlp.1819/) | Knowledge | paper-linked | source-checked |
-| [VISA: Agentic Self-Evolving Data Synthesis for Multimodal Instruction Following](https://arxiv.org/abs/2608.26013) | Knowledge | paper-linked | not-extracted |
+| [VISA: Agentic Self-Evolving Data Synthesis for Multimodal Instruction Following](https://arxiv.org/abs/2608.26013) | Knowledge | paper-linked | source-checked |
 | [Agent Workflow Memory (AWM)](https://proceedings.mlr.press/v267/wang25bx.html) | Skills | paper-linked | source-checked |
 | [AgentDescent](https://github.com/Birfy/agentdescent) | Skills | paper-linked | not-extracted |
 | [cambium](https://github.com/debarshi29/cambium) | Skills | repository-only | not-extracted |
@@ -123,7 +123,7 @@ By primary placement only, including background methods. Co-evolution is a relat
 | [CoSkill](https://github.com/jinyuan-cookie/CoSkill) | Skills | paper-linked | not-extracted |
 | [ERSkill](https://arxiv.org/abs/2608.12720) | Skills | paper-linked | needs-review |
 | [Evo-Harness](https://github.com/A-EVO-Lab/a-evolve/tree/release/evo-harness) | Skills | paper-linked | not-extracted |
-| [From Memory to Skills](https://arxiv.org/abs/2607.16621) | Skills | paper-linked | not-extracted |
+| [From Memory to Skills](https://arxiv.org/abs/2607.16621) | Skills | paper-linked | source-checked |
 | [GRASP](https://aclanthology.org/2026.emnlp-main.452/) | Skills | paper-linked | source-checked |
 | [HypoForge](https://arxiv.org/abs/2608.25770) | Skills | paper-linked | not-extracted |
 | [Learning Globally Reusable Skills for Coding Agents](https://arxiv.org/abs/2608.06153) | Skills | paper-linked | not-extracted |
@@ -163,8 +163,8 @@ By primary placement only, including background methods. Co-evolution is a relat
 | [GATE](https://aclanthology.org/2026.acl-long.87/) | Tools | paper-linked | needs-review |
 | [LATM](https://proceedings.iclr.cc/paper_files/paper/2024/hash/ed91353f700d113e5d848c7e04a858b0-Abstract-Conference.html) | Tools | paper-linked | source-checked |
 | [LearnAct](https://proceedings.colm.cc/paper_files/paper/2024/hash/86d1ab582afb247ccaa84bec4a7e24f7-Abstract-Conference.html) | Tools | paper-linked | source-checked |
-| [Mem²Evolve](https://buaa-irip-llm.github.io/Mem2Evolve/) | Tools | paper-linked | not-extracted |
-| [SciToolAgent-Evo](https://arxiv.org/abs/2607.28692) | Tools | paper-linked | not-extracted |
+| [Mem²Evolve](https://buaa-irip-llm.github.io/Mem2Evolve/) | Tools | paper-linked | source-checked |
+| [SciToolAgent-Evo](https://arxiv.org/abs/2607.28692) | Tools | paper-linked | source-checked |
 | [Tool-Making and Self-Evolving LLM Agents in Low-Latency Systems](https://aclanthology.org/2026.emnlp-industry.154/) | Tools | paper-linked | source-checked |
 | [A-Evolve](https://github.com/A-EVO-Lab/a-evolve) | Topology | paper-linked | not-extracted |
 | [A-SR: Self-Evolving Agentic LLMs for Symbolic Regression](https://arxiv.org/abs/2608.04872) | Topology | paper-linked | not-extracted |
