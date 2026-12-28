@@ -18,6 +18,7 @@ All unextracted entries remain in the [complete inventory](catalog.md).
 | [EvoRec](https://arxiv.org/abs/2611.01977) | Memory | Personalized repair records and a shared hierarchy of experience-derived error patterns (Memory). Fixed agent weights and execution pipeline; tree edits organize experience, not agent topology. | Clicks/conversions and execution traces; replay tests whether a feedback item enters the top 50. At most five feedback items per user daily. | Seven learning days precede next-day evaluation on 28,227 users. Table 1 reports Hit@50 of 24.48% versus 23.90% without reflection; Table 5 compares components on 5,216 memory recipients. Seven-day online results concern the complete additional recommendation channel. |
 | [ExpeL](https://github.com/LeapLabTHU/ExpeL) | Memory | A pool of experience trajectories and a mutable list of textual insights used at inference; the acting model weights stay fixed. | Success and failure on training tasks support paired trajectory comparisons and pattern extraction across successful attempts. | For HotpotQA-to-FEVER transfer, the authors report 70 ± 0.7% success with target demonstrations during adaptation, 65 ± 1.7% without them and 63 ± 0.4% for ReAct (Table 1). |
 | [In-Context Abstraction Learning (ICAL)](https://proceedings.neurips.cc/paper_files/paper/2024/hash/8ac50fd0a4eeeb1f077b17bb7c5353c3-Abstract-Conference.html) | Memory | A memory of annotated demonstrations. The stored programs remain tied to examples and are retrieved as context rather than installed as new APIs. | Human observers can reject proposed web actions and explain mistakes. For household tasks the implementation also translates simulator progress into feedback. | On previously unseen VisualWebArena episodes, the authors report 20.9% success for ICAL with GPT-4V versus 14.1% for GPT-4V with set-of-marks prompting (Table 2). The 22.7% ICAL average includes seen episodes. |
+| [LifeMem](https://aclanthology.org/2026.emnlp-main.1024/) | Memory | LifeMem stores interaction trajectories by workflow (Memory) and distills each cluster into a reusable textual procedure (Skills). At inference the agent can read examples, procedures or both. | Environment outcomes label collected trajectories. Workflow alignment determines whether a new trace joins an existing cluster or starts one. Size and directional concentration trigger splits; an LLM abstracts procedures from the resulting groups. | With GPT-4o-mini, Qiu et al. report overall scores of 28.84 for ReAct without memory, 42.84 with trajectories, 37.61 with GPT-4.1 skills and 44.13 with both (Table 3). All three backbones score higher with examples alone than with skills alone in Table 9. In a separate HotpotQA-to-FEVER transfer test, GPT-4o-mini scores 0.40 without memory, 0.47 with skills alone and 0.49 with both (Table 4). |
 | [MetaMem](https://github.com/OpenBMB/MetaMem) | Memory | Editable memory-use experience units. Memory is the editorial unit; no separately evolving factual corpus, callable skill library, or model weights are established. | Ground-truth-conditioned LLM judgments and reflections propose additions, modifications, and deletions; a filtering prompt reconciles edits. | LongMemEval five-fold evaluation: 350 training, 50 validation, 100 test examples per fold, seed 42. Qwen3-30B-A3B-Instruct and Llama3.1-70B-Instruct; accuracy against LightMem and other memory/retrieval baselines, plus no-evolution/reflection ablations. |
 | [MindForge](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f82cb74b5d40004cb96d1426fc12fccf-Abstract-Conference.html) | Memory | Partner histories, failed attempts and beliefs derived from communication, alongside a separate procedural store of successful code routines. | Action outcomes expose faulty plans. Peer dialogue provides corrections that can change beliefs about the world or another agent. | The authors report 58.33% wood collection success after prior collaboration versus 50% without collaboration for Mixtral-8x7B (Table 5). With Llama 3.1-70B, mixed-expertise teams reached iron tools in 2/3 runs versus 0/3 without collaboration (Table 3). |
 | [Reflexion](https://github.com/noahshinn/reflexion) | Memory | Verbal reflections in a bounded episodic buffer, with no model weight update. | Task-specific reward or feedback may come from the environment, a heuristic or a model. The ALFWorld heuristic flags loops and long trajectories. | With the heuristic, the authors report 130 of 134 ALFWorld tasks solved cumulatively over 12 trials (Section 4.1, Figure 3). Separate reasoning and programming experiments use different evaluators. |
@@ -408,6 +409,41 @@ Limitations / next extraction:
 
 - The pooled web score includes learning episodes and must not be cited as fully held out.
 - Feedback protocols differ across domains. The passive Ego4D experiment omits the interactive verification step.
+
+## LifeMem
+
+Status: source-checked; checked 2026-12-28 by Codex (AI-assisted source extraction; no independent human review).
+
+Citation identity: LifeMem: Enabling Lifelong Experience Reuse for LLM Agents (2026).
+
+Venue / version: EMNLP 2026, main proceedings, pp. 23537–23569. ACL Anthology 2026.emnlp-main.1024 (proceedings PDF used for all results); arXiv:2609.12655v2 is the same study.
+
+| Comparison | Evidence and limits |
+| --- | --- |
+| Backbone | GPT-4o-mini for the main contrast; DeepSeek-V3.2-Exp and Qwen3-32B in Table 9. GPT-5-mini assigns clusters and GPT-4.1 splits clusters and writes skills in the default setup. |
+| Tasks and exposure | Ten datasets in five settings, 12,489 training and 1,230 test instances in Table 1. LifelongAgentBench contributes training data only. Table 4 separately transfers Wikipedia experience to fact verification. |
+| Control | ReAct without memory, aligned trajectories alone, skills alone and both. Table 3 varies the skill writer separately: the combined score is 43.18 with GPT-4o-mini and 44.13 with GPT-4.1. |
+| Update budget | Five initial trajectories. During updates, retrieve four neighbors; split clusters with more than 50 trajectories and mean resultant length below 0.95. Table 10 reports 2.18k initial prompt tokens on average for LifeMem. |
+| Outcome | Mean final task performance (Eq. 8), relative backward transfer on previous tasks (Eq. 9) and separate transfer scores (Table 4). |
+| Uncertainty | Tables 2–5 and 9 report point estimates without confidence intervals. Task-order variants are different conditions, not replicate runs. |
+| Transfer and forgetting | GPT-4o-mini scores 44.13 on the grouped stream, 39.63 when shuffled and 41.64 with buffering (Table 5). Use the same order to compare what is retained. |
+
+Retention: The trajectory index and cluster records persist across tasks. Retrieval pairs examples from the current environment with procedures that can draw on other environments. The release documents FAISS and SQLite storage.
+
+Reproduction: not-run. Safety: The release enables deserialization when loading a saved FAISS index. Use trusted local artifacts in isolation and exclude private interactions from reusable traces. No code was run. COI: Repository curation using public sources; no affiliation with the study identified for this extraction.
+
+Sources inspected:
+
+- [Proceedings record, authors, DOI and page range](https://aclanthology.org/2026.emnlp-main.1024/)
+- [PDF pp. 3–8: §§4–6, Eqs. 3–9 and Tables 1–5; p. 9: limitations and ethics; p. 16: Appendices F–G, Tables 9–10](https://aclanthology.org/2026.emnlp-main.1024.pdf)
+- [Official release at 17da2ae: memory construction, dataset sources and external evaluation dependencies](https://github.com/BITHLP/LifeMem/blob/17da2aefe0a80a30f2277a68ab4b8918cb5e64ad/README_en.md)
+- [Memory loader at the same revision, lines 37–39](https://github.com/BITHLP/LifeMem/blob/17da2aefe0a80a30f2277a68ab4b8918cb5e64ad/memory/edit_memory.py#L37-L39)
+
+Limitations / next extraction:
+
+- The ablations change the context supplied to the agent. Table 10 compares prompt lengths across methods, not equal-token variants of Table 3.
+- A positive mean backward transfer can hide local losses: GPT-4o-mini has +5.66 overall but −1.79 on data analysis (Table 2, relative measure in Eq. 9).
+- The FEVER experiment changes the task while retaining the Wikipedia environment. It does not test a completely unfamiliar interface. Reproducing the full comparison also requires external evaluators and model access.
 
 ## MetaMem
 

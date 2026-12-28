@@ -2,6 +2,16 @@
 
 All notable editorial updates are recorded here.
 
+## 2026-12-28
+
+### Memory and skills
+
+- Added [LifeMem](https://aclanthology.org/2026.emnlp-main.1024/) (EMNLP 2026)
+  to compare stored examples with distilled procedures on a task stream and
+  on a new task in the same environment. The [comparison](docs/survey/CORE.md#lifemem)
+  and [evidence card](docs/survey/EVIDENCE.md#lifemem) distinguish transfer
+  from forgetting and record the effect of task order.
+
 ## 2026-12-27
 
 ### Research dashboard

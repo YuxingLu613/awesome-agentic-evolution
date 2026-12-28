@@ -1,4 +1,65 @@
 {
+  "https://aclanthology.org/2026.emnlp-main.1024/": {
+    "status": "source-checked",
+    "reviewedAt": "2026-12-28",
+    "reviewer": "Codex (AI-assisted source extraction; no independent human review)",
+    "bibliography": {
+      "title": "LifeMem: Enabling Lifelong Experience Reuse for LLM Agents",
+      "authors": [
+        "Yuli Qiu",
+        "Yutong Li",
+        "Wei Su",
+        "Zeming Liu",
+        "Wanxiang Che",
+        "Heyan Huang",
+        "Haifeng Wang",
+        "Yuhang Guo"
+      ],
+      "year": 2026,
+      "venue": "EMNLP 2026, main proceedings, pp. 23537–23569",
+      "doi": "10.18653/2026.emnlp-main.1024",
+      "version": "ACL Anthology 2026.emnlp-main.1024 (proceedings PDF used for all results); arXiv:2609.12655v2 is the same study."
+    },
+    "sources": [
+      {
+        "url": "https://aclanthology.org/2026.emnlp-main.1024/",
+        "locator": "Proceedings record, authors, DOI and page range"
+      },
+      {
+        "url": "https://aclanthology.org/2026.emnlp-main.1024.pdf",
+        "locator": "PDF pp. 3–8: §§4–6, Eqs. 3–9 and Tables 1–5; p. 9: limitations and ethics; p. 16: Appendices F–G, Tables 9–10"
+      },
+      {
+        "url": "https://github.com/BITHLP/LifeMem/blob/17da2aefe0a80a30f2277a68ab4b8918cb5e64ad/README_en.md",
+        "locator": "Official release at 17da2ae: memory construction, dataset sources and external evaluation dependencies"
+      },
+      {
+        "url": "https://github.com/BITHLP/LifeMem/blob/17da2aefe0a80a30f2277a68ab4b8918cb5e64ad/memory/edit_memory.py#L37-L39",
+        "locator": "Memory loader at the same revision, lines 37–39"
+      }
+    ],
+    "artifact": "LifeMem stores interaction trajectories by workflow (Memory) and distills each cluster into a reusable textual procedure (Skills). At inference the agent can read examples, procedures or both.",
+    "feedback": "Environment outcomes label collected trajectories. Workflow alignment determines whether a new trace joins an existing cluster or starts one. Size and directional concentration trigger splits; an LLM abstracts procedures from the resulting groups.",
+    "retention": "The trajectory index and cluster records persist across tasks. Retrieval pairs examples from the current environment with procedures that can draw on other environments. The release documents FAISS and SQLite storage.",
+    "evaluation": "With GPT-4o-mini, Qiu et al. report overall scores of 28.84 for ReAct without memory, 42.84 with trajectories, 37.61 with GPT-4.1 skills and 44.13 with both (Table 3). All three backbones score higher with examples alone than with skills alone in Table 9. In a separate HotpotQA-to-FEVER transfer test, GPT-4o-mini scores 0.40 without memory, 0.47 with skills alone and 0.49 with both (Table 4).",
+    "reproducibility": "not-run",
+    "safety": "The release enables deserialization when loading a saved FAISS index. Use trusted local artifacts in isolation and exclude private interactions from reusable traces. No code was run.",
+    "conflictOfInterest": "Repository curation using public sources; no affiliation with the study identified for this extraction.",
+    "limitations": [
+      "The ablations change the context supplied to the agent. Table 10 compares prompt lengths across methods, not equal-token variants of Table 3.",
+      "A positive mean backward transfer can hide local losses: GPT-4o-mini has +5.66 overall but −1.79 on data analysis (Table 2, relative measure in Eq. 9).",
+      "The FEVER experiment changes the task while retaining the Wikipedia environment. It does not test a completely unfamiliar interface. Reproducing the full comparison also requires external evaluators and model access."
+    ],
+    "comparison": {
+      "backbone": "GPT-4o-mini for the main contrast; DeepSeek-V3.2-Exp and Qwen3-32B in Table 9. GPT-5-mini assigns clusters and GPT-4.1 splits clusters and writes skills in the default setup.",
+      "tasksAndSplits": "Ten datasets in five settings, 12,489 training and 1,230 test instances in Table 1. LifelongAgentBench contributes training data only. Table 4 separately transfers Wikipedia experience to fact verification.",
+      "baseline": "ReAct without memory, aligned trajectories alone, skills alone and both. Table 3 varies the skill writer separately: the combined score is 43.18 with GPT-4o-mini and 44.13 with GPT-4.1.",
+      "updateBudget": "Five initial trajectories. During updates, retrieve four neighbors; split clusters with more than 50 trajectories and mean resultant length below 0.95. Table 10 reports 2.18k initial prompt tokens on average for LifeMem.",
+      "metrics": "Mean final task performance (Eq. 8), relative backward transfer on previous tasks (Eq. 9) and separate transfer scores (Table 4).",
+      "uncertainty": "Tables 2–5 and 9 report point estimates without confidence intervals. Task-order variants are different conditions, not replicate runs.",
+      "transferAndForgetting": "GPT-4o-mini scores 44.13 on the grouped stream, 39.63 when shuffled and 41.64 with buffering (Table 5). Use the same order to compare what is retained."
+    }
+  },
   "https://arxiv.org/abs/2605.18421": {
     "status": "source-checked",
     "reviewedAt": "2026-12-26",
