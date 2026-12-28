@@ -3,7 +3,7 @@
 Generated from [README](../../README.md) and [evidence records](reviews.json).
 Do not edit directly: run `node scripts/build-survey-catalog.mjs`.
 
-232 distinct entries. Source profiles describe linked artifacts.
+233 distinct entries. Source profiles describe linked artifacts.
 Evidence status refers to the full card in reviews.json. A study without a card
 can still have a [full-text comparison](CORE.md) for a specific question.
 
@@ -12,11 +12,11 @@ The four status columns partition each row. Comparisons count cards with all sev
 | Section | Entries | Not extracted | Needs review | Source-checked | Evidence-reviewed | Comparisons |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Start Here | 10 | 10 | 0 | 0 | 0 | 0 |
-| Resource Map | 165 | 116 | 4 | 45 | 0 | 39 |
+| Resource Map | 166 | 116 | 4 | 46 | 0 | 40 |
 | Benchmarks and Evaluation | 50 | 32 | 0 | 18 | 0 | 13 |
 | Articles and Technical Posts | 3 | 3 | 0 | 0 | 0 | 0 |
 | Related Awesome Lists | 4 | 4 | 0 | 0 | 0 | 0 |
-| Total | 232 | 165 | 4 | 63 | 0 | 52 |
+| Total | 233 | 165 | 4 | 64 | 0 | 53 |
 
 ## Method coverage
 
@@ -25,7 +25,7 @@ By primary placement only, including background methods. Co-evolution is a relat
 | Primary placement | Entries | Not extracted | Needs review | Source-checked | Evidence-reviewed | Comparisons |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Parameters | 15 | 9 | 1 | 5 | 0 | 5 |
-| Memory | 35 | 26 | 0 | 9 | 0 | 6 |
+| Memory | 36 | 26 | 0 | 10 | 0 | 7 |
 | Knowledge | 12 | 4 | 0 | 8 | 0 | 6 |
 | Skills | 44 | 35 | 1 | 8 | 0 | 7 |
 | Tools | 9 | 2 | 1 | 6 | 0 | 7 |
@@ -82,6 +82,7 @@ By primary placement only, including background methods. Co-evolution is a relat
 | [GeoForge](https://arxiv.org/abs/2608.10494) | Memory | paper-linked | not-extracted |
 | [In-Context Abstraction Learning (ICAL)](https://proceedings.neurips.cc/paper_files/paper/2024/hash/8ac50fd0a4eeeb1f077b17bb7c5353c3-Abstract-Conference.html) | Memory | paper-linked | source-checked |
 | [KOPE: Experience-Driven Workflow and Experience Graph Memory](https://arxiv.org/abs/2608.25570) | Memory | paper-linked | not-extracted |
+| [LifeMem](https://aclanthology.org/2026.emnlp-main.1024/) | Memory | paper-linked | source-checked |
 | [Living-Harness](https://arxiv.org/abs/2607.26598) | Memory | paper-linked | not-extracted |
 | [Luclas](https://github.com/LuclasM/Luclas) | Memory | repository-only | not-extracted |
 | [Membrane](https://github.com/brightjade/membrane) | Memory | paper-linked | not-extracted |

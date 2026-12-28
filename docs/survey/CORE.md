@@ -2,12 +2,12 @@
 
 [Synthesis](SYNTHESIS.md) · [Protocol](PROTOCOL.md#full-text-contrasts) · [Source data](core.json) · [Inventory](catalog.md)
 
-**132 papers**: 110 methods and building blocks, 22 evaluation and analysis papers. Each entry follows one experimental question through the paper. Compare numbers within entries and mechanisms across them.
+**133 papers**: 111 methods and building blocks, 22 evaluation and analysis papers. Each entry follows one experimental question through the paper. Compare numbers within entries and mechanisms across them.
 
 Results are author-reported. The unit of review here is a specific contrast, checked against the full text with AI assistance. Page numbers count from the start of the PDF. The source data record the PDF, digest, available version, date and extractor. [Full evidence cards](EVIDENCE.md) track separate review and reproduction decisions.
 
 - [Parameters](#parameters) (13)
-- [Memory](#memory) (23)
+- [Memory](#memory) (24)
 - [Knowledge](#knowledge) (10)
 - [Skills](#skills) (23)
 - [Tools](#tools) (9)
@@ -259,6 +259,16 @@ KOPE records each optimization decision alongside compilation, correctness and t
 Coverage and acceleration have different denominators. Pass rate covers every case, while paired timing comparisons cover only 412 cases.
 
 *PDF: Experience Graph Memory, p. 3; ablation settings, p. 5; Table 3, p. 7 · arXiv:2608.25570v1*
+
+### [LifeMem](https://aclanthology.org/2026.emnlp-main.1024/)
+
+LifeMem groups interaction traces by workflow and distills a skill for each cluster. A later task can draw on examples from the same environment and procedures learned across environments.
+
+**Comparison.** With GPT-4o-mini, mean final performance was 28.84 without memory, 42.84 with trajectories alone, 37.61 with GPT-4.1 skills alone and 44.13 with both. On FEVER after HotpotQA, skills alone scored 0.47 versus 0.49 with both and 0.40 without memory.
+
+Examples carried much of the benefit on the original task stream. When the task changed but the Wikipedia interface stayed familiar, the procedure alone nearly matched the full memory.
+
+*PDF: §§4.1–4.3, pp. 3–5; §5.4, p. 6; Tables 3–4, pp. 7–8; Table 9, p. 16*
 
 ### [Living-Harness](https://arxiv.org/abs/2607.26598)
 

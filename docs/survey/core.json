@@ -1537,6 +1537,25 @@
           "insight": "A useful correction states where it applies. Preserving an exception can be worth more than recovering two additional changed cases."
         }
       ]
+    },
+    {
+      "checkedAt": "2026-12-28",
+      "extractor": "Codex (AI-assisted, source passages checked against full text)",
+      "reproduction": "not-run",
+      "studies": [
+        {
+          "id": "https://aclanthology.org/2026.emnlp-main.1024/",
+          "paper": "https://aclanthology.org/2026.emnlp-main.1024/",
+          "pdf": "https://aclanthology.org/2026.emnlp-main.1024.pdf",
+          "version": null,
+          "pages": 33,
+          "sha256": "9680e9d7bf00ece320b81e6e050671fca33b4ed3699b6c9745d89543c86f1500",
+          "method": "LifeMem groups interaction traces by workflow and distills a skill for each cluster. A later task can draw on examples from the same environment and procedures learned across environments.",
+          "test": "With GPT-4o-mini, mean final performance was 28.84 without memory, 42.84 with trajectories alone, 37.61 with GPT-4.1 skills alone and 44.13 with both. On FEVER after HotpotQA, skills alone scored 0.47 versus 0.49 with both and 0.40 without memory.",
+          "where": "§§4.1–4.3, pp. 3–5; §5.4, p. 6; Tables 3–4, pp. 7–8; Table 9, p. 16",
+          "insight": "Examples carried much of the benefit on the original task stream. When the task changed but the Wikipedia interface stayed familiar, the procedure alone nearly matched the full memory."
+        }
+      ]
     }
   ]
 }

@@ -23,8 +23,8 @@ and [compare the experiments](docs/survey/CORE.md) behind these ideas.
   </a>
 </p>
 
-**Survey focus · 2026-12-26:** [Self-evolution and co-evolution](docs/survey/SYNTHESIS.md)
-· [132 full-text comparisons](docs/survey/CORE.md)
+**Survey focus · 2026-12-28:** [Self-evolution and co-evolution](docs/survey/SYNTHESIS.md)
+· [133 full-text comparisons](docs/survey/CORE.md)
 · [Which improvements last?](docs/survey/ATTRIBUTION.md)
 · [Complete inventory](docs/survey/catalog.md)
 
@@ -281,6 +281,11 @@ unless an evidence record explicitly documents independent reproduction.
   optimization decisions and correctness/performance feedback in an experience
   graph, then retrieves it under a fixed budget for continual optimization.
   **Targets:** Memory.
+- [LifeMem](https://aclanthology.org/2026.emnlp-main.1024/) —
+  [Code](https://github.com/BITHLP/LifeMem) · [Preprint](https://arxiv.org/abs/2609.12655).
+  Groups interaction traces by workflow and distills reusable skills. Tests
+  examples, skills and their combination on later tasks. Run in isolation.
+  **Targets:** Memory, Skills.
 - [Living-Harness](https://arxiv.org/abs/2607.26598) — Converts evaluated
   trajectories into bounded episodic-memory and state-graph repairs that
   persist across episodes and improve interactive benchmark performance.
