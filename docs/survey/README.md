@@ -14,7 +14,7 @@ follow the [full-text comparisons](CORE.md) to the original experiments.
 | When does individual learning become reciprocal? | [Teacher, explorer, test and judge interactions](SYNTHESIS.md#from-self-evolution-to-co-evolution) |
 | How does a new model inherit old expertise? | [Transfer comparisons](SYNTHESIS.md#who-inherits-an-improvement) and [study lineages](LINEAGES.md) |
 | Which gains survive further learning, and why? | [Four experiments](SYNTHESIS.md#how-to-tell-what-changed) and [worked contrasts](ATTRIBUTION.md) |
-| What opportunities follow for research and industry? | [Technical outlook](SYNTHESIS.md#where-the-field-is-heading) and [ten prior surveys](RELATED.md) |
+| What opportunities follow for research and industry? | [Technical outlook](SYNTHESIS.md#where-the-field-is-heading) and [eleven prior surveys](RELATED.md) |
 | How can I check a result? | [Full-text locations](CORE.md), [evidence cards](EVIDENCE.md), [inventory](catalog.md) and [open questions](REVIEW_QUEUE.md) |
 
 ## Identify the study before comparing results

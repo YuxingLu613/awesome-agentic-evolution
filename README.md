@@ -93,7 +93,7 @@ See [definitions, counterexamples, and classification decisions](docs/TAXONOMY.m
 
 ## Start Here
 
-[Compare ten surveys](docs/survey/RELATED.md) by the question each answers.
+[Compare eleven surveys](docs/survey/RELATED.md) by the question each answers.
 These are background readings, not additional method studies.
 
 - [A Survey of Self-Evolving Agents: What, When, How, and Where to Evolve on the Path to Artificial Super Intelligence](https://arxiv.org/abs/2507.21046) —

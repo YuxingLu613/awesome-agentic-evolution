@@ -4,6 +4,11 @@ All notable editorial updates are recorded here.
 
 ## 2026-12-27
 
+### Survey comparisons
+
+- Added Wang et al. to the [survey comparison](docs/survey/RELATED.md) with a
+  question about testing a revised update rule against its predecessor.
+
 ### Research dashboard
 
 - Connected the [field guide](https://yuxinglu613.github.io/awesome-agentic-evolution/)
