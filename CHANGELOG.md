@@ -2,6 +2,13 @@
 
 All notable editorial updates are recorded here.
 
+## 2027-01-01
+
+### Field updates
+
+- Added MixUA under Memory and PersonaEvolve under Topology. Neither has an
+  evidence card yet; both remain `not-extracted`.
+
 ## 2026-12-27
 
 ### Research dashboard
