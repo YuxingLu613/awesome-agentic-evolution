@@ -310,6 +310,11 @@ unless an evidence record explicitly documents independent reproduction.
   **Targets:** Memory.
 - [MindForge](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f82cb74b5d40004cb96d1426fc12fccf-Abstract-Conference.html) — Remembers failed actions and partner advice from Minecraft interactions, then retrieves past experience and code routines during later solo tasks. Run in isolation.
   **Targets:** Memory, Skills.
+- [MixUA](https://arxiv.org/abs/2611.10439) — Distills user-agent
+  trajectories into lessons, scopes each to a pair, user, agent, or everyone,
+  and evaluates pass rate, preference retention, and leakage of planted private
+  facts.
+  **Targets:** Memory.
 - [OpenViking](https://github.com/volcengine/OpenViking) — Stores memories,
   resources, and skills in a browsable context filesystem; commits session
   experience to long-term memory and reports LoCoMo/tau2-bench gains with
@@ -766,6 +771,12 @@ unless an evidence record explicitly documents independent reproduction.
   **Targets:** Topology, Skills.
 - [OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve) —
   Provides an open evolutionary coding loop inspired by AlphaEvolve.
+  **Targets:** Topology.
+- [PersonaEvolve](https://github.com/HATS-ICT/PersonaEvolve) —
+  [EMNLP 2025](https://aclanthology.org/2025.emnlp-main.1562/) · [Preprint](https://arxiv.org/abs/2509.16457). Rewrites agent personas
+  with an LLM optimizer until simulated crowd behavior approaches expert
+  reference distributions, then reuses the refined personas in related
+  scenarios.
   **Targets:** Topology.
 - [Proteus](https://github.com/proteus-evolve/Proteus) — Provides a
   harness-agnostic, snapshot-based evolution loop with evaluator gates,

@@ -1662,6 +1662,26 @@
       }
     },
     {
+      "id": "https://arxiv.org/abs/2611.10439",
+      "title": "MixUA",
+      "section": "Resource Map",
+      "category": "Memory",
+      "primaryTarget": "Memory",
+      "targets": [
+        "Memory"
+      ],
+      "description": "Distills user-agent trajectories into lessons, scopes each to a pair, user, agent, or everyone, and evaluates pass rate, preference retention, and leakage of planted private facts.",
+      "sources": [
+        {
+          "label": "MixUA",
+          "url": "https://arxiv.org/abs/2611.10439"
+        }
+      ],
+      "sourceProfile": "paper-linked",
+      "evidenceStatus": "not-extracted",
+      "review": null
+    },
+    {
       "id": "https://github.com/volcengine/OpenViking",
       "title": "OpenViking",
       "section": "Resource Map",
@@ -5579,6 +5599,34 @@
         }
       ],
       "sourceProfile": "repository-only",
+      "evidenceStatus": "not-extracted",
+      "review": null
+    },
+    {
+      "id": "https://github.com/HATS-ICT/PersonaEvolve",
+      "title": "PersonaEvolve",
+      "section": "Resource Map",
+      "category": "Topology",
+      "primaryTarget": "Topology",
+      "targets": [
+        "Topology"
+      ],
+      "description": "Rewrites agent personas with an LLM optimizer until simulated crowd behavior approaches expert reference distributions, then reuses the refined personas in related scenarios.",
+      "sources": [
+        {
+          "label": "PersonaEvolve",
+          "url": "https://github.com/HATS-ICT/PersonaEvolve"
+        },
+        {
+          "label": "EMNLP 2025",
+          "url": "https://aclanthology.org/2025.emnlp-main.1562/"
+        },
+        {
+          "label": "Preprint",
+          "url": "https://arxiv.org/abs/2509.16457"
+        }
+      ],
+      "sourceProfile": "paper-linked",
       "evidenceStatus": "not-extracted",
       "review": null
     },

@@ -3,7 +3,7 @@
 Generated from [README](../../README.md) and [evidence records](reviews.json).
 Do not edit directly: run `node scripts/build-survey-catalog.mjs`.
 
-232 distinct entries. Source profiles describe linked artifacts.
+234 distinct entries. Source profiles describe linked artifacts.
 Evidence status refers to the full card in reviews.json. A study without a card
 can still have a [full-text comparison](CORE.md) for a specific question.
 
@@ -12,11 +12,11 @@ The four status columns partition each row. Comparisons count cards with all sev
 | Section | Entries | Not extracted | Needs review | Source-checked | Evidence-reviewed | Comparisons |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Start Here | 10 | 10 | 0 | 0 | 0 | 0 |
-| Resource Map | 165 | 116 | 4 | 45 | 0 | 39 |
+| Resource Map | 167 | 118 | 4 | 45 | 0 | 39 |
 | Benchmarks and Evaluation | 50 | 32 | 0 | 18 | 0 | 13 |
 | Articles and Technical Posts | 3 | 3 | 0 | 0 | 0 | 0 |
 | Related Awesome Lists | 4 | 4 | 0 | 0 | 0 | 0 |
-| Total | 232 | 165 | 4 | 63 | 0 | 52 |
+| Total | 234 | 167 | 4 | 63 | 0 | 52 |
 
 ## Method coverage
 
@@ -25,11 +25,11 @@ By primary placement only, including background methods. Co-evolution is a relat
 | Primary placement | Entries | Not extracted | Needs review | Source-checked | Evidence-reviewed | Comparisons |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Parameters | 15 | 9 | 1 | 5 | 0 | 5 |
-| Memory | 35 | 26 | 0 | 9 | 0 | 6 |
+| Memory | 36 | 27 | 0 | 9 | 0 | 6 |
 | Knowledge | 12 | 4 | 0 | 8 | 0 | 6 |
 | Skills | 44 | 35 | 1 | 8 | 0 | 7 |
 | Tools | 9 | 2 | 1 | 6 | 0 | 7 |
-| Topology | 34 | 29 | 0 | 5 | 0 | 5 |
+| Topology | 35 | 30 | 0 | 5 | 0 | 5 |
 | Co-evolution | 16 | 11 | 1 | 4 | 0 | 3 |
 
 ## Start Here
@@ -89,6 +89,7 @@ By primary placement only, including background methods. Co-evolution is a relat
 | [MemSkill](https://github.com/ViktorAxelsen/MemSkill) | Memory | paper-linked | not-extracted |
 | [MetaMem](https://github.com/OpenBMB/MetaMem) | Memory | paper-linked | source-checked |
 | [MindForge](https://proceedings.neurips.cc/paper_files/paper/2025/hash/f82cb74b5d40004cb96d1426fc12fccf-Abstract-Conference.html) | Memory | paper-linked | source-checked |
+| [MixUA](https://arxiv.org/abs/2611.10439) | Memory | paper-linked | not-extracted |
 | [OpenViking](https://github.com/volcengine/OpenViking) | Memory | repository-only | not-extracted |
 | [R2-MAD: Remember and Reweight](https://github.com/KylJin/R2-MAD) | Memory | paper-linked | not-extracted |
 | [Recuris](https://github.com/Gen-Verse/Recuris) | Memory | paper-linked | not-extracted |
@@ -191,6 +192,7 @@ By primary placement only, including background methods. Co-evolution is a relat
 | [Naive Prompt Optimization](https://arxiv.org/abs/2608.27266) | Topology | paper-linked | not-extracted |
 | [Open-Ended Optimization (OEO)](https://arxiv.org/abs/2608.09629) | Topology | paper-linked | not-extracted |
 | [OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve) | Topology | repository-only | not-extracted |
+| [PersonaEvolve](https://github.com/HATS-ICT/PersonaEvolve) | Topology | paper-linked | not-extracted |
 | [Proteus](https://github.com/proteus-evolve/Proteus) | Topology | repository-only | not-extracted |
 | [Raven](https://github.com/EverMind-AI/Raven) | Topology | repository-only | not-extracted |
 | [Reef](https://github.com/Human-Agent-Society/reef) | Topology | repository-only | not-extracted |
